@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugün Ne Oldu · Sabah tek bakışta günün özeti</title>
+<meta name="description" content="Günün özeti tek sayfada: döviz, hava durumu, namaz vakitleri, gündem ve tarihte bugün. 81 il, reklamsız, her sabah güncel.">
+<link rel="canonical" href="https://buguneoldu.com/">
+<meta name="theme-color" content="#0E1B2C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bugün Ne Oldu">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Bugün Ne Oldu · Sabah tek bakışta günün özeti">
+<meta property="og:description" content="Döviz, hava durumu, namaz vakitleri, gündem ve tarihte bugün. 81 il, reklamsız.">
+<meta property="og:url" content="https://buguneoldu.com/">
+<meta property="og:image" content="https://buguneoldu.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Plan: sabah, otobüste tek elle okunan sayfa. Lacivert başlık şeridi, beyaz kartlar, tek mavi vurgu. */
+:root{--bg:#EEF1F5;--card:#FFFFFF;--line:#D8DFE8;--soft:#E6EBF1;--ink:#0E1B2C;--ink2:#28384D;--mute:#5B6B7F;--accent:#1F43E0;--hero:#0E1B2C;--heroInk:#E7ECF4;--up:#0B7A4B;--upBg:#E3F4EB;--dn:#B3261E;--dnBg:#FBE7E5;--fl:#4A5A6E;--flBg:#E8ECF1;--chip:#EEF1F5}
+@media (prefers-color-scheme:dark){:root{--bg:#0A121D;--card:#121D2B;--line:#223246;--soft:#1B2838;--ink:#EEF2F7;--ink2:#C6D0DD;--mute:#8C9BB0;--accent:#7C95FF;--hero:#16243A;--heroInk:#D5DDEA;--up:#5BD69A;--upBg:#123526;--dn:#FF8A80;--dnBg:#3A1714;--fl:#A9B6C7;--flBg:#1E2A3A;--chip:#1B2838}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.disp{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;letter-spacing:-.02em}
+.lbl{font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand i{width:14px;height:14px;background:var(--accent);border-radius:4px}
+.brand b{font-weight:800;font-size:26px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.upd{font-size:14px;color:var(--mute)}
+select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;max-width:100%}
+.nojs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+</style>
+<header class="top">
+<a class="brand" href="./"><i></i><b class="disp">Bugün Ne Oldu</b></a>
+<div class="tools">
+<span class="upd" id="upd" hidden></span>
+<label><span class="lbl" style="position:absolute;left:-9999px">Şehir</span>
+<select id="city" aria-label="Şehir seç"><option value="ankara">Ankara</option></select></label>
+</div>
+</header>
+<noscript><div class="nojs">Bu sayfa güncel verileri göstermek için JavaScript kullanır.</div></noscript>
+
+<style>
+.hero{background:var(--hero);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.hero .day{font-weight:800;font-size:clamp(44px,9vw,64px);line-height:1}
+.hero .date{font-weight:500;font-size:clamp(20px,4vw,28px);color:#D5DDEA}
+.hero p{flex:1 1 300px;max-width:520px;margin:0;font-size:19px;line-height:1.45;color:var(--heroInk)}
+</style>
+<section class="hero">
+<div><div class="lbl" style="color:#9DB0FF">Tarih ve gün</div>
+<div class="disp day" id="day">—</div>
+<div class="disp date" id="date">—</div></div>
+<p id="summary"></p>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.head small{font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--soft)}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:500}
+.row .n small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.row .r{display:flex;align-items:center;gap:12px}
+.row .v{font-weight:600;font-size:18px}
+.pill{min-width:78px;text-align:center;padding:4px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.up{color:var(--up);background:var(--upBg)}.dn{color:var(--dn);background:var(--dnBg)}.fl{color:var(--fl);background:var(--flBg)}
+.note{font-size:14px;color:var(--mute)}
+.src{font-size:12px;color:var(--mute);line-height:1.4}
+.src a{color:inherit}
+.big{font-weight:700;font-size:clamp(22px,4vw,28px);line-height:1.15}
+a.big{color:inherit;text-decoration:none}
+a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
+.body{font-size:17px;line-height:1.5;color:var(--ink2);margin:0}
+.temp{display:flex;align-items:flex-end;gap:14px}
+.temp b{font-weight:800;font-size:72px;line-height:.9;letter-spacing:-.04em}
+.temp span{font-size:18px;font-weight:500;padding-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{flex:1 1 120px;background:var(--chip);border-radius:12px;padding:10px 14px}
+.chip div:first-child{font-size:13px;color:var(--mute)}
+.chip div:last-child{font-weight:600;font-size:20px}
+.pray{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pray div{background:var(--chip);border-radius:12px;padding:10px 12px;border:2px solid transparent}
+.pray span{display:block;font-size:13px;color:var(--mute)}
+.pray b{font-weight:600;font-size:20px}
+.pray .next{border-color:var(--accent)}
+.pray .next span{color:var(--accent);font-weight:600}
+.cd{font-size:15px;color:var(--ink2)}
+.cd b{color:var(--accent)}
+.tv .ch{width:74px;flex:none;font-weight:700;font-size:14px}
+.tv .p{flex:1 1 0;min-width:0}
+.tv .p b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv .p span{font-size:13px;color:var(--mute)}
+.tv .h{font-weight:600;font-size:15px;color:var(--ink2)}
+.ecz .p{flex:1 1 0;min-width:0}
+.ecz .p b{display:block;font-weight:600}
+.ecz .p span{font-size:13px;color:var(--mute)}
+.ecz .tel{font-weight:600;font-size:14px;color:var(--ink2);white-space:nowrap;text-decoration:none}
+.more{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 16px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600}
+.more:hover{outline:2px solid var(--accent)}
+.match .t{flex:1 1 0;min-width:0;font-weight:500}
+.match .t:last-child{text-align:right}
+.match .s{font-weight:800;font-size:20px}
+</style>
+<div class="grid">
+<div class="col">
+<section class="card" id="c-para" aria-labelledby="h-para" hidden>
+<div class="head"><h2 class="lbl" id="h-para" style="margin:0">Para</h2><small>Dünle fark</small></div>
+<div id="money"></div>
+<div class="note" id="moneyNote"></div>
+<div class="src" id="s-para"></div>
+</section>
+<section class="card" id="c-fuel" aria-labelledby="h-fuel" hidden>
+<div class="head"><h2 class="lbl" id="h-fuel" style="margin:0">Akaryakıt · <span class="cityName"></span></h2><small>Litre</small></div>
+<div id="fuel"></div>
+<div class="src" id="s-fuel"></div>
+</section>
+<section class="card" id="c-ecz" aria-labelledby="h-ecz" hidden>
+<div class="head"><h2 class="lbl" id="h-ecz" style="margin:0">Nöbetçi eczaneler · <span class="cityName"></span></h2><small id="eczTime"></small></div>
+<select class="zsel" id="ilce" aria-label="İlçe seç"></select>
+<div id="ecz"></div>
+<a class="more" id="eczAll" href="#">Tüm nöbetçi eczaneler <span aria-hidden="true">→</span></a>
+<div class="src" id="s-ecz"></div>
+</section>
+</div>
+<div class="col">
+<section class="card" id="c-news" aria-labelledby="h-news" hidden>
+<h2 class="lbl" id="h-news" style="margin:0">Günün gündemi</h2>
+<a class="disp big" id="newsTitle" href="#" target="_blank" rel="noopener"></a>
+<div class="src" id="s-news"></div>
+</section>
+<section class="card" id="c-wx" aria-labelledby="h-wx" hidden>
+<h2 class="lbl" id="h-wx" style="margin:0">Hava durumu · <span class="cityName"></span></h2>
+<div class="temp"><b class="disp num" id="wxT"></b><span id="wxD"></span></div>
+<div class="chips">
+<div class="chip"><div>Yağış ihtimali</div><div class="num" id="wxR"></div></div>
+<div class="chip"><div>Bugün</div><div class="num" id="wxHL"></div></div>
+<div class="chip" id="wxTmC"><div>Yarın</div><div class="num" id="wxTm"></div></div>
+</div>
+<div class="src" id="s-wx"></div>
+</section>
+<section class="card" id="c-pray" aria-labelledby="h-pray" hidden>
+<div class="head"><h2 class="lbl" id="h-pray" style="margin:0">Namaz vakitleri · <span class="cityName"></span></h2><small id="hijri"></small></div>
+<div class="cd" id="nextPray"></div>
+<div class="pray" id="pray"></div>
+<div class="src" id="s-pray"></div>
+</section>
+</div>
+</div>
+
+<div class="grid">
+<div class="col">
+<section class="card" id="c-spor" aria-labelledby="h-spor" hidden>
+<h2 class="lbl" id="h-spor" style="margin:0">Spor · Süper Lig, dünün sonuçları</h2>
+<div id="matches"></div>
+<div class="note" id="today"></div>
+<div class="src" id="s-spor"></div>
+</section>
+<section class="card" id="c-tarih" aria-labelledby="h-tarih" hidden>
+<h2 class="lbl" id="h-tarih" style="margin:0">Tarihte bugün · <span id="dm"></span></h2>
+<div class="disp big" style="font-size:24px" id="hist"></div>
+<div class="body" style="font-size:16px;border-top:1px solid var(--soft);padding-top:12px" id="quote"></div>
+<div class="src" id="s-tarih"></div>
+</section>
+</div>
+<section class="card" id="c-tv" aria-labelledby="h-tv" hidden>
+<div class="head"><h2 class="lbl" id="h-tv" style="margin:0">Bu akşam TV'de</h2><small>Ana kuşak</small></div>
+<div id="tv"></div>
+<div class="src" id="s-tv"></div>
+</section>
+
+</div>
+
+<style>
+.mk .st{width:58px;flex:none;font-weight:800;font-size:13px;text-align:center;padding:6px 0;border-radius:8px;color:#fff}
+.mk .p{flex:1 1 0;min-width:0}
+.mk .p b{display:block;font-weight:600}
+.mk .p span{font-size:13px;color:var(--mute)}
+.mk .pr{text-align:right;font-weight:700;font-size:17px}
+.mk .pr s{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.zsel{align-self:flex-start}
+.zhead{display:flex;align-items:center;gap:14px}
+.zhead .sym{font-size:44px;line-height:1}
+.zhead b{display:block;font-weight:700;font-size:24px}
+.zhead span{font-size:14px;color:var(--mute)}
+.dish{display:flex;flex-direction:column;gap:6px}
+.dish b{font-weight:700;font-size:24px;line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.btn{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<div class="grid">
+<section class="card" id="c-mk" aria-labelledby="h-mk" hidden>
+<div class="head"><h2 class="lbl" id="h-mk" style="margin:0">Bu haftanın market indirimleri</h2><small>Aktüel</small></div>
+<div id="market"></div>
+<div class="src" id="s-mk"></div>
+</section>
+<div class="col">
+<section class="card" id="c-zd" aria-labelledby="h-zd" hidden>
+<div class="head"><h2 class="lbl" id="h-zd" style="margin:0">Günlük burç yorumu</h2></div>
+<select class="zsel" id="zsel" aria-label="Burç seç"></select>
+<div class="zhead"><div class="sym" id="zsym" aria-hidden="true"></div><div><b class="disp" id="zname"></b><span id="zdate"></span></div></div>
+<p class="body" id="ztext"></p>
+<div class="note">Eğlence amaçlıdır.</div>
+<div class="src" id="s-zd"></div>
+</section>
+<section class="card" id="c-ck" aria-labelledby="h-ck">
+<div class="head"><h2 class="lbl" id="h-ck" style="margin:0">Bugün ne pişirsem?</h2><small id="ckMeal"></small></div>
+<div class="dish"><b class="disp" id="ckName"></b><p class="body" id="ckDesc" style="margin:0"></p></div>
+<div class="tags" id="ckTags"></div>
+<button type="button" class="btn" id="ckNext">Başka öner</button>
+<div class="src">Kaynak: Bugün Ne Oldu mevsim yemekleri listesi</div>
+</section>
+</div>
+</div>
+
+<style>
+footer{font-size:13px;color:var(--mute);text-align:center;padding-top:6px}
+footer a{color:inherit}
+</style>
+<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
+
+</div>
+<script>
+'use strict';
+// Veri: data/today.json (otomatik, GitHub Actions), data/manual.json (elle), data/iller.json (81 il, 973 ilçe).
+// Bir dosya gelmezse ya da bir bölüm boş/eski/bozuksa ilgili kart gizlenir; sayfa çalışmaya devam eder.
+
+const $ = id => document.getElementById(id);
+const TZ = 'Europe/Istanbul';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const arr = x => Array.isArray(x) ? x : [];
+const str = x => typeof x === 'string' ? x.trim() : (typeof x === 'number' ? String(x) : '');
+const num = x => typeof x === 'number' && isFinite(x);
+const url = u => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : null;
+const isoTR = (d = new Date()) => new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(d);
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dayDiff = (a, b) => Math.round((new Date(a + 'T12:00:00Z') - new Date(b + 'T12:00:00Z')) / 864e5);
+const validISO = s => /^\d{4}-\d\d-\d\d$/.test(str(s));
+const fmtDate = (iso, o = {day: 'numeric', month: 'long'}) => new Date(iso + 'T12:00:00Z').toLocaleDateString('tr-TR', {...o, timeZone: 'UTC'});
+const ageH = iso => { const t = new Date(iso).getTime(); return isNaN(t) ? Infinity : (Date.now() - t) / 36e5; };
+const nowTR = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value])); return {h: +p.hour, m: +p.minute}; };
+const nf = (x, d = 2) => Number(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const deg = x => (x < 0 ? '−' + Math.abs(x) : x) + '°';
+const pct = c => (c>0?'▲ ':c<0?'▼ ':'▬ ') + '%' + Math.abs(c).toFixed(2).replace('.',',');
+const tl  = c => (c>0?'▲ ':c<0?'▼ ':'▬ ') + Math.abs(c).toFixed(2).replace('.',',') + ' ₺';
+const cls = c => c>0?'up':c<0?'dn':'fl';
+const rows = (list, fmt) => list.map(({n, sub, v, c}) =>
+  `<div class="row"><div class="n">${esc(n)}${sub ? `<small class="num">${esc(sub)}</small>` : ''}</div><div class="r"><div class="v num">${esc(v)}</div>${num(c) ? `<div class="pill num ${cls(c)}">${fmt(c)}</div>` : ''}</div></div>`).join('');
+const show = (id, on) => { $(id).hidden = !on; };
+function setSrc(id, parts) {
+  const html = parts.filter(p => p && str(p.ad)).map(p => {
+    const u = url(p.url), name = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.ad)}</a>` : esc(p.ad);
+    return name + (str(p.not) ? ` (${esc(p.not)})` : '');
+  });
+  $(id).innerHTML = html.length ? 'Kaynak: ' + html.join(' · ') : '';
+}
+const manSrc = sec => ({ad: str(sec?.kaynak) || 'elle derlendi'});
+function card(id, fn) { try { show(id, fn() !== false); } catch (e) { console.warn(id, e); show(id, false); } }
+function locSuffix(name) { // Ankara'da, İzmir'de, Muş'ta
+  const low = name.toLocaleLowerCase('tr');
+  const v = (low.match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ['a'])[0];
+  return `${name}'${/[çfhkpsşt]$/.test(low) ? 't' : 'd'}${'aıou'.includes(v) ? 'a' : 'e'}`;
+}
+async function load(u) {
+  try { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) return null; const j = JSON.parse(await r.text()); return isObj(j) ? j : null; }
+  catch (e) { console.warn('Okunamadı:', u, e); return null; }
+}
+
+const WMO = {0:'Açık',1:'Az bulutlu',2:'Parçalı bulutlu',3:'Kapalı',45:'Sisli',48:'Kırağılı sis',51:'Hafif çisenti',53:'Çisenti',55:'Yoğun çisenti',56:'Dondurucu çisenti',57:'Dondurucu çisenti',
+  61:'Hafif yağmurlu',63:'Yağmurlu',65:'Kuvvetli yağmurlu',66:'Dondurucu yağmur',67:'Dondurucu yağmur',71:'Hafif kar yağışlı',73:'Kar yağışlı',75:'Yoğun kar yağışlı',77:'Kar taneli',
+  80:'Hafif sağanak',81:'Sağanak yağışlı',82:'Şiddetli sağanak',85:'Hafif kar sağanağı',86:'Kar sağanağı',95:'Gök gürültülü fırtına',96:'Dolulu fırtına',99:'Dolulu fırtına'};
+const wmo = (k, gunduz) => k === 0 && gunduz ? 'Güneşli' : WMO[k];
+
+const PN = ['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'];
+const ZOD = [['koc','Koç','♈','21 Mart – 19 Nisan'],['boga','Boğa','♉','20 Nisan – 20 Mayıs'],['ikizler','İkizler','♊','21 Mayıs – 20 Haziran'],
+  ['yengec','Yengeç','♋','21 Haziran – 22 Temmuz'],['aslan','Aslan','♌','23 Temmuz – 22 Ağustos'],['basak','Başak','♍','23 Ağustos – 22 Eylül'],
+  ['terazi','Terazi','♎','23 Eylül – 22 Ekim'],['akrep','Akrep','♏','23 Ekim – 21 Kasım'],['yay','Yay','♐','22 Kasım – 21 Aralık'],
+  ['oglak','Oğlak','♑','22 Aralık – 19 Ocak'],['kova','Kova','♒','20 Ocak – 18 Şubat'],['balik','Balık','♓','19 Şubat – 20 Mart']];
+const MARKET_RENK = {'A101':'#E30613','BİM':'#D6001C','BIM':'#D6001C','ŞOK':'#F7A600','SOK':'#F7A600'};
+
+// Bugün ne pişirsem: 30 yemek, mevsime göre süzülür (k: kış, i: ilkbahar, y: yaz, s: sonbahar).
+const DISHES = [
+  ['Mercimek çorbası ve fırında tavuk but','Akşam için sıcak ve doyurucu bir ikili. Çorba 30 dakikada hazır, tavuk o sırada fırında pişer.',['60 dk','Kolay','4 kişilik'],'kis'],
+  ['Kıymalı ıspanak ve yoğurt','Kışın tam mevsiminde, hafif ama doyurucu. Yanına pilav ya da ekmek yeter.',['35 dk','Kolay','4 kişilik'],'ki'],
+  ['Karnıyarık','Patlıcan sevenler için klasik. Biraz uğraştırır ama değer.',['70 dk','Orta','4 kişilik'],'ys'],
+  ['Tavuklu sebzeli makarna','Elde ne varsa: tavuk, biber, mantar. Tek tencerede, bulaşık az.',['30 dk','Kolay','3 kişilik'],'kiys'],
+  ['Kuru fasulye ve pilav','Akşamdan ıslatılmış fasulyeyle Türk mutfağının vazgeçilmezi.',['90 dk','Orta','5 kişilik'],'ks'],
+  ['Zeytinyağlı pırasa','Havuç ve bir avuç pirinçle, limonla servis edilen hafif bir kış yemeği.',['45 dk','Kolay','4 kişilik'],'k'],
+  ['Lahana sarması','Kıymalı iç harçla sarılır, yanına sarımsaklı yoğurt yakışır.',['90 dk','Orta','5 kişilik'],'ks'],
+  ['Etli nohut ve bulgur pilavı','Soğuk günlerin tencere yemeği; nohudu akşamdan ıslatmayı unutmayın.',['80 dk','Kolay','5 kişilik'],'ks'],
+  ['Ezogelin çorbası ve peynirli börek','Kırmızı mercimek, bulgur ve nane ile; börek hazır yufkayla çabucak olur.',['50 dk','Kolay','4 kişilik'],'kis'],
+  ['Zeytinyağlı kereviz','Portakal suyuyla pişen, kışa özgü ferah bir zeytinyağlı.',['50 dk','Kolay','4 kişilik'],'k'],
+  ['Hamsi tava ve roka salatası','Hamsinin en lezzetli olduğu aylar. Mısır ununa bulayıp kızartın.',['25 dk','Kolay','3 kişilik'],'k'],
+  ['Karalahana çorbası','Karadeniz usulü, mısır unu ve fasulyeyle koyu kıvamlı.',['60 dk','Orta','5 kişilik'],'k'],
+  ['İzmir köfte','Fırında patates, biber ve domates sosuyla; her mevsim sevilir.',['60 dk','Kolay','4 kişilik'],'kiys'],
+  ['Tarhana çorbası ve gözleme','Ev tarhanasıyla sıcacık bir çorba, yanına peynirli gözleme.',['40 dk','Kolay','4 kişilik'],'k'],
+  ['Fırında levrek ve mevsim salatası','Limon ve defne yaprağıyla fırında; yanına roka ya da göbek salata.',['35 dk','Kolay','2 kişilik'],'ks'],
+  ['Kabak mücver','Rendelenmiş kabak, beyaz peynir ve dereotuyla; yoğurtla servis edilir.',['30 dk','Kolay','4 kişilik'],'iy'],
+  ['Zeytinyağlı taze fasulye','Yazın en sevilen zeytinyağlısı, soğuk servis edilir.',['50 dk','Kolay','4 kişilik'],'y'],
+  ['Etli bamya','Limonla ekşitilmiş, kuşbaşı etli geleneksel bir yaz yemeği.',['60 dk','Orta','4 kişilik'],'y'],
+  ['Biber dolması','Pirinçli iç harçla doldurulur; zeytinyağlı ya da kıymalı yapılabilir.',['70 dk','Orta','5 kişilik'],'ys'],
+  ['İmam bayıldı','Bol soğanlı, zeytinyağlı patlıcan; bir gün önceden yapılırsa daha güzel olur.',['70 dk','Orta','4 kişilik'],'y'],
+  ['Zeytinyağlı enginar','Bezelye ve havuçla, dereotu bol; baharın habercisi.',['50 dk','Orta','4 kişilik'],'i'],
+  ['Zeytinyağlı bakla','Taze bakla kabuğuyla pişer, sarımsaklı yoğurtla servis edilir.',['50 dk','Kolay','4 kişilik'],'i'],
+  ['Etli bezelye','Taze bezelye, havuç ve patatesle hafif sulu bir tencere yemeği.',['45 dk','Kolay','4 kişilik'],'i'],
+  ['Tavuk sote ve bulgur pilavı','Biber ve domatesle hızlı bir sote; bulgur pilavı yanında.',['40 dk','Kolay','4 kişilik'],'kiys'],
+  ['Mantı','Hazır mantıyla bile sarımsaklı yoğurt ve tereyağlı sosla bayram gibi bir akşam.',['30 dk','Kolay','4 kişilik'],'ks'],
+  ['Hünkâr beğendi','Közlenmiş patlıcanlı beğendi üzerine sulu et; özel günlerin yemeği.',['100 dk','Zor','4 kişilik'],'ks'],
+  ['Türlü','Patlıcan, kabak, biber, fasulye: mevsimin bütün sebzeleri bir arada.',['70 dk','Kolay','5 kişilik'],'ys'],
+  ['Yayla çorbası ve kıymalı pide','Yoğurtlu, naneli çorba ve evde açılan kıymalı pide.',['60 dk','Orta','4 kişilik'],'kis'],
+  ['Fırında patatesli köfte','Tepsiye diz, fırına ver: kalabalık sofralar için pratik.',['55 dk','Kolay','5 kişilik'],'kiys'],
+  ['Zeytinyağlı barbunya','Taze barbunyayla, soğuk servis edilen bir yaz-sonbahar klasiği.',['70 dk','Kolay','4 kişilik'],'ys']
+];
+
+let D = {}, MAN = {}, ILLER = [];
+const TODAY = isoTR(), TOMORROW = addDays(TODAY, 1), YESTERDAY = addDays(TODAY, -1);
+const DOY = dayDiff(TODAY, TODAY.slice(0, 4) + '-01-01');
+
+// ---- Tarih ve hicri tarih (tarayıcıda) ----
+const now = new Date();
+$('day').textContent  = now.toLocaleDateString('tr-TR', {weekday: 'long', timeZone: TZ});
+$('date').textContent = now.toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ});
+try { $('hijri').textContent = now.toLocaleDateString('tr-TR-u-ca-islamic', {day: 'numeric', month: 'long', timeZone: TZ}); } catch (e) {}
+$('dm').textContent   = fmtDate(TODAY);
+
+// ---- Bugün ne pişirsem (sabit liste) ----
+{
+  const m = +TODAY.slice(5, 7), ses = m === 12 || m <= 2 ? 'k' : m <= 5 ? 'i' : m <= 8 ? 'y' : 's';
+  const list = DISHES.filter(d => d[3].includes(ses));
+  let ckI = DOY % list.length;
+  const renderDish = () => { const [n, d, t] = list[ckI];
+    $('ckName').textContent = n; $('ckDesc').textContent = d;
+    $('ckTags').innerHTML = t.map(x => `<span>${esc(x)}</span>`).join(''); };
+  $('ckMeal').textContent = nowTR().h < 15 ? 'Öğle ve akşam' : 'Akşam yemeği';
+  $('ckNext').addEventListener('click', () => { ckI = (ckI + 1) % list.length; renderDish(); });
+  renderDish();
+}
+
+function renderGlobal() {
+  // "Güncellendi": sayfanın açıldığı saat değil, today.json'daki updatedAt
+  { const up = new Date(D.updatedAt);
+    if (!isNaN(up)) { const d = isoTR(up), lab = d === TODAY ? 'bugün' : d === YESTERDAY ? 'dün' : fmtDate(d);
+      $('upd').textContent = `Güncellendi: ${lab} ${up.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit', timeZone: TZ})}`; show('upd', true); } }
+
+  card('c-para', () => {
+    const list = [], srcs = [];
+    const dv = D.doviz;
+    if (isObj(dv) && validISO(dv.bulten) && dayDiff(TODAY, dv.bulten) <= 5) {
+      arr(dv.kurlar).forEach(k => { if (num(k?.deger) && str(k.ad)) list.push({n: k.ad, v: nf(k.deger) + ' ₺', c: k.degisim, kod: k.kod}); });
+      if (list.length) srcs.push({...dv.kaynak, not: `${str(dv.kaynak?.not) || 'döviz satış'}, ${fmtDate(dv.bulten)} bülteni`});
+    }
+    const al = D.altin;
+    if (isObj(al) && ageH(al.alindi) < 36) {
+      const n0 = list.length;
+      arr(al.satirlar).forEach(k => { if (num(k?.deger) && str(k.ad)) list.push({n: k.ad, v: nf(k.deger, 0) + ' ₺', c: k.degisim}); });
+      if (list.length > n0) srcs.push({ad: 'altın: ' + str(al.kaynak?.ad), url: al.kaynak?.url});
+    }
+    const bt = D.bitcoin;
+    if (isObj(bt) && num(bt.usd) && ageH(bt.alindi) < 12) {
+      list.push({n: 'Bitcoin', sub: num(bt.try) ? nf(bt.try, 0) + ' ₺' : '', v: nf(bt.usd, 0) + ' $', c: bt.degisim});
+      srcs.push({ad: 'Bitcoin: ' + str(bt.kaynak?.ad), url: bt.kaynak?.url, not: bt.kaynak?.not});
+    }
+    if (!list.length) return false;
+    $('money').innerHTML = rows(list, pct);
+    const usd = list.find(x => x.kod === 'USD');
+    $('moneyNote').textContent = usd && num(usd.c) ? `Dolar bir önceki TCMB bültenine göre ${usd.c === 0 ? 'değişmedi' : '%' + Math.abs(usd.c).toFixed(2).replace('.', ',') + (usd.c > 0 ? ' arttı' : ' düştü')}.` : '';
+    show('moneyNote', !!$('moneyNote').textContent);
+    setSrc('s-para', srcs);
+  });
+
+  card('c-news', () => {
+    const g = D.gundem, link = url(g?.link);
+    if (!isObj(g) || !str(g.baslik) || !link || ageH(g.alindi) > 36) return false;
+    $('newsTitle').textContent = g.baslik; $('newsTitle').href = link;
+    const z = new Date(g.zaman), saat = isNaN(z) ? '' : (isoTR(z) === TODAY ? '' : fmtDate(isoTR(z)) + ' ') + z.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit', timeZone: TZ});
+    setSrc('s-news', [{ad: str(g.kaynak?.ad), url: link, not: saat}]);
+  });
+
+  card('c-spor', () => {
+    const s = MAN.super_lig; if (!isObj(s)) return false;
+    const fark = validISO(s.sonuclar_tarih) ? dayDiff(TODAY, s.sonuclar_tarih) : -1;
+    const res = fark >= 0 && fark <= 4 ? arr(s.sonuclar).filter(m => str(m?.ev) && str(m?.deplasman) && str(m?.skor)) : [];
+    const bugun = arr(s.gunun_maci).filter(m => m?.tarih === TODAY && str(m.ev) && str(m.deplasman));
+    if (!res.length && !bugun.length) return false;
+    $('h-spor').textContent = res.length ? `Spor · Süper Lig, ${s.sonuclar_tarih === YESTERDAY ? 'dünün' : fmtDate(s.sonuclar_tarih)} sonuçları` : 'Spor · Süper Lig';
+    $('matches').innerHTML = res.map(m => `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${esc(m.skor)}</div><div class="t">${esc(m.deplasman)}</div></div>`).join('');
+    show('matches', res.length > 0);
+    $('today').textContent = bugun.length ? 'Bugün: ' + bugun.map(m => `${str(m.saat) ? str(m.saat) + ' · ' : ''}${m.ev} – ${m.deplasman}`).join(' / ') : '';
+    show('today', bugun.length > 0);
+    setSrc('s-spor', [manSrc(s)]);
+  });
+
+  card('c-tarih', () => {
+    const t = D.tarihte, ok = isObj(t) && t.tarih === TODAY && !!str(t.metin);
+    const q = arr(MAN.gunun_sozu?.liste).filter(x => str(x?.soz));
+    const soz = q.length ? q[DOY % q.length] : null;
+    if (!ok && !soz) return false;
+    $('hist').textContent = ok ? `${t.yil}: ${t.metin}` : '';
+    show('hist', ok);
+    $('quote').textContent = soz ? `Günün sözü: ${soz.soz}${str(soz.soyleyen) ? ' · ' + soz.soyleyen : ''}` : '';
+    show('quote', !!soz);
+    if (!ok) { $('quote').style.borderTop = '0'; $('quote').style.paddingTop = '0'; }
+    $('h-tarih').innerHTML = ok ? `Tarihte bugün · <span>${esc(fmtDate(TODAY))}</span>` : 'Günün sözü';
+    setSrc('s-tarih', ok ? [{ad: 'Vikipedi', url: url(t.link) || t.kaynak?.url, not: t.kaynak?.not}] : []);
+  });
+
+  card('c-tv', () => {
+    const t = MAN.tv; if (!isObj(t) || t.tarih !== TODAY) return false;
+    const l = arr(t.liste).filter(x => str(x?.kanal) && str(x?.ad));
+    if (!l.length) return false;
+    $('tv').innerHTML = l.map(x => `<div class="row tv"><div class="ch">${esc(x.kanal)}</div><div class="p"><b>${esc(x.ad)}</b><span>${esc(str(x.tur))}</span></div><div class="h num">${esc(str(x.saat))}</div></div>`).join('');
+    setSrc('s-tv', [manSrc(t)]);
+  });
+
+  card('c-mk', () => {
+    const mk = MAN.market; if (!isObj(mk)) return false;
+    const l = arr(mk.liste).filter(x => str(x?.market) && str(x?.urun) && num(x?.fiyat) && validISO(x.baslangic) && validISO(x.bitis) && x.baslangic <= TODAY && TODAY <= x.bitis);
+    if (!l.length) return false;
+    $('market').innerHTML = l.map(x => `<div class="row mk"><div class="st" style="background:${MARKET_RENK[x.market.toLocaleUpperCase('tr')] || '#5B6B7F'}">${esc(x.market)}</div><div class="p"><b>${esc(x.urun)}</b><span>${esc(str(x.gun))}</span></div><div class="pr num">${esc(nf(x.fiyat))} ₺${num(x.eski_fiyat) ? `<s>${esc(nf(x.eski_fiyat))} ₺</s>` : ''}</div></div>`).join('');
+    setSrc('s-mk', [manSrc(mk)]);
+  });
+
+  card('c-zd', () => {
+    const b = MAN.burclar; if (!isObj(b) || b.tarih !== TODAY || !isObj(b.yorumlar)) return false;
+    const list = ZOD.filter(z => str(b.yorumlar[z[0]]));
+    if (!list.length) return false;
+    const zsel = $('zsel');
+    zsel.innerHTML = list.map(([k, n, sy]) => `<option value="${k}">${sy} ${esc(n)}</option>`).join('');
+    const render = k => { const z = list.find(x => x[0] === k) || list[0];
+      $('zsym').textContent = z[2]; $('zname').textContent = z[1]; $('zdate').textContent = z[3]; $('ztext').textContent = str(b.yorumlar[z[0]]);
+      try { localStorage.setItem('bno-burc', z[0]); } catch (e) {} };
+    let saved = null; try { saved = localStorage.getItem('bno-burc'); } catch (e) {}
+    if (saved && list.some(z => z[0] === saved)) zsel.value = saved;
+    zsel.onchange = () => render(zsel.value); render(zsel.value);
+    setSrc('s-zd', [manSrc(b)]);
+  });
+}
+
+// ---- Şehre bağlı kartlar ----
+let prayTimer;
+function renderPrayer(slug) {
+  const p = D.namaz?.iller?.[slug], t = arr(p?.[TODAY]), tm = arr(p?.[TOMORROW]);
+  if (t.length !== 6 || !t.every(x => /^\d\d:\d\d$/.test(x))) return false;
+  const {h, m} = nowTR(), cur = h * 60 + m;
+  const mins = t.map(x => { const [a, b] = x.split(':').map(Number); return a * 60 + b; });
+  let i = mins.findIndex(v => v > cur); const tomorrow = i < 0;
+  $('pray').innerHTML = t.map((x, k) => `<div class="${k === i ? 'next' : ''}"><span>${PN[k]}</span><b class="num">${x}</b></div>`).join('');
+  let left;
+  if (!tomorrow) left = mins[i] - cur;
+  else if (tm.length === 6 && /^\d\d:\d\d$/.test(tm[0])) { i = 0; const [a, b] = tm[0].split(':').map(Number); left = a * 60 + b + 1440 - cur; }
+  if (left === undefined) $('nextPray').textContent = '';
+  else { const hh = Math.floor(left / 60), mm = left % 60; $('nextPray').innerHTML = `${tomorrow ? 'Yarın ' : ''}${PN[i]} vaktine <b class="num">${hh ? hh + ' sa ' : ''}${mm} dk</b> kaldı`; }
+  show('nextPray', left !== undefined);
+}
+
+function renderCity(slug) {
+  const il = ILLER.find(x => x.slug === slug) || ILLER[0];
+  slug = il.slug;
+  document.querySelectorAll('.cityName').forEach(e => e.textContent = il.ad);
+  try { localStorage.setItem('bno-il', slug); } catch (e) {}
+
+  card('c-fuel', () => {
+    const a = MAN.akaryakit, f = a?.iller?.[slug];
+    if (!isObj(f) || !validISO(a.tarih) || dayDiff(TODAY, a.tarih) > 3 || dayDiff(TODAY, a.tarih) < 0) return false;
+    const dg = isObj(f.degisim) ? f.degisim : {};
+    const l = [['benzin', 'Benzin (95)'], ['motorin', 'Motorin'], ['lpg', 'LPG (otogaz)']].filter(([k]) => num(f[k])).map(([k, n]) => ({n, v: nf(f[k]) + ' ₺', c: dg[k]}));
+    if (!l.length) return false;
+    $('fuel').innerHTML = rows(l, tl);
+    setSrc('s-fuel', [{ad: str(a.kaynak) || 'elle derlendi', not: fmtDate(a.tarih)}]);
+  });
+
+  let wx = null;
+  card('c-wx', () => {
+    const w = D.hava?.iller?.[slug];
+    if (!isObj(w) || !num(w.t) || ageH(D.hava.alindi) > 8) return false;
+    const g = arr(w.gunler), i = g.findIndex(x => x?.tarih === TODAY);
+    if (i < 0 || !num(g[i].max) || !num(g[i].min)) return false;
+    const bu = g[i], ya = g[i + 1];
+    const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true) || '';
+    $('wxT').textContent = deg(w.t); $('wxD').textContent = durum;
+    $('wxR').textContent = num(bu.yagis) ? '%' + bu.yagis : '—';
+    $('wxHL').textContent = `${deg(bu.max)} / ${deg(bu.min)}`;
+    const yaOk = isObj(ya) && num(ya.max) && num(ya.min);
+    $('wxTm').textContent = yaOk ? `${deg(ya.max)} / ${deg(ya.min)}` : ''; show('wxTmC', yaOk);
+    setSrc('s-wx', [D.hava.kaynak]);
+    wx = {t: w.t, durum};
+  });
+
+  card('c-pray', () => {
+    clearInterval(prayTimer);
+    if (renderPrayer(slug) === false) return false;
+    prayTimer = setInterval(() => renderPrayer(slug), 30000);
+    setSrc('s-pray', [D.namaz.kaynak]);
+  });
+
+  card('c-ecz', () => {
+    const e = MAN.eczaneler, {h} = nowTR();
+    const nobetGunu = h < 9 ? YESTERDAY : TODAY; // nöbet 19:00 → ertesi gün 09:00
+    const ilVeri = e?.liste?.[slug];
+    if (!isObj(e) || e.tarih !== nobetGunu || !isObj(ilVeri)) return false;
+    const ilceler = arr(il.ilceler);
+    const avail = Object.keys(ilVeri).filter(k => arr(ilVeri[k]).some(p => str(p?.ad)))
+      .map(k => ({slug: k, ad: ilceler.find(x => x.slug === k)?.ad || k}))
+      .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+    if (!avail.length) return false;
+    const sel2 = $('ilce');
+    sel2.innerHTML = avail.map(x => `<option value="${esc(x.slug)}">${esc(x.ad)}</option>`).join('');
+    let saved = null; try { saved = localStorage.getItem('bno-ilce-' + slug); } catch (er) {}
+    if (saved && avail.some(x => x.slug === saved)) sel2.value = saved;
+    const renderEcz = () => {
+      const ilce = avail.find(x => x.slug === sel2.value) || avail[0];
+      const l = arr(ilVeri[ilce.slug]).filter(p => str(p?.ad));
+      $('ecz').innerHTML = l.slice(0, 3).map(p => {
+        const tel = str(p.tel), tdig = tel.replace(/[^\d+]/g, '');
+        return `<div class="row ecz"><div class="p"><b>${esc(p.ad)}</b><span>${esc(ilce.ad)}${str(p.adres) ? ' · ' + esc(p.adres) : ''}</span></div>${tel ? `<a class="tel num" href="tel:${esc(tdig)}">${esc(tel)}</a>` : ''}</div>`;
+      }).join('');
+      $('eczAll').href = `nobetci-eczane/${encodeURIComponent(slug)}/${encodeURIComponent(ilce.slug)}.html`;
+      $('eczAll').firstChild.textContent = l.length > 3 ? `Tüm nöbetçi eczaneler (${l.length}) ` : 'Tüm nöbetçi eczaneler ';
+      try { localStorage.setItem('bno-ilce-' + slug, ilce.slug); } catch (er) {}
+    };
+    sel2.onchange = renderEcz; renderEcz();
+    $('eczTime').textContent = h >= 9 && h < 19 ? 'Bu gece 19:00 – 09:00' : 'Şu an nöbette';
+    setSrc('s-ecz', [manSrc(e)]);
+  });
+
+  // Üst özet: yalnızca elde olan veriden
+  const parts = [];
+  const usd = arr(D.doviz?.kurlar).find(k => k?.kod === 'USD');
+  if (!$('c-para').hidden && usd && num(usd.deger)) parts.push(`Dolar ${nf(usd.deger)} ₺${num(usd.degisim) ? ', ' + (usd.degisim > 0 ? 'bir önceki güne göre biraz yüksek' : usd.degisim < 0 ? 'bir önceki güne göre biraz düşük' : 'bir önceki günle aynı') : ''}.`);
+  if (wx && wx.durum) parts.push(`${locSuffix(il.ad)} hava ${wx.durum.toLocaleLowerCase('tr')}, ${deg(wx.t)}.`);
+  $('summary').textContent = parts.join(' ');
+  tidy();
+}
+
+function tidy() { // Bütün kartları gizli olan sütun ve ızgaraları da gizle
+  document.querySelectorAll('.col').forEach(c => { c.hidden = ![...c.children].some(x => !x.hidden); });
+  document.querySelectorAll('.grid').forEach(g => { g.hidden = ![...g.children].some(x => !x.hidden); });
+}
+
+(async function main() {
+  const [T, M, IL] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json')]);
+  D = T || {}; MAN = M || {};
+  ILLER = arr(IL?.iller).filter(x => isObj(x) && str(x.slug) && str(x.ad));
+  if (!ILLER.length) ILLER = [{ad: 'Ankara', slug: 'ankara', ilceler: []}];
+  const sel = $('city');
+  sel.innerHTML = ILLER.map(x => `<option value="${esc(x.slug)}">${esc(x.ad)}</option>`).join('');
+  let saved = null; try { saved = localStorage.getItem('bno-il'); } catch (e) {}
+  sel.value = saved && ILLER.some(x => x.slug === saved) ? saved : (ILLER.some(x => x.slug === 'ankara') ? 'ankara' : ILLER[0].slug);
+  sel.addEventListener('change', () => renderCity(sel.value));
+  try { renderGlobal(); } catch (e) { console.warn(e); }
+  try { renderCity(sel.value); } catch (e) { console.warn(e); tidy(); }
+})();
+</script>
+</body>
+</html>

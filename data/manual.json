@@ -1,0 +1,79 @@
+{
+  "_aciklama": "ELLE DOLDURULAN VERİ. Her bölümde '_aciklama' (nasıl doldurulur) ve '_ornek' (biçim örneği) var; bu iki alan sitede GÖSTERİLMEZ. Sitede yalnızca gerçek alanlar (ör. 'iller', 'liste') kullanılır. Bir bölüm boşsa ya da tarihi eskiyse o kart otomatik gizlenir. Tarihler YYYY-AA-GG biçiminde (ör. 2026-12-09). Ondalık sayılarda nokta kullanın (56.90). Düzenledikten sonra dosyanın geçerli JSON olduğundan emin olun (virgül ve tırnaklara dikkat); GitHub'da kaydedince site birkaç dakika içinde güncellenir.",
+
+  "akaryakit": {
+    "_aciklama": "İl bazında litre fiyatları (TL). Anahtar ilin slug'ıdır (data/iller.json'daki 'slug': istanbul, ankara, izmir ...). 'degisim' isteğe bağlıdır: dünkü fiyata göre TL farkı (artış pozitif, düşüş negatif). 'tarih' 3 günden eskiyse kart gizlenir.",
+    "_ornek": {
+      "tarih": "2026-12-09",
+      "kaynak": "Dağıtım şirketi il fiyat listesi",
+      "iller": { "ankara": { "benzin": 56.90, "motorin": 55.40, "lpg": 28.70, "degisim": { "benzin": 0.40, "motorin": 0, "lpg": -0.10 } } }
+    },
+    "tarih": "",
+    "kaynak": "",
+    "iller": {}
+  },
+
+  "eczaneler": {
+    "_aciklama": "Nöbet listesi. 'tarih' nöbetin başladığı gündür (akşam 19:00 → ertesi sabah 09:00). Liste yalnızca o nöbet süresince gösterilir; eski tarihli liste ana sayfada gizlenir. Anahtarlar il ve ilçe slug'ıdır (iller.json). Verisi olan her ilçe için /nobetci-eczane/{il}/{ilce}.html sayfası otomatik üretilir ve sitemap'e eklenir; verisi olmayan ilçeye sayfa üretilmez.",
+    "_ornek": {
+      "tarih": "2026-12-09",
+      "kaynak": "Ankara Eczacı Odası",
+      "liste": { "ankara": { "cankaya": [ { "ad": "Örnek Eczanesi", "adres": "Kızılay Mah. Atatürk Blv. No: 1", "tel": "0312 000 00 00" } ] } }
+    },
+    "tarih": "",
+    "kaynak": "",
+    "liste": {}
+  },
+
+  "super_lig": {
+    "_aciklama": "'sonuclar_tarih' sonuçların oynandığı gün; 4 günden eskiyse sonuçlar gizlenir. 'gunun_maci' içinde yalnızca 'tarih'i bugün olan maçlar gösterilir.",
+    "_ornek": {
+      "sonuclar_tarih": "2026-12-08",
+      "sonuclar": [ { "ev": "Ev sahibi takım", "skor": "2 – 1", "deplasman": "Konuk takım" } ],
+      "gunun_maci": [ { "tarih": "2026-12-09", "saat": "20:00", "ev": "Ev sahibi takım", "deplasman": "Konuk takım" } ]
+    },
+    "kaynak": "",
+    "sonuclar_tarih": "",
+    "sonuclar": [],
+    "gunun_maci": []
+  },
+
+  "tv": {
+    "_aciklama": "Bu akşamın ana kuşak yayınları. Yalnızca 'tarih' bugünse gösterilir. 'tur': Dizi, Film, Yarışma, Eğlence, Haber...",
+    "_ornek": {
+      "tarih": "2026-12-09",
+      "liste": [ { "kanal": "TRT 1", "saat": "20:00", "tur": "Dizi", "ad": "Dizi adı" } ]
+    },
+    "kaynak": "",
+    "tarih": "",
+    "liste": []
+  },
+
+  "market": {
+    "_aciklama": "Aktüel indirimler. Her ürün 'baslangic' ile 'bitis' tarihleri (dahil) arasında gösterilir. 'market': A101, BİM veya ŞOK (renk buna göre seçilir). 'gun' kısa açıklamadır (ör. 'Perşembe aktüel'). Fiyatlar TL, sayı olarak.",
+    "_ornek": {
+      "liste": [ { "market": "A101", "urun": "Ürün adı", "gun": "Perşembe aktüel", "fiyat": 199.00, "eski_fiyat": 249.00, "baslangic": "2026-12-11", "bitis": "2026-12-17" } ]
+    },
+    "kaynak": "",
+    "liste": []
+  },
+
+  "burclar": {
+    "_aciklama": "Günlük burç yorumları; yalnızca 'tarih' bugünse gösterilir. Anahtarlar: koc, boga, ikizler, yengec, aslan, basak, terazi, akrep, yay, oglak, kova, balik. Yorumu olmayan burç listede çıkmaz.",
+    "_ornek": {
+      "tarih": "2026-12-09",
+      "yorumlar": { "koc": "İş, aşk ve sağlık üzerine iki üç cümlelik kısa yorum." }
+    },
+    "kaynak": "",
+    "tarih": "",
+    "yorumlar": {}
+  },
+
+  "gunun_sozu": {
+    "_aciklama": "Sözler listesi; her gün sıradaki söz gösterilir (yılın gününe göre döner). Tarih gerekmez. Liste boşsa söz satırı gizlenir.",
+    "_ornek": {
+      "liste": [ { "soz": "Kısa bir söz.", "soyleyen": "Söyleyen kişi" } ]
+    },
+    "liste": []
+  }
+}

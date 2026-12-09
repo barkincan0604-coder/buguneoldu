@@ -1,0 +1,295 @@
+// Bugün Ne Oldu — otomatik veri toplayıcı. Node 20+; dış bağımlılık yok.
+//
+//   node scripts/fetch.mjs --full    tüm bölümler (her sabah 05:30)
+//   node scripts/fetch.mjs --quick   döviz, bitcoin, hava, gündem (gün içinde 30 dakikada bir)
+//
+// Her kaynak kendi try/catch'i içinde çalışır. Bir kaynak hata verirse data/today.json'daki o bölüm
+// olduğu gibi kalır (son iyi veri), diğer bölümler yine güncellenir. Herhangi bir kaynak hata verdiyse
+// betik 1 koduyla çıkar (GitHub Actions'ta iş kırmızı görünür), ama dosyalar yine yazılır.
+// Veride (zaman damgaları hariç) değişiklik yoksa dosyalara dokunulmaz, böylece boş commit oluşmaz.
+
+import fs from 'node:fs';
+import { ALTIN_KAYNAGI, BIST_KAYNAGI, USER_AGENT } from './config.mjs';
+
+const ROOT = new URL('../', import.meta.url);
+const P = f => new URL(f, ROOT);
+const MODE = process.argv.includes('--quick') ? 'quick' : 'full';
+
+const readJSON = (f, fallback) => {
+  try { return JSON.parse(fs.readFileSync(P(f), 'utf8')); } catch { return fallback; }
+};
+const iller = readJSON('data/iller.json', null)?.iller;
+if (!Array.isArray(iller) || iller.length !== 81) { console.error('data/iller.json okunamadı'); process.exit(2); }
+
+const prev = readJSON('data/today.json', {});
+const hist = readJSON('data/history.json', {});
+const out = structuredClone(prev);
+const history = structuredClone(hist);
+const errors = [];
+const now = new Date();
+
+// ---------- yardımcılar ----------
+const isoTR = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(d); // YYYY-AA-GG
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const TODAY = isoTR(now);
+const TOMORROW = addDays(TODAY, 1);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const round = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+
+async function get(url, { type = 'text', retries = 2, timeout = 20000 } = {}) {
+  let last;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: '*/*' }, signal: AbortSignal.timeout(timeout) });
+      if (r.status === 404) { const e = new Error('HTTP 404'); e.status = 404; throw e; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return type === 'json' ? await r.json() : await r.text();
+    } catch (e) {
+      last = e;
+      if (e.status === 404) throw e;
+      if (i < retries) await sleep(1500 * (i + 1) * (String(e.message).includes('429') ? 4 : 1));
+    }
+  }
+  throw new Error(`${url.split('?')[0]} → ${last?.message || last}`);
+}
+
+async function pool(items, n, fn) {
+  const res = new Array(items.length);
+  let k = 0;
+  await Promise.all(Array.from({ length: n }, async () => {
+    while (k < items.length) { const i = k++; try { res[i] = { ok: true, v: await fn(items[i], i) }; } catch (e) { res[i] = { ok: false, e }; } }
+  }));
+  return res;
+}
+
+async function section(name, fn) {
+  try {
+    const v = await fn();
+    if (v === undefined) return;
+    if (v === null) { delete out[name]; return; }
+    out[name] = { ...v, alindi: now.toISOString() };
+    console.log(`✓ ${name}`);
+  } catch (e) {
+    errors.push(`${name}: ${e.message}`);
+    console.error(`✗ ${name}: ${e.message} (önceki veri korunuyor)`);
+  }
+}
+
+const decode = s => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const trNum = s => parseFloat(String(s).replace(/[%\s]/g, '').replace(/\./g, '').replace(',', '.'));
+
+// ---------- Döviz: TCMB ----------
+const KURLAR = [['USD', 'Dolar'], ['EUR', 'Euro'], ['GBP', 'Sterlin']];
+function parseTCMB(xml) {
+  const m = xml.match(/<Tarih_Date[^>]*Tarih="(\d\d)\.(\d\d)\.(\d{4})"/);
+  if (!m) throw new Error('TCMB: tarih bulunamadı');
+  const tarih = `${m[3]}-${m[2]}-${m[1]}`;
+  const kur = {};
+  for (const [kod] of KURLAR) {
+    const b = xml.match(new RegExp(`<Currency[^>]*Kod="${kod}"[\\s\\S]*?</Currency>`));
+    const unit = +(b?.[0].match(/<Unit>(\d+)<\/Unit>/)?.[1] || 1);
+    const v = parseFloat(b?.[0].match(/<ForexSelling>([\d.]+)<\/ForexSelling>/)?.[1]);
+    if (!(v > 0)) throw new Error('TCMB: ' + kod + ' satış kuru yok');
+    kur[kod] = round(v / unit, 4);
+  }
+  return { tarih, kur };
+}
+
+async function doviz() {
+  const { tarih, kur } = parseTCMB(await get('https://www.tcmb.gov.tr/kurlar/today.xml'));
+  history.tcmb ??= {};
+  history.tcmb[tarih] = kur;
+  // Bir önceki bülten: history.json'da yoksa TCMB arşivinden (hafta sonu/tatil atlanarak) bul.
+  let onceki = Object.keys(history.tcmb).filter(d => d < tarih).sort().pop();
+  if (!onceki || onceki < addDays(tarih, -10)) {
+    for (let i = 1; i <= 10; i++) {
+      const d = addDays(tarih, -i), [y, mo, g] = d.split('-');
+      try {
+        const r = parseTCMB(await get(`https://www.tcmb.gov.tr/kurlar/${y}${mo}/${g}${mo}${y}.xml`, { retries: 1 }));
+        history.tcmb[r.tarih] = r.kur; onceki = r.tarih; break;
+      } catch (e) { if (e.status !== 404 && !String(e.message).includes('404')) throw e; }
+    }
+  }
+  // history.json'da son 30 bülten kalsın
+  history.tcmb = Object.fromEntries(Object.entries(history.tcmb).sort().slice(-30));
+  const ok = onceki ? history.tcmb[onceki] : null;
+  return {
+    kaynak: { ad: 'TCMB', url: 'https://www.tcmb.gov.tr/kurlar/today.xml', not: 'döviz satış kuru' },
+    bulten: tarih,
+    onceki_bulten: onceki || null,
+    kurlar: KURLAR.map(([kod, ad]) => ({
+      kod, ad, deger: kur[kod],
+      degisim: ok?.[kod] ? round((kur[kod] - ok[kod]) / ok[kod] * 100, 2) : null,
+    })),
+  };
+}
+
+// ---------- Bitcoin: CoinGecko ----------
+async function bitcoin() {
+  const j = await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,try&include_24hr_change=true', { type: 'json' });
+  const b = j.bitcoin;
+  if (!(b?.usd > 0) || !(b?.try > 0)) throw new Error('CoinGecko: beklenmeyen yanıt');
+  return {
+    kaynak: { ad: 'CoinGecko', url: 'https://www.coingecko.com/tr/coins/bitcoin', not: '24 saatlik değişim' },
+    usd: b.usd, try: b.try, degisim: round(b.usd_24h_change ?? 0, 2),
+  };
+}
+
+// ---------- Altın (yalnızca onaylanırsa) ----------
+async function altin() {
+  if (ALTIN_KAYNAGI !== 'truncgil') return null; // kapalı → bölüm today.json'dan kaldırılır, sitede gizlenir
+  const j = await get('https://finans.truncgil.com/today.json', { type: 'json' });
+  const satir = (key, ad) => {
+    const x = j[key];
+    const v = trNum(x?.['Satış']);
+    if (!(v > 0)) throw new Error('Truncgil: ' + key + ' yok');
+    return { kod: key, ad, deger: v, degisim: x['Değişim'] != null ? round(trNum(x['Değişim']), 2) : null };
+  };
+  return {
+    kaynak: { ad: 'Truncgil Finans', url: 'https://finans.truncgil.com/', not: 'serbest piyasa satış, günlük değişim' },
+    zaman: j.Update_Date || null,
+    satirlar: [satir('gram-altin', 'Gram altın'), satir('ceyrek-altin', 'Çeyrek altın')],
+  };
+}
+
+// ---------- Hava durumu: Open-Meteo ----------
+async function hava() {
+  const byIl = {};
+  for (let i = 0; i < iller.length; i += 27) {
+    const grp = iller.slice(i, i + 27);
+    const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
+      latitude: grp.map(x => x.lat).join(','),
+      longitude: grp.map(x => x.lon).join(','),
+      current: 'temperature_2m,weather_code,is_day',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+      timezone: 'Europe/Istanbul',
+      forecast_days: '3',
+    });
+    const j = await get(url, { type: 'json' });
+    const arr = Array.isArray(j) ? j : [j];
+    if (arr.length !== grp.length) throw new Error('Open-Meteo: eksik yanıt');
+    arr.forEach((w, k) => {
+      const c = w.current, d = w.daily;
+      if (typeof c?.temperature_2m !== 'number') throw new Error('Open-Meteo: ' + grp[k].slug + ' için veri yok');
+      byIl[grp[k].slug] = {
+        t: Math.round(c.temperature_2m), kod: c.weather_code, gunduz: c.is_day === 1, zaman: c.time,
+        gunler: d.time.map((t, n) => ({
+          tarih: t, kod: d.weather_code[n],
+          max: Math.round(d.temperature_2m_max[n]), min: Math.round(d.temperature_2m_min[n]),
+          yagis: d.precipitation_probability_max[n] ?? null,
+        })),
+      };
+    });
+  }
+  return { kaynak: { ad: 'Open-Meteo', url: 'https://open-meteo.com/' }, iller: byIl };
+}
+
+// ---------- Namaz vakitleri: Aladhan (method=13, Diyanet) ----------
+// Not: Diyanet'in "İmsak" vakti Aladhan'daki "Fajr" alanına karşılık gelir (Aladhan'ın "Imsak" alanı 10 dk erkendir).
+async function namaz() {
+  const gunler = [TODAY, TOMORROW];
+  const isler = iller.flatMap(il => gunler.map(g => ({ il, g })));
+  const sonuc = await pool(isler, 4, async ({ il, g }) => {
+    const [y, m, d] = g.split('-');
+    const j = await get(`https://api.aladhan.com/v1/timings/${d}-${m}-${y}?latitude=${il.lat}&longitude=${il.lon}&method=13&timezonestring=Europe/Istanbul`, { type: 'json', retries: 3 });
+    const t = j?.data?.timings;
+    const v = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map(k => String(t?.[k] || '').slice(0, 5));
+    if (!v.every(x => /^\d\d:\d\d$/.test(x))) throw new Error('Aladhan: ' + il.slug + ' ' + g + ' biçim hatası');
+    return v;
+  });
+  const onceki = prev.namaz?.iller || {};
+  const byIl = {};
+  let hata = 0;
+  isler.forEach(({ il, g }, i) => {
+    byIl[il.slug] ??= {};
+    if (sonuc[i].ok) byIl[il.slug][g] = sonuc[i].v;
+    else { hata++; if (onceki[il.slug]?.[g]) byIl[il.slug][g] = onceki[il.slug][g]; }
+  });
+  if (hata === isler.length) throw new Error('Aladhan: hiçbir istek başarılı olmadı — ' + sonuc[0].e?.message);
+  if (hata) errors.push(`namaz: ${hata}/${isler.length} istek başarısız (eksikler önceki veriden)`);
+  return { kaynak: { ad: 'Aladhan (Diyanet yöntemi)', url: 'https://aladhan.com/' }, iller: byIl };
+}
+
+// ---------- Tarihte bugün: Vikipedi ----------
+// Metin önce Türkçe kurallarıyla küçültülür (İ→i, I→ı), sonra aranır.
+const KACIN = /savaş|harp|muharebe|katliam|soykırım|terör|bomba|saldırı|suikast|idam|öldür|darbe|seçim|parti|ermeni|kürt|pkk|israil|filistin|cinsel|tecavüz|kilise|cami|dini|nazi|holokost|işgal|isyan|ayaklanma|intihar|deprem|kazası|kazada|yangın|cinayet|ölü|yaralı|gözaltı|tutuklan|hükümet|başbakan|cumhurbaşkan/;
+const TR = /türk|osmanlı|istanbul|ankara|izmir|anadolu|atatürk/;
+const ILGI = /ilk |keşf|icat|uzay|bilim|açıldı|kuruldu|yayımlandı|rekor|uçuş|tren|demiryolu|radyo|televizyon|bilgisayar|internet|müze|kütüphane|olimpiyat|nobel|film|roman|patent|telefon|aşı|teleskop|köprü/;
+async function tarihte() {
+  const [, m, d] = TODAY.split('-');
+  const j = await get(`https://tr.wikipedia.org/api/rest_v1/feed/onthisday/events/${m}/${d}`, { type: 'json' });
+  const low = e => e.text.toLocaleLowerCase('tr');
+  const ev = (j.events || []).filter(e => e.text && e.year && e.text.length < 220 && !KACIN.test(low(e)));
+  if (!ev.length) throw new Error('Vikipedi: uygun olay yok');
+  const puan = e => (TR.test(low(e)) ? 3 : 0) + (ILGI.test(low(e)) ? 2 : 0) + (e.pages?.length ? 1 : 0) + (e.year < 2000 ? 1 : 0);
+  ev.sort((a, b) => puan(b) - puan(a) || a.year - b.year);
+  const e = ev[0];
+  return {
+    kaynak: { ad: 'Vikipedi', url: `https://tr.wikipedia.org/wiki/${encodeURIComponent(new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(TODAY + 'T12:00:00Z')).replace(' ', '_'))}`, not: 'CC BY-SA 4.0' },
+    tarih: TODAY, yil: e.year, metin: e.text.trim(),
+    link: e.pages?.[0]?.content_urls?.desktop?.page || null,
+  };
+}
+
+// ---------- Günün gündemi: ajans RSS (yalnızca başlık + link) ----------
+const RSS = [
+  { ad: 'TRT Haber', url: 'https://www.trthaber.com/manset_articles.rss' },
+  { ad: 'Anadolu Ajansı', url: 'https://www.aa.com.tr/tr/rss/default?cat=guncel' },
+];
+async function gundem() {
+  let son;
+  for (const k of RSS) {
+    try {
+      const xml = await get(k.url);
+      const items = [...xml.matchAll(/<item\b[\s\S]*?<\/item>/g)].map(x => x[0]).map(it => ({
+        baslik: decode(it.match(/<title>([\s\S]*?)<\/title>/)?.[1] || ''),
+        link: decode(it.match(/<link>([\s\S]*?)<\/link>/)?.[1] || ''),
+        zaman: it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]?.trim(),
+      })).filter(x => x.baslik.length > 10 && /^https:\/\//.test(x.link));
+      const it = items[0];
+      if (!it) throw new Error(k.ad + ': başlık bulunamadı');
+      const z = it.zaman ? new Date(it.zaman) : null;
+      return { kaynak: { ad: k.ad, url: k.url }, baslik: it.baslik, link: it.link, zaman: z && !isNaN(z) ? z.toISOString() : null };
+    } catch (e) { son = e; console.error(`  ${k.ad} RSS: ${e.message}`); }
+  }
+  throw son;
+}
+
+// ---------- çalıştır ----------
+const stale = (name, field = 'tarih') => !out[name] || (name === 'namaz' ? !out.namaz.iller?.ankara?.[TODAY] : out[name][field] !== TODAY);
+
+await section('doviz', doviz);
+await section('bitcoin', bitcoin);
+await section('altin', altin);
+if (!BIST_KAYNAGI) delete out.bist;
+await section('hava', hava);
+await section('gundem', gundem);
+if (MODE === 'full' || stale('namaz')) await section('namaz', namaz);
+if (MODE === 'full' || stale('tarihte')) await section('tarihte', tarihte);
+
+// ---------- yaz (yalnızca değiştiyse) ----------
+const strip = o => JSON.stringify(o, (k, v) => (k === 'alindi' || k === 'updatedAt' ? undefined : v));
+let degisti = false;
+if (strip(out) !== strip(prev)) {
+  out.updatedAt = now.toISOString();
+  const sirali = { updatedAt: out.updatedAt, ...Object.fromEntries(Object.entries(out).filter(([k]) => k !== 'updatedAt')) };
+  fs.writeFileSync(P('data/today.json'), JSON.stringify(sirali, null, 1) + '\n');
+  degisti = true;
+}
+if (JSON.stringify(history) !== JSON.stringify(hist)) {
+  fs.writeFileSync(P('data/history.json'), JSON.stringify(history, null, 1) + '\n');
+  degisti = true;
+}
+console.log(degisti ? `Veri güncellendi (${MODE}).` : `Değişiklik yok (${MODE}).`);
+
+if (errors.length) {
+  const msg = 'Hata veren kaynaklar:\n- ' + errors.join('\n- ');
+  console.error(msg);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Veri güncelleme\n${msg}\n`);
+  process.exit(1);
+}

@@ -1,0 +1,100 @@
+# Veri güncelleme ve yayın.
+# Saatler UTC'dir (Türkiye = UTC+3). GitHub zamanlanmış işleri yoğunlukta birkaç dakika geç başlatabilir.
+name: Veri güncelle ve yayınla
+
+on:
+  schedule:
+    - cron: '30 2 * * *'       # 05:30 TSİ — tam güncelleme (namaz vakitleri, tarihte bugün dahil)
+    - cron: '0,30 3-20 * * *'  # 06:00–23:30 TSİ, 30 dakikada bir — döviz, bitcoin, hava, gündem
+    - cron: '0 21 * * *'       # 24:00 TSİ — aynı hızlı güncelleme
+  push:
+    branches: [main]           # manual.json ya da kod değişince sayfaları üret ve yayınla
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: 'Güncelleme türü'
+        type: choice
+        options: [full, quick]
+        default: full
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: guncelle-ve-yayinla
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Veriyi çek
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true   # bir kaynak hata verse de son iyi veriyle yayına devam et; iş sonda kırmızı olur
+        env:
+          MOD: ${{ github.event_name == 'workflow_dispatch' && inputs.mod || (github.event.schedule == '30 2 * * *' && 'full' || 'quick') }}
+        run: node scripts/fetch.mjs --$MOD
+
+      - name: Eczane sayfalarını ve sitemap'i üret
+        run: node scripts/build.mjs
+
+      - name: Değişiklikleri commit'le
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data nobetci-eczane sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok, commit atılmadı."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Veri güncellemesi $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do
+              git pull --rebase --quiet && git push && break
+              sleep 5
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Yayın klasörünü hazırla
+        id: site
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          mkdir -p _site
+          cp index.html hakkinda.html robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png og.png _site/
+          cp -r data _site/
+          if [ -d nobetci-eczane ]; then cp -r nobetci-eczane _site/; fi
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v6
+        if: steps.site.outcome == 'success'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.site.outcome == 'success'
+        with:
+          path: _site
+
+      - name: GitHub Pages'e yayınla
+        id: deploy
+        if: steps.site.outcome == 'success'
+        uses: actions/deploy-pages@v5
+
+      - name: Veri kaynağı hatası varsa işi kırmızı yap
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::Bir ya da daha fazla veri kaynağı hata verdi. Site son iyi veriyle yayında. Ayrıntı için 'Veriyi çek' adımına bakın."
+          exit 1
