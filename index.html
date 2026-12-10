@@ -337,7 +337,7 @@ const DISHES = [
   ['Zeytinyağlı barbunya','Taze barbunyayla, soğuk servis edilen bir yaz-sonbahar klasiği.',['70 dk','Kolay','4 kişilik'],'ys']
 ];
 
-let D = {}, MAN = {}, ILLER = [];
+let D = {}, MAN = {}, ECZ = {}, ILLER = [];
 const TODAY = isoTR(), TOMORROW = addDays(TODAY, 1), YESTERDAY = addDays(TODAY, -1);
 const DOY = dayDiff(TODAY, TODAY.slice(0, 4) + '-01-01');
 
@@ -485,13 +485,18 @@ function renderCity(slug) {
   try { localStorage.setItem('bno-il', slug); } catch (e) {}
 
   card('c-fuel', () => {
-    const a = MAN.akaryakit, f = a?.iller?.[slug];
-    if (!isObj(f) || !validISO(a.tarih) || dayDiff(TODAY, a.tarih) > 3 || dayDiff(TODAY, a.tarih) < 0) return false;
+    // Önce EPDK (otomatik, today.json); yoksa ya da eskiyse elle girilen veri (manual.json)
+    const e = D.akaryakit, ef = e?.iller?.[slug];
+    const otomatik = isObj(ef) && validISO(ef.tarih) && dayDiff(TODAY, ef.tarih) >= 0 && dayDiff(TODAY, ef.tarih) <= 1 && ageH(e.alindi) < 36;
+    const a = otomatik ? e : MAN.akaryakit, f = otomatik ? ef : a?.iller?.[slug];
+    if (!otomatik && (!isObj(f) || !validISO(a.tarih) || dayDiff(TODAY, a.tarih) > 3 || dayDiff(TODAY, a.tarih) < 0)) return false;
     const dg = isObj(f.degisim) ? f.degisim : {};
     const l = [['benzin', 'Benzin (95)'], ['motorin', 'Motorin'], ['lpg', 'LPG (otogaz)']].filter(([k]) => num(f[k])).map(([k, n]) => ({n, v: nf(f[k]) + ' ₺', c: dg[k]}));
     if (!l.length) return false;
     $('fuel').innerHTML = rows(l, tl);
-    setSrc('s-fuel', [{ad: str(a.kaynak) || 'elle derlendi', not: fmtDate(a.tarih)}]);
+    setSrc('s-fuel', otomatik
+      ? [{ad: e.kaynak?.ad, url: e.kaynak?.url, not: `${str(e.kaynak?.not)}, ${fmtDate(f.tarih)}`}]
+      : [{ad: str(a.kaynak) || 'elle derlendi', not: fmtDate(a.tarih)}]);
   });
 
   let wx = null;
@@ -519,10 +524,13 @@ function renderCity(slug) {
   });
 
   card('c-ecz', () => {
-    const e = MAN.eczaneler, {h} = nowTR();
+    const {h} = nowTR();
     const nobetGunu = h < 9 ? YESTERDAY : TODAY; // nöbet 19:00 → ertesi gün 09:00
-    const ilVeri = e?.liste?.[slug];
-    if (!isObj(e) || e.tarih !== nobetGunu || !isObj(ilVeri)) return false;
+    // Önce oda sitelerinden otomatik okunan liste (data/eczane.json), yoksa elle girilen (manual.json)
+    const oto = ECZ?.gunler?.[nobetGunu]?.[slug], el = MAN.eczaneler;
+    const ilVeri = isObj(oto?.ilceler) ? oto.ilceler : (isObj(el) && el.tarih === nobetGunu ? el.liste?.[slug] : null);
+    const kaynak = isObj(oto?.ilceler) ? {ad: str(oto.kaynak?.ad), url: oto.kaynak?.url} : manSrc(el);
+    if (!isObj(ilVeri)) return false;
     const ilceler = arr(il.ilceler);
     const avail = Object.keys(ilVeri).filter(k => arr(ilVeri[k]).some(p => str(p?.ad)))
       .map(k => ({slug: k, ad: ilceler.find(x => x.slug === k)?.ad || k}))
@@ -537,7 +545,7 @@ function renderCity(slug) {
       const l = arr(ilVeri[ilce.slug]).filter(p => str(p?.ad));
       $('ecz').innerHTML = l.slice(0, 3).map(p => {
         const tel = str(p.tel), tdig = tel.replace(/[^\d+]/g, '');
-        return `<div class="row ecz"><div class="p"><b>${esc(p.ad)}</b><span>${esc(ilce.ad)}${str(p.adres) ? ' · ' + esc(p.adres) : ''}</span></div>${tel ? `<a class="tel num" href="tel:${esc(tdig)}">${esc(tel)}</a>` : ''}</div>`;
+        return `<div class="row ecz"><div class="p"><b>${esc(p.ad)}</b><span>${str(p.adres) ? esc(p.adres) : esc(ilce.ad)}${str(p.not) ? ' · ' + esc(p.not) : ''}</span></div>${tel ? `<a class="tel num" href="tel:${esc(tdig)}">${esc(tel)}</a>` : ''}</div>`;
       }).join('');
       $('eczAll').href = `nobetci-eczane/${encodeURIComponent(slug)}/${encodeURIComponent(ilce.slug)}.html`;
       $('eczAll').firstChild.textContent = l.length > 3 ? `Tüm nöbetçi eczaneler (${l.length}) ` : 'Tüm nöbetçi eczaneler ';
@@ -545,7 +553,7 @@ function renderCity(slug) {
     };
     sel2.onchange = renderEcz; renderEcz();
     $('eczTime').textContent = h >= 9 && h < 19 ? 'Bu gece 19:00 – 09:00' : 'Şu an nöbette';
-    setSrc('s-ecz', [manSrc(e)]);
+    setSrc('s-ecz', [kaynak]);
   });
 
   // Üst özet: yalnızca elde olan veriden
@@ -563,8 +571,10 @@ function tidy() { // Bütün kartları gizli olan sütun ve ızgaraları da gizl
 }
 
 (async function main() {
-  const [T, M, IL] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json')]);
-  D = T || {}; MAN = M || {};
+  const [T, M, IL, BZ, EZ] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json'), load('data/burc.json'), load('data/eczane.json')]);
+  D = T || {}; MAN = M || {}; ECZ = EZ || {};
+  // Burç: her sabah otomatik yazılan data/burc.json; bugünün değilse manual.json'daki elle girilen yorumlar
+  if (isObj(BZ) && BZ.tarih === TODAY) MAN.burclar = BZ;
   ILLER = arr(IL?.iller).filter(x => isObj(x) && str(x.slug) && str(x.ad));
   if (!ILLER.length) ILLER = [{ad: 'Ankara', slug: 'ankara', ilceler: []}];
   const sel = $('city');

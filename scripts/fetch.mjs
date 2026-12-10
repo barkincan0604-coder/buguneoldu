@@ -1,7 +1,9 @@
 // Bugün Ne Oldu — otomatik veri toplayıcı. Node 20+; dış bağımlılık yok.
 //
 //   node scripts/fetch.mjs --full    tüm bölümler (her sabah 05:30)
-//   node scripts/fetch.mjs --quick   döviz, bitcoin, hava, gündem (gün içinde 30 dakikada bir)
+//   node scripts/fetch.mjs --quick   döviz, bitcoin, altın, hava, gündem (gün içinde 30 dakikada bir);
+//                                    akaryakıt son alımdan 10,5 saat geçtiyse (günde ikinci kez, ~16:30)
+// Bölüm kaynakları ayrı dosyalarda: scripts/sources/<bolum>.mjs
 //
 // Her kaynak kendi try/catch'i içinde çalışır. Bir kaynak hata verirse data/today.json'daki o bölüm
 // olduğu gibi kalır (son iyi veri), diğer bölümler yine güncellenir. Herhangi bir kaynak hata verdiyse
@@ -10,6 +12,8 @@
 
 import fs from 'node:fs';
 import { ALTIN_KAYNAGI, BIST_KAYNAGI, USER_AGENT } from './config.mjs';
+import { akaryakit as akaryakitKaynagi } from './sources/akaryakit.mjs';
+import { eczane as eczaneKaynagi } from './sources/eczane.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const P = f => new URL(f, ROOT);
@@ -260,6 +264,48 @@ async function gundem() {
   throw son;
 }
 
+// ---------- Akaryakıt: EPDK (scripts/sources/akaryakit.mjs) ----------
+// Günde iki kez: 05:30 tam güncellemede ve son alımdan 10,5 saat geçmişse ilk hızlı güncellemede (~16:30).
+async function akaryakitBolumu() {
+  const { veri, hatalar } = await akaryakitKaynagi({ iller, bugun: TODAY, dun: addDays(TODAY, -1), onceki: prev.akaryakit, userAgent: USER_AGENT });
+  if (hatalar.length) errors.push(`akaryakit: ${hatalar.length}/81 il alınamadı (önceki veri korundu) — ${hatalar[0]}`);
+  return veri;
+}
+// ---------- Nöbetçi eczane: il eczacı odaları (scripts/sources/eczane.mjs) → data/eczane.json ----------
+// 05:30 tam güncellemede, sonra 08:30 ve 18:30'dan sonraki ilk hızlı güncellemede yenilenir.
+// Dosyada bugünün ve dünün listesi durur (dünkü liste gece 00:00–09:00 arası hâlâ geçerli nöbettir).
+const eczPrev = readJSON('data/eczane.json', {});
+const eczOut = structuredClone(eczPrev);
+function eczaneZamani() {
+  if (MODE === 'full' || !eczPrev.gunler?.[TODAY]) return true;
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+  const dk = +p.hour * 60 + +p.minute;
+  const nokta = [18 * 60 + 30, 8 * 60 + 30].find(n => dk >= n); // bugün geçilen en son yenileme noktası
+  if (nokta === undefined) return false;
+  const son = eczPrev.alindi ? new Date(eczPrev.alindi) : null;
+  if (!son || isoTR(son) !== TODAY) return true;
+  const sp = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(son).map(x => [x.type, x.value]));
+  return +sp.hour * 60 + +sp.minute < nokta;
+}
+async function eczaneBolumu() {
+  try {
+    const { veri, hatalar, uyarilar } = await eczaneKaynagi({ iller, gun: TODAY, userAgent: USER_AGENT });
+    uyarilar.forEach(u => console.warn('  ' + u));
+    hatalar.forEach(h => errors.push('eczane: ' + h));
+    // Bugünün listesi: yeni okunan iller + (okunamayan iller için) bugün daha önce okunmuş liste
+    eczOut.gunler = { [YESTERDAY_]: eczPrev.gunler?.[YESTERDAY_], [TODAY]: { ...(eczPrev.gunler?.[TODAY] || {}), ...veri } };
+    if (!eczOut.gunler[YESTERDAY_]) delete eczOut.gunler[YESTERDAY_];
+    eczOut.alindi = now.toISOString();
+    console.log(`✓ eczane (${Object.keys(veri).join(', ')})`);
+  } catch (e) {
+    errors.push('eczane: ' + e.message);
+    console.error(`✗ eczane: ${e.message} (önceki veri korunuyor)`);
+  }
+}
+const YESTERDAY_ = addDays(TODAY, -1);
+
+const yasSaat = name => (out[name]?.alindi ? (now - new Date(out[name].alindi)) / 36e5 : Infinity);
+
 // ---------- çalıştır ----------
 const stale = (name, field = 'tarih') => !out[name] || (name === 'namaz' ? !out.namaz.iller?.ankara?.[TODAY] : out[name][field] !== TODAY);
 
@@ -271,6 +317,8 @@ await section('hava', hava);
 await section('gundem', gundem);
 if (MODE === 'full' || stale('namaz')) await section('namaz', namaz);
 if (MODE === 'full' || stale('tarihte')) await section('tarihte', tarihte);
+if (MODE === 'full' || yasSaat('akaryakit') >= 10.5) await section('akaryakit', akaryakitBolumu);
+if (eczaneZamani()) await eczaneBolumu();
 
 // ---------- yaz (yalnızca değiştiyse) ----------
 const strip = o => JSON.stringify(o, (k, v) => (k === 'alindi' || k === 'updatedAt' ? undefined : v));
@@ -279,6 +327,15 @@ if (strip(out) !== strip(prev)) {
   out.updatedAt = now.toISOString();
   const sirali = { updatedAt: out.updatedAt, ...Object.fromEntries(Object.entries(out).filter(([k]) => k !== 'updatedAt')) };
   fs.writeFileSync(P('data/today.json'), JSON.stringify(sirali, null, 1) + '\n');
+  degisti = true;
+}
+// alindi da karşılaştırılır: yenileme zamanı kaydedilmezse sonraki her hızlı güncelleme odayı yeniden sorardı
+if (JSON.stringify(eczOut) !== JSON.stringify(eczPrev)) {
+  const { gunler = {} } = eczOut;
+  fs.writeFileSync(P('data/eczane.json'), JSON.stringify({
+    _aciklama: 'OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.',
+    alindi: eczOut.alindi, gunler,
+  }, null, 1) + '\n');
   degisti = true;
 }
 if (JSON.stringify(history) !== JSON.stringify(hist)) {

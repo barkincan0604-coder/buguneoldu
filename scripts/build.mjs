@@ -1,6 +1,6 @@
 // Nöbetçi eczane sayfalarını ve sitemap.xml'i üretir. Node 20+; dış bağımlılık yok.
 //   node scripts/build.mjs
-// - Yalnızca data/manual.json'da eczane verisi olan ilçeler için /nobetci-eczane/{il}/{ilce}.html üretilir.
+// - Yalnızca eczane verisi olan ilçeler (data/eczane.json ya da data/manual.json) için /nobetci-eczane/{il}/{ilce}.html üretilir.
 // - nobetci-eczane/ klasörü her seferinde baştan üretilir (verisi kaldırılan ilçenin sayfası da kalkar).
 import fs from 'node:fs';
 import { SITE_URL } from './config.mjs';
@@ -30,16 +30,29 @@ const tarihYazi = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('tr-TR'
 const outDir = P('nobetci-eczane/');
 fs.rmSync(outDir, { recursive: true, force: true });
 
-const ecz = isObj(manual.eczaneler) ? manual.eczaneler : {};
-const tarih = /^\d{4}-\d\d-\d\d$/.test(str(ecz.tarih)) ? ecz.tarih : null;
+// Kaynaklar: data/eczane.json (otomatik, oda siteleri) + data/manual.json > eczaneler (elle).
+// Bir il otomatik listede varsa o il için otomatik liste kullanılır; yoksa elle girilen.
+// Otomatik listede en yeni gün (bugün; yoksa dün) alınır. Her il kendi tarihi ve kaynağıyla sayfalanır.
+const auto = readJSON('data/eczane.json', {});
+const ilListeleri = {}; // ilSlug → { tarih, kaynak:{ad,url}, ilceler }
+{
+  const ecz = isObj(manual.eczaneler) ? manual.eczaneler : {};
+  const mt = /^\d{4}-\d\d-\d\d$/.test(str(ecz.tarih)) ? ecz.tarih : null;
+  if (mt && isObj(ecz.liste)) for (const [il, ilceler] of Object.entries(ecz.liste))
+    if (isObj(ilceler)) ilListeleri[il] = { tarih: mt, kaynak: { ad: str(ecz.kaynak) || 'elle derlendi' }, ilceler };
+  const gunler = isObj(auto.gunler) ? Object.keys(auto.gunler).filter(g => /^\d{4}-\d\d-\d\d$/.test(g) && g <= today).sort() : [];
+  const g = gunler.pop();
+  if (g) for (const [il, v] of Object.entries(auto.gunler[g] || {}))
+    if (isObj(v?.ilceler) && (!ilListeleri[il] || ilListeleri[il].tarih <= g)) ilListeleri[il] = { tarih: g, kaynak: v.kaynak || {}, ilceler: v.ilceler };
+}
 const sayfalar = [];
 const uyari = [];
 
-if (tarih && isObj(ecz.liste)) {
-  for (const [ilSlug, ilceMap] of Object.entries(ecz.liste)) {
+{
+  for (const [ilSlug, { tarih, kaynak, ilceler: ilceMap }] of Object.entries(ilListeleri)) {
     const il = iller.find(x => x.slug === ilSlug);
     if (!il) { uyari.push(`Bilinmeyen il: ${ilSlug}`); continue; }
-    if (!isObj(ilceMap)) continue;
+    const kaynakHtml = kaynak.url && /^https:\/\//.test(kaynak.url) ? `<a href="${esc(kaynak.url)}" rel="noopener">${esc(kaynak.ad)}</a>` : esc(kaynak.ad || 'elle derlendi');
     const ilceler = Object.entries(ilceMap)
       .map(([slug, list]) => ({ ilce: il.ilceler.find(x => x.slug === slug), slug, list: (Array.isArray(list) ? list : []).filter(p => str(p?.ad)) }))
       .filter(x => { if (!x.ilce) uyari.push(`Bilinmeyen ilçe: ${ilSlug}/${x.slug}`); return x.ilce && x.list.length; });
@@ -47,9 +60,9 @@ if (tarih && isObj(ecz.liste)) {
     for (const { ilce, list } of ilceler) {
       const kart = list.map(p => {
         const tel = str(p.tel), dig = tel.replace(/[^\d+]/g, '');
-        const adres = [str(p.adres), `${ilce.ad} / ${il.ad}`].filter(Boolean).join(', ');
-        const harita = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${str(p.ad)} ${adres}`);
-        return `<article class="ph"><b class="disp">${esc(p.ad)}</b><div class="addr">${esc(adres)}</div>${tel ? `<div class="tel">${esc(tel)}</div>` : ''}
+        const adres = str(p.adres) || `${ilce.ad} / ${il.ad}`;
+        const harita = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${str(p.ad)} ${adres}${/\/\s*\S+$/.test(adres) ? '' : `, ${ilce.ad} / ${il.ad}`}`);
+        return `<article class="ph"><b class="disp">${esc(p.ad)}</b><div class="addr">${esc(adres)}</div>${str(p.not) ? `<div class="not">${esc(p.not)}</div>` : ''}${tel ? `<div class="tel">${esc(tel)}</div>` : ''}
 <div class="acts">${dig ? `<a class="call" href="tel:${esc(dig)}">Ara</a>` : ''}<a class="map" href="${esc(harita)}" target="_blank" rel="noopener">Yol tarifi</a></div></article>`;
       }).join('\n');
       const diger = ilceler.filter(x => x.ilce.slug !== ilce.slug);
@@ -65,12 +78,12 @@ if (tarih && isObj(ecz.liste)) {
         .replaceAll('{{SITE}}', SITE_URL)
         .replaceAll('{{TARIH_YAZI}}', esc(tarihYazi(tarih)))
         .replaceAll('{{TARIH}}', tarih)
-        .replaceAll('{{KAYNAK}}', esc(str(ecz.kaynak) || 'elle derlendi'))
+        .replaceAll('{{KAYNAK}}', kaynakHtml)
         .replace('{{LISTE}}', () => kart)
         .replace('{{DIGER}}', () => digerHtml);
       fs.mkdirSync(P(`nobetci-eczane/${il.slug}/`), { recursive: true });
       fs.writeFileSync(P(yol), html);
-      sayfalar.push(yol);
+      sayfalar.push({ yol, tarih });
     }
   }
 }
@@ -79,7 +92,7 @@ if (tarih && isObj(ecz.liste)) {
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
   { loc: `${SITE_URL}/hakkinda.html`, lastmod: null, freq: 'monthly', pr: '0.3' },
-  ...sayfalar.map(y => ({ loc: `${SITE_URL}/${y}`, lastmod: tarih, freq: 'daily', pr: '0.6' })),
+  ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

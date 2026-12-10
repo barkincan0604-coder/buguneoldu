@@ -4,7 +4,8 @@ name: Veri güncelle ve yayınla
 
 on:
   schedule:
-    - cron: '30 2 * * *'       # 05:30 TSİ — tam güncelleme (namaz vakitleri, tarihte bugün dahil)
+    - cron: '30 2 * * *'       # 05:30 TSİ — tam güncelleme (namaz vakitleri, tarihte bugün, akaryakıt dahil)
+                               # akaryakıt ayrıca son alımdan 10,5 saat sonraki ilk hızlı güncellemede (~16:30) yenilenir
     - cron: '0,30 3-20 * * *'  # 06:00–23:30 TSİ, 30 dakikada bir — döviz, bitcoin, hava, gündem
     - cron: '0 21 * * *'       # 24:00 TSİ — aynı hızlı güncelleme
   push:
@@ -30,7 +31,7 @@ concurrency:
 jobs:
   guncelle:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30   # akaryakıt (81 il, EPDK) tek başına ~5 dk sürer
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

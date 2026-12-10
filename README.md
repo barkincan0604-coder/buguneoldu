@@ -2,35 +2,64 @@
 
 Sabah tek bakışta okunan, reklamsız, Türkçe günlük özet sayfası. GitHub Pages'te çalışır; veriyi GitHub Actions günceller. Ek sunucu yoktur.
 
+## Nasıl güncellerim?
+
+Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kaydettiğiniz anda site kendiliğinden güncellenir** (2–3 dakika sürer).
+
+1. https://github.com/barkincan0604-coder/buguneoldu adresini açın ve giriş yapın.
+2. `data` klasörüne, sonra `manual.json` dosyasına tıklayın.
+3. Sağ üstteki **kalem simgesine** (Edit this file) tıklayın.
+4. Değiştirmek istediğiniz bölümü düzenleyin. Her bölümün içindeki `_ornek` alanı doğru biçimi gösterir; onu kopyalayıp gerçek alanlara kendi bilginizi yazabilirsiniz.
+5. Sağ üstte yeşil **Commit changes…** düğmesine, açılan pencerede yine **Commit changes**'a basın.
+6. 2–3 dakika sonra buguneoldu.com'u yenileyin. İlerlemeyi depodaki **Actions** sekmesinden izleyebilirsiniz (yeşil tik = yayında).
+
+**Dikkat edilecekler**
+- Tarihler `2026-12-10` biçiminde (yıl-ay-gün). Ondalıklarda nokta: `199.90`.
+- Her satırın sonundaki virgüller ve tırnaklar önemli. Bir hata yaparsanız Actions sekmesinde iş kırmızı olur ve site **eski hâliyle kalır** (bozulmaz); dosyayı düzeltip yeniden kaydetmeniz yeterli.
+- Tarihi geçmiş bilgi sitede kendiliğinden gizlenir; eski kayıtları silmek zorunda değilsiniz.
+
+**Hangi bölüm elle, hangisi otomatik?**
+
+| Bölüm | Nasıl güncellenir |
+|---|---|
+| Döviz, altın, bitcoin, hava, namaz vakitleri, gündem, tarihte bugün | Otomatik (GitHub Actions) |
+| Akaryakıt | Otomatik, EPDK'dan günde 2 kez (05:30 ve ~16:30) |
+| Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
+| Nöbetçi eczane | Otomatik, eczacı odası sitelerinden günde 2 kez (08:30, 18:30) → `data/eczane.json`. Şu an Ankara + Kırıkkale. Diğer iller için `manual.json > eczaneler` |
+| Süper Lig, TV, market, günün sözü | **Elle**, `data/manual.json` |
+| BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |
+
 ## Dosyalar
 
 | Yol | Ne işe yarar |
 |---|---|
 | `index.html` | Ana sayfa. Veriyi `data/*.json` dosyalarından okur; boş ya da eski bölümün kartı gizlenir. |
 | `hakkinda.html` | Hakkında, veri kaynakları ve gizlilik. |
-| `data/today.json` | **Otomatik.** Döviz, bitcoin, hava, namaz, gündem, tarihte bugün. Elle düzenlemeyin. |
+| `data/today.json` | **Otomatik.** Döviz, altın, bitcoin, hava, namaz, gündem, tarihte bugün, akaryakıt. Elle düzenlemeyin. |
 | `data/history.json` | **Otomatik.** Dünle farkı hesaplamak için son 30 TCMB bülteni. |
-| `data/manual.json` | **Elle.** Akaryakıt, nöbetçi eczane, Süper Lig, TV, market, burç, günün sözü. Nasıl doldurulacağı dosyanın içinde yazıyor. |
+| `data/burc.json` | **Otomatik.** Günün burç yorumları (Claude bulut görevi). |
+| `data/manual.json` | **Elle.** Nöbetçi eczane, Süper Lig, TV, market, günün sözü (+ yedek akaryakıt ve burç). |
 | `data/iller.json` | 81 il, 973 ilçe ([turkiye-api](https://github.com/ubeydeozdmr/turkiye-api), MIT). |
 | `scripts/fetch.mjs` | Veri toplayıcı (`--full` / `--quick`). |
+| `scripts/sources/akaryakit.mjs` | EPDK akaryakıt kaynağı. |
+| `scripts/sources/eczane.mjs` | Eczacı odası nöbet listesi okuyucuları (her oda için bir kayıt; yalnızca robots.txt'si izin veren ve erişim koruması olmayan siteler). |
+| `data/eczane.json` | **Otomatik.** Bugünün ve dünün nöbet listeleri. |
+| `scripts/burc-gorevi.md`, `scripts/burc-dogrula.mjs` | Burç görevinin talimatı ve yayın öncesi denetimi. |
 | `scripts/build.mjs` | Nöbetçi eczane sayfalarını ve `sitemap.xml`'i üretir. |
 | `scripts/config.mjs` | Altın / BIST kaynağı açma-kapama. |
-| `nobetci-eczane/` | **Otomatik üretilir**, elle düzenlemeyin. |
+| `nobetci-eczane/` | **Otomatik üretilir**, elle düzenlemeyin. Yalnızca verisi olan ilçelere sayfa açılır. |
 
 ## Zamanlama
 
-`.github/workflows/update.yml`:
-- 05:30 TSİ: tam güncelleme
-- 06:00–24:00 TSİ, 30 dakikada bir: döviz, bitcoin, hava, gündem
+`.github/workflows/update.yml` (saatler Türkiye saati):
+- 05:30: tam güncelleme (akaryakıt, namaz vakitleri, tarihte bugün dahil)
+- 06:00–24:00, 30 dakikada bir: döviz, altın, bitcoin, hava, gündem; akaryakıt günde ikinci kez (~16:30)
 - `main`'e her push'ta (ör. manual.json düzenlenince): sayfalar üretilir ve yayınlanır
 - Actions sekmesinden "Run workflow" ile elle de çalıştırılabilir.
 
+Burç görevi GitHub Actions'ta değil, Claude'un bulut zamanlanmış görevlerinde çalışır (Max planına dahil, ek ücret yok).
+
 Bir kaynak hata verirse iş kırmızı görünür ama site son iyi veriyle yayında kalır. Veri değişmediyse commit atılmaz.
-
-## manual.json nasıl güncellenir?
-
-GitHub'da `data/manual.json` → kalem simgesi → düzenle → "Commit changes". Birkaç dakika içinde site güncellenir.
-Her bölümdeki `_ornek` alanı biçimi gösterir ve sitede görünmez. Tarihler `YYYY-AA-GG`.
 
 ## Yerelde deneme
 
