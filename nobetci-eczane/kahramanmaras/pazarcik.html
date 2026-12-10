@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Pazarcık nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">10 Aralık Perşembe nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">11 Aralık Cuma nöbet listesi</span></div>
 </header>
 
 <style>
@@ -72,12 +72,12 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .src{font-size:12px;color:var(--mute)}
 </style>
 <section class="list" id="list" aria-label="Nöbetçi eczane listesi">
-<article class="ph"><b class="disp">Hazal Eczanesi</b><div class="addr">Menderes Mahallesi Şehit Piyade Onbaşı Ahmet Yiğit Caddesi No:31</div><div class="not">Nöbet: 17:00 – ertesi gün 08:00</div><div class="tel">0344 311 20 20</div>
-<div class="acts"><a class="call" href="tel:03443112020">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Hazal%20Eczanesi%20Menderes%20Mahallesi%20%C5%9Eehit%20Piyade%20Onba%C5%9F%C4%B1%20Ahmet%20Yi%C4%9Fit%20Caddesi%20No%3A31%2C%20Pazarc%C4%B1k%20%2F%20Kahramanmara%C5%9F" target="_blank" rel="noopener">Yol tarifi</a></div></article>
-<article class="ph"><b class="disp">Sağlık Eczanesi</b><div class="addr">Narlı Cumhuriyet Mahallesi Atatürk Cumhuriyet Bulvarı 15/A Pazarcık-K.Maraş</div><div class="not">Nöbet: 18:00 – 22:00</div><div class="tel">0344 331 20 98</div>
-<div class="acts"><a class="call" href="tel:03443312098">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sa%C4%9Fl%C4%B1k%20Eczanesi%20Narl%C4%B1%20Cumhuriyet%20Mahallesi%20Atat%C3%BCrk%20Cumhuriyet%20Bulvar%C4%B1%2015%2FA%20Pazarc%C4%B1k-K.Mara%C5%9F%2C%20Pazarc%C4%B1k%20%2F%20Kahramanmara%C5%9F" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Kaynar Eczanesi</b><div class="addr">Ahmet Bozdağ Mahallesi Ahmet Aksu Caddesi No:4b</div><div class="not">Nöbet: 17:00 – ertesi gün 08:00</div><div class="tel">0344 502 22 23</div>
+<div class="acts"><a class="call" href="tel:03445022223">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Kaynar%20Eczanesi%20Ahmet%20Bozda%C4%9F%20Mahallesi%20Ahmet%20Aksu%20Caddesi%20No%3A4b%2C%20Pazarc%C4%B1k%20%2F%20Kahramanmara%C5%9F" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Çöçelli Eczanesi</b><div class="addr">Narlı Cumhuriyet Mahallesi Atatürk Caddesi No:20/E</div><div class="not">Nöbet: 18:00 – 22:00</div><div class="tel">0552 855 62 46</div>
+<div class="acts"><a class="call" href="tel:05528556246">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%87%C3%B6%C3%A7elli%20Eczanesi%20Narl%C4%B1%20Cumhuriyet%20Mahallesi%20Atat%C3%BCrk%20Caddesi%20No%3A20%2FE" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 10 Aralık Perşembe nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 11 Aralık Cuma nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -102,9 +102,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-10 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-11 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-10';
+  const NOBET = '2026-12-11';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -114,7 +114,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 10 Aralık Perşembe nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 11 Aralık Cuma nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();

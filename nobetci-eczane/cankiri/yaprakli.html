@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Yapraklı nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">10 Aralık Perşembe nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">11 Aralık Cuma nöbet listesi</span></div>
 </header>
 
 <style>
@@ -75,7 +75,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <article class="ph"><b class="disp">Eda Eczanesi</b><div class="addr">Aşağı Mah.Cumhuriyet Meydanı No :5/B Yapraklı</div><div class="not">Nöbet: 19:00 – ertesi gün 08:30</div><div class="tel">0376 361 20 49</div>
 <div class="acts"><a class="call" href="tel:03763612049">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Eda%20Eczanesi%20A%C5%9Fa%C4%9F%C4%B1%20Mah.Cumhuriyet%20Meydan%C4%B1%20No%20%3A5%2FB%20Yaprakl%C4%B1%2C%20Yaprakl%C4%B1%20%2F%20%C3%87ank%C4%B1r%C4%B1" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 10 Aralık Perşembe nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 11 Aralık Cuma nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -100,9 +100,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-10 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-11 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-10';
+  const NOBET = '2026-12-11';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -112,7 +112,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 10 Aralık Perşembe nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 11 Aralık Cuma nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();

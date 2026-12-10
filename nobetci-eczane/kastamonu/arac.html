@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Araç nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">10 Aralık Perşembe nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">11 Aralık Cuma nöbet listesi</span></div>
 </header>
 
 <style>
@@ -74,10 +74,10 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <section class="list" id="list" aria-label="Nöbetçi eczane listesi">
 <article class="ph"><b class="disp">İğdir Eczanesi</b><div class="addr">İğdir Köyü Fatih Sultan Mehmet Caddesi 154/A</div><div class="not">Nöbet: 08:00 – 19:00</div><div class="tel">0366 372 73 64</div>
 <div class="acts"><a class="call" href="tel:03663727364">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%B0%C4%9Fdir%20Eczanesi%20%C4%B0%C4%9Fdir%20K%C3%B6y%C3%BC%20Fatih%20Sultan%20Mehmet%20Caddesi%20154%2FA" target="_blank" rel="noopener">Yol tarifi</a></div></article>
-<article class="ph"><b class="disp">Yeni Eczanesi</b><div class="addr">Yeni Mahalle Hastane Caddesi No:25/A</div><div class="not">Nöbet: 08:30 – ertesi gün 08:30</div><div class="tel">0366 362 12 76</div>
-<div class="acts"><a class="call" href="tel:03663621276">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Yeni%20Eczanesi%20Yeni%20Mahalle%20Hastane%20Caddesi%20No%3A25%2FA" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Güner Eczanesi</b><div class="addr">Yeni Mahalle Adil Acar Caddesi No:3/B</div><div class="not">Nöbet: 08:30 – ertesi gün 08:30</div><div class="tel">0545 678 16 93</div>
+<div class="acts"><a class="call" href="tel:05456781693">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCner%20Eczanesi%20Yeni%20Mahalle%20Adil%20Acar%20Caddesi%20No%3A3%2FB" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 10 Aralık Perşembe nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 11 Aralık Cuma nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -102,9 +102,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-10 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-11 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-10';
+  const NOBET = '2026-12-11';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -114,7 +114,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 10 Aralık Perşembe nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 11 Aralık Cuma nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();
