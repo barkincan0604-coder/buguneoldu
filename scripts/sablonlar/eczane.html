@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">{{ILCE}} nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">{{TARIH_YAZI}} · 19:00 – ertesi gün 09:00</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">{{TARIH_YAZI}} nöbet listesi</span></div>
 </header>
 
 <style>
@@ -88,7 +88,7 @@ footer a{color:inherit}
 {{DIGER}}
 <section class="card" aria-labelledby="h-i">
 <h2 class="lbl" id="h-i" style="margin:0">Nöbetçi eczane nasıl çalışır?</h2>
-<p class="info">Nöbetçi eczaneler akşam 19:00'dan ertesi sabah 09:00'a kadar açıktır. Hafta sonu ve resmi tatillerde gündüz de nöbet tutulur. Gitmeden önce telefonla aramanız önerilir.</p>
+<p class="info">Her eczanenin nöbet saatleri altında yazar. Liste e-Devlet'ten alınır (Türk Eczacıları Birliği kayıtları, il sağlık müdürlüğü onaylı). Nöbetlerde zorunlu değişiklik olabileceğinden gitmeden önce eczaneyi arayın.</p>
 </section>
 <footer>buguneoldu.com · Liste her gün güncellenir · <a href="../../hakkinda.html">Hakkında ve gizlilik</a></footer>
 
@@ -106,7 +106,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste {{TARIH_YAZI}} nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da il eczacı odasının sitesine bakın.';
+    st.textContent = 'Bu liste {{TARIH_YAZI}} nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();

@@ -552,7 +552,7 @@ function renderCity(slug) {
       try { localStorage.setItem('bno-ilce-' + slug, ilce.slug); } catch (er) {}
     };
     sel2.onchange = renderEcz; renderEcz();
-    $('eczTime').textContent = h >= 9 && h < 19 ? 'Bu gece 19:00 – 09:00' : 'Şu an nöbette';
+    $('eczTime').textContent = h >= 9 && h < 19 ? 'Bu geceki nöbet listesi' : 'Şu an nöbette';
     setSrc('s-ecz', [kaynak]);
   });
 

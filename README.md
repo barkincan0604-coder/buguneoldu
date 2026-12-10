@@ -25,7 +25,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | Döviz, altın, bitcoin, hava, namaz vakitleri, gündem, tarihte bugün | Otomatik (GitHub Actions) |
 | Akaryakıt | Otomatik, EPDK'dan günde 2 kez (05:30 ve ~16:30) |
 | Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
-| Nöbetçi eczane | Otomatik, eczacı odası sitelerinden günde 2 kez (08:30, 18:30) → `data/eczane.json`. Şu an Ankara + Kırıkkale. Diğer iller için `manual.json > eczaneler` |
+| Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
 | Süper Lig, TV, market, günün sözü | **Elle**, `data/manual.json` |
 | BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |
 
@@ -42,7 +42,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `data/iller.json` | 81 il, 973 ilçe ([turkiye-api](https://github.com/ubeydeozdmr/turkiye-api), MIT). |
 | `scripts/fetch.mjs` | Veri toplayıcı (`--full` / `--quick`). |
 | `scripts/sources/akaryakit.mjs` | EPDK akaryakıt kaynağı. |
-| `scripts/sources/eczane.mjs` | Eczacı odası nöbet listesi okuyucuları (her oda için bir kayıt; yalnızca robots.txt'si izin veren ve erişim koruması olmayan siteler). |
+| `scripts/sources/eczane.mjs` | e-Devlet TİTCK nöbetçi eczane okuyucusu (iller sırayla, aralarda bekleme; onaylanmamış ya da ilçesi eşleşmeyen kayıt atılır). |
 | `data/eczane.json` | **Otomatik.** Bugünün ve dünün nöbet listeleri. |
 | `scripts/burc-gorevi.md`, `scripts/burc-dogrula.mjs` | Burç görevinin talimatı ve yayın öncesi denetimi. |
 | `scripts/build.mjs` | Nöbetçi eczane sayfalarını ve `sitemap.xml`'i üretir. |
