@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T15:20:02.088Z",
+ "updatedAt": "2026-12-10T17:08:51.628Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.09
    }
   ],
-  "alindi": "2026-12-10T15:20:02.088Z"
+  "alindi": "2026-12-10T17:08:51.628Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 47821,
-  "try": 2443387,
-  "degisim": -5.22,
-  "alindi": "2026-12-10T15:20:02.088Z"
+  "usd": 47654,
+  "try": 2434721,
+  "degisim": -6.29,
+  "alindi": "2026-12-10T17:08:51.628Z"
  },
  "hava": {
   "kaynak": {
@@ -48,10 +48,10 @@
   },
   "iller": {
    "adana": {
-    "t": 9,
-    "kod": 3,
+    "t": 7,
+    "kod": 1,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -65,14 +65,14 @@
       "kod": 61,
       "max": 9,
       "min": 6,
-      "yagis": 83
+      "yagis": 90
      },
      {
       "tarih": "2026-12-12",
       "kod": 80,
       "max": 11,
       "min": 9,
-      "yagis": 100
+      "yagis": 90
      }
     ]
    },
@@ -80,14 +80,14 @@
     "t": 3,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 4,
       "min": -1,
-      "yagis": 20
+      "yagis": 10
      },
      {
       "tarih": "2026-12-11",
@@ -101,15 +101,15 @@
       "kod": 61,
       "max": 5,
       "min": 2,
-      "yagis": 88
+      "yagis": 93
      }
     ]
    },
    "afyonkarahisar": {
-    "t": 1,
+    "t": 0,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -130,15 +130,15 @@
       "kod": 80,
       "max": 10,
       "min": -2,
-      "yagis": 21
+      "yagis": 30
      }
     ]
    },
    "agri": {
-    "t": -10,
+    "t": -11,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -164,10 +164,10 @@
     ]
    },
    "aksaray": {
-    "t": 1,
+    "t": 0,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -181,14 +181,14 @@
       "kod": 80,
       "max": 7,
       "min": -3,
-      "yagis": 88
+      "yagis": 83
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 9,
       "min": 0,
-      "yagis": 55
+      "yagis": 53
      }
     ]
    },
@@ -196,7 +196,7 @@
     "t": 4,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -210,14 +210,14 @@
       "kod": 61,
       "max": 7,
       "min": 3,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 12,
       "min": 3,
-      "yagis": 42
+      "yagis": 49
      }
     ]
    },
@@ -225,7 +225,7 @@
     "t": 1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -246,22 +246,22 @@
       "kod": 80,
       "max": 7,
       "min": -3,
-      "yagis": 77
+      "yagis": 78
      }
     ]
    },
    "antalya": {
-    "t": 13,
+    "t": 11,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 14,
       "min": 4,
-      "yagis": 0
+      "yagis": 3
      },
      {
       "tarih": "2026-12-11",
@@ -275,15 +275,15 @@
       "kod": 95,
       "max": 16,
       "min": 12,
-      "yagis": 54
+      "yagis": 66
      }
     ]
    },
    "ardahan": {
-    "t": -12,
+    "t": -16,
     "kod": 0,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -297,14 +297,14 @@
       "kod": 71,
       "max": -3,
       "min": -18,
-      "yagis": 50
+      "yagis": 63
      },
      {
       "tarih": "2026-12-12",
       "kod": 71,
       "max": -1,
       "min": -13,
-      "yagis": 65
+      "yagis": 70
      }
     ]
    },
@@ -312,7 +312,7 @@
     "t": 1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -333,22 +333,22 @@
       "kod": 61,
       "max": 11,
       "min": 4,
-      "yagis": 75
+      "yagis": 78
      }
     ]
    },
    "aydin": {
-    "t": 11,
+    "t": 8,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 80,
       "max": 13,
       "min": 2,
-      "yagis": 63
+      "yagis": 30
      },
      {
       "tarih": "2026-12-11",
@@ -362,15 +362,15 @@
       "kod": 80,
       "max": 17,
       "min": 10,
-      "yagis": 91
+      "yagis": 93
      }
     ]
    },
    "balikesir": {
-    "t": 8,
-    "kod": 3,
+    "t": 7,
+    "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -391,58 +391,58 @@
       "kod": 65,
       "max": 14,
       "min": 4,
-      "yagis": 98
+      "yagis": 96
      }
     ]
    },
    "bartin": {
-    "t": 6,
-    "kod": 2,
+    "t": 4,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 9,
       "min": 0,
-      "yagis": 33
+      "yagis": 20
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 9,
       "min": 3,
-      "yagis": 63
+      "yagis": 83
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 13,
       "min": 3,
-      "yagis": 57
+      "yagis": 53
      }
     ]
    },
    "batman": {
-    "t": 3,
-    "kod": 2,
+    "t": 2,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 5,
       "min": -1,
-      "yagis": 8
+      "yagis": 5
      },
      {
       "tarih": "2026-12-11",
       "kod": 71,
       "max": 4,
       "min": 1,
-      "yagis": 98
+      "yagis": 95
      },
      {
       "tarih": "2026-12-12",
@@ -454,10 +454,10 @@
     ]
    },
    "bayburt": {
-    "t": -12,
+    "t": -13,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -478,22 +478,22 @@
       "kod": 71,
       "max": -1,
       "min": -8,
-      "yagis": 78
+      "yagis": 83
      }
     ]
    },
    "bilecik": {
-    "t": 3,
+    "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 4,
       "min": -3,
-      "yagis": 5
+      "yagis": 8
      },
      {
       "tarih": "2026-12-11",
@@ -507,15 +507,15 @@
       "kod": 61,
       "max": 9,
       "min": 3,
-      "yagis": 77
+      "yagis": 79
      }
     ]
    },
    "bingol": {
-    "t": -4,
+    "t": -6,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -541,10 +541,10 @@
     ]
    },
    "bitlis": {
-    "t": -6,
+    "t": -7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -570,17 +570,17 @@
     ]
    },
    "bolu": {
-    "t": 1,
+    "t": 0,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 4,
       "min": -5,
-      "yagis": 8
+      "yagis": 15
      },
      {
       "tarih": "2026-12-11",
@@ -594,15 +594,15 @@
       "kod": 61,
       "max": 9,
       "min": 1,
-      "yagis": 71
+      "yagis": 63
      }
     ]
    },
    "burdur": {
-    "t": 5,
-    "kod": 2,
+    "t": 3,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -616,29 +616,29 @@
       "kod": 63,
       "max": 9,
       "min": 1,
-      "yagis": 80
+      "yagis": 75
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 11,
       "min": 2,
-      "yagis": 20
+      "yagis": 18
      }
     ]
    },
    "bursa": {
-    "t": 6,
+    "t": 4,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 80,
       "max": 11,
       "min": -1,
-      "yagis": 88
+      "yagis": 100
      },
      {
       "tarih": "2026-12-11",
@@ -652,7 +652,7 @@
       "kod": 80,
       "max": 13,
       "min": 2,
-      "yagis": 100
+      "yagis": 98
      }
     ]
    },
@@ -660,36 +660,36 @@
     "t": 11,
     "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 12,
       "min": 4,
-      "yagis": 55
+      "yagis": 58
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 13,
       "min": 6,
-      "yagis": 58
+      "yagis": 80
      },
      {
       "tarih": "2026-12-12",
       "kod": 80,
       "max": 15,
       "min": 5,
-      "yagis": 99
+      "yagis": 100
      }
     ]
    },
    "cankiri": {
-    "t": 0,
+    "t": -2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -703,22 +703,22 @@
       "kod": 73,
       "max": 1,
       "min": -2,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 66,
       "max": 2,
       "min": -1,
-      "yagis": 55
+      "yagis": 59
      }
     ]
    },
    "corum": {
-    "t": 0,
+    "t": 1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -739,7 +739,7 @@
       "kod": 61,
       "max": 6,
       "min": 0,
-      "yagis": 60
+      "yagis": 63
      }
     ]
    },
@@ -747,7 +747,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -768,15 +768,15 @@
       "kod": 61,
       "max": 16,
       "min": 7,
-      "yagis": 40
+      "yagis": 35
      }
     ]
    },
    "diyarbakir": {
-    "t": 3,
+    "t": 2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -805,7 +805,7 @@
     "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -819,43 +819,43 @@
       "kod": 61,
       "max": 9,
       "min": 1,
-      "yagis": 78
+      "yagis": 90
      },
      {
       "tarih": "2026-12-12",
       "kod": 63,
       "max": 14,
       "min": 3,
-      "yagis": 77
+      "yagis": 86
      }
     ]
    },
    "edirne": {
-    "t": 4,
+    "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 5,
       "min": -1,
-      "yagis": 3
+      "yagis": 13
      },
      {
       "tarih": "2026-12-11",
       "kod": 3,
       "max": 9,
       "min": -1,
-      "yagis": 0
+      "yagis": 15
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 5,
       "min": 1,
-      "yagis": 88
+      "yagis": 95
      }
     ]
    },
@@ -863,7 +863,7 @@
     "t": -3,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -877,22 +877,22 @@
       "kod": 71,
       "max": 0,
       "min": -3,
-      "yagis": 73
+      "yagis": 70
      },
      {
       "tarih": "2026-12-12",
       "kod": 71,
       "max": 2,
       "min": -1,
-      "yagis": 65
+      "yagis": 80
      }
     ]
    },
    "erzincan": {
-    "t": -6,
+    "t": -7,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -906,22 +906,22 @@
       "kod": 71,
       "max": -1,
       "min": -9,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 71,
       "max": 1,
       "min": -3,
-      "yagis": 93
+      "yagis": 100
      }
     ]
    },
    "erzurum": {
-    "t": -12,
-    "kod": 2,
+    "t": -13,
+    "kod": 1,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -935,29 +935,29 @@
       "kod": 71,
       "max": -5,
       "min": -13,
-      "yagis": 88
+      "yagis": 85
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": -2,
       "min": -9,
-      "yagis": 60
+      "yagis": 70
      }
     ]
    },
    "eskisehir": {
     "t": 0,
-    "kod": 71,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 71,
       "max": 1,
       "min": -5,
-      "yagis": 3
+      "yagis": 5
      },
      {
       "tarih": "2026-12-11",
@@ -971,15 +971,15 @@
       "kod": 61,
       "max": 4,
       "min": 0,
-      "yagis": 33
+      "yagis": 35
      }
     ]
    },
    "gaziantep": {
-    "t": 3,
+    "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -993,14 +993,14 @@
       "kod": 71,
       "max": 1,
       "min": 0,
-      "yagis": 93
+      "yagis": 98
      },
      {
       "tarih": "2026-12-12",
       "kod": 71,
       "max": 3,
       "min": 0,
-      "yagis": 62
+      "yagis": 73
      }
     ]
    },
@@ -1008,7 +1008,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1022,14 +1022,14 @@
       "kod": 61,
       "max": 15,
       "min": 6,
-      "yagis": 88
+      "yagis": 90
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 16,
       "min": 5,
-      "yagis": 9
+      "yagis": 23
      }
     ]
    },
@@ -1037,7 +1037,7 @@
     "t": -6,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1058,15 +1058,15 @@
       "kod": 71,
       "max": 4,
       "min": -1,
-      "yagis": 50
+      "yagis": 68
      }
     ]
    },
    "hakkari": {
-    "t": -9,
+    "t": -11,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1092,10 +1092,10 @@
     ]
    },
    "hatay": {
-    "t": 8,
+    "t": 7,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1109,22 +1109,22 @@
       "kod": 80,
       "max": 7,
       "min": 6,
-      "yagis": 78
+      "yagis": 80
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 8,
       "min": 6,
-      "yagis": 69
+      "yagis": 70
      }
     ]
    },
    "igdir": {
-    "t": -1,
+    "t": -2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1138,22 +1138,22 @@
       "kod": 3,
       "max": 2,
       "min": -5,
-      "yagis": 5
+      "yagis": 3
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 3,
       "min": -3,
-      "yagis": 18
+      "yagis": 23
      }
     ]
    },
    "isparta": {
-    "t": 3,
+    "t": 2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1167,14 +1167,14 @@
       "kod": 61,
       "max": 8,
       "min": 1,
-      "yagis": 95
+      "yagis": 98
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 10,
       "min": 3,
-      "yagis": 35
+      "yagis": 25
      }
     ]
    },
@@ -1182,14 +1182,14 @@
     "t": 9,
     "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 10,
       "min": 2,
-      "yagis": 100
+      "yagis": 93
      },
      {
       "tarih": "2026-12-11",
@@ -1203,7 +1203,7 @@
       "kod": 80,
       "max": 13,
       "min": 4,
-      "yagis": 98
+      "yagis": 100
      }
     ]
    },
@@ -1211,14 +1211,14 @@
     "t": 11,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 13,
       "min": 4,
-      "yagis": 78
+      "yagis": 83
      },
      {
       "tarih": "2026-12-11",
@@ -1232,15 +1232,15 @@
       "kod": 61,
       "max": 16,
       "min": 9,
-      "yagis": 94
+      "yagis": 84
      }
     ]
    },
    "kahramanmaras": {
-    "t": 5,
+    "t": 4,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1261,15 +1261,15 @@
       "kod": 61,
       "max": 4,
       "min": 1,
-      "yagis": 85
+      "yagis": 95
      }
     ]
    },
    "karabuk": {
-    "t": 1,
+    "t": -1,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1283,14 +1283,14 @@
       "kod": 66,
       "max": 4,
       "min": -1,
-      "yagis": 73
+      "yagis": 83
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 8,
       "min": 1,
-      "yagis": 54
+      "yagis": 65
      }
     ]
    },
@@ -1298,7 +1298,7 @@
     "t": -1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1312,22 +1312,22 @@
       "kod": 61,
       "max": 6,
       "min": 2,
-      "yagis": 50
+      "yagis": 55
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 9,
       "min": 4,
-      "yagis": 19
+      "yagis": 26
      }
     ]
    },
    "kars": {
-    "t": -11,
+    "t": -12,
     "kod": 0,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1348,15 +1348,15 @@
       "kod": 71,
       "max": -5,
       "min": -16,
-      "yagis": 85
+      "yagis": 90
      }
     ]
    },
    "kastamonu": {
-    "t": -1,
+    "t": -2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1370,22 +1370,22 @@
       "kod": 71,
       "max": 1,
       "min": -3,
-      "yagis": 55
+      "yagis": 83
      },
      {
       "tarih": "2026-12-12",
       "kod": 66,
       "max": 4,
       "min": -2,
-      "yagis": 55
+      "yagis": 73
      }
     ]
    },
    "kayseri": {
     "t": -4,
-    "kod": 2,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1406,15 +1406,15 @@
       "kod": 61,
       "max": 5,
       "min": -2,
-      "yagis": 38
+      "yagis": 33
      }
     ]
    },
    "kirikkale": {
-    "t": 2,
+    "t": 1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1435,36 +1435,36 @@
       "kod": 61,
       "max": 6,
       "min": -3,
-      "yagis": 85
+      "yagis": 73
      }
     ]
    },
    "kirklareli": {
-    "t": 3,
+    "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 5,
       "min": -3,
-      "yagis": 0
+      "yagis": 3
      },
      {
       "tarih": "2026-12-11",
       "kod": 3,
       "max": 8,
       "min": -1,
-      "yagis": 3
+      "yagis": 5
      },
      {
       "tarih": "2026-12-12",
       "kod": 80,
       "max": 7,
       "min": 1,
-      "yagis": 94
+      "yagis": 98
      }
     ]
    },
@@ -1472,7 +1472,7 @@
     "t": -1,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1493,7 +1493,7 @@
       "kod": 61,
       "max": 5,
       "min": -1,
-      "yagis": 54
+      "yagis": 55
      }
     ]
    },
@@ -1501,7 +1501,7 @@
     "t": 3,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1515,51 +1515,51 @@
       "kod": 71,
       "max": 3,
       "min": 1,
-      "yagis": 90
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 5,
       "min": 3,
-      "yagis": 58
+      "yagis": 68
      }
     ]
    },
    "kocaeli": {
-    "t": 9,
-    "kod": 3,
+    "t": 7,
+    "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 11,
       "min": 1,
-      "yagis": 75
+      "yagis": 95
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 12,
       "min": 6,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 80,
       "max": 13,
       "min": 5,
-      "yagis": 97
+      "yagis": 100
      }
     ]
    },
    "konya": {
-    "t": -1,
+    "t": -2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1573,7 +1573,7 @@
       "kod": 61,
       "max": 3,
       "min": -3,
-      "yagis": 48
+      "yagis": 55
      },
      {
       "tarih": "2026-12-12",
@@ -1585,10 +1585,10 @@
     ]
    },
    "kutahya": {
-    "t": 3,
+    "t": 2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1609,15 +1609,15 @@
       "kod": 61,
       "max": 9,
       "min": 2,
-      "yagis": 43
+      "yagis": 53
      }
     ]
    },
    "malatya": {
-    "t": -1,
+    "t": -2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1631,7 +1631,7 @@
       "kod": 71,
       "max": -1,
       "min": -3,
-      "yagis": 20
+      "yagis": 28
      },
      {
       "tarih": "2026-12-12",
@@ -1643,17 +1643,17 @@
     ]
    },
    "manisa": {
-    "t": 8,
-    "kod": 2,
+    "t": 7,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 9,
       "min": -1,
-      "yagis": 60
+      "yagis": 68
      },
      {
       "tarih": "2026-12-11",
@@ -1667,29 +1667,29 @@
       "kod": 80,
       "max": 12,
       "min": 4,
-      "yagis": 92
+      "yagis": 86
      }
     ]
    },
    "mardin": {
     "t": 0,
-    "kod": 2,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 85,
       "max": 2,
       "min": -3,
-      "yagis": 18
+      "yagis": 5
      },
      {
       "tarih": "2026-12-11",
       "kod": 73,
       "max": 1,
       "min": -1,
-      "yagis": 95
+      "yagis": 98
      },
      {
       "tarih": "2026-12-12",
@@ -1701,46 +1701,46 @@
     ]
    },
    "mersin": {
-    "t": 9,
+    "t": 7,
     "kod": 1,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 13,
       "min": 2,
-      "yagis": 3
+      "yagis": 0
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 10,
       "min": 8,
-      "yagis": 93
+      "yagis": 90
      },
      {
       "tarih": "2026-12-12",
       "kod": 63,
       "max": 12,
       "min": 7,
-      "yagis": 86
+      "yagis": 81
      }
     ]
    },
    "mugla": {
-    "t": 7,
+    "t": 5,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 9,
       "min": 0,
-      "yagis": 50
+      "yagis": 15
      },
      {
       "tarih": "2026-12-11",
@@ -1759,10 +1759,10 @@
     ]
    },
    "mus": {
-    "t": -8,
-    "kod": 1,
+    "t": -9,
+    "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1791,7 +1791,7 @@
     "t": -2,
     "kod": 1,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1805,22 +1805,22 @@
       "kod": 80,
       "max": 4,
       "min": -1,
-      "yagis": 98
+      "yagis": 93
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 7,
       "min": 2,
-      "yagis": 58
+      "yagis": 51
      }
     ]
    },
    "nigde": {
-    "t": -3,
+    "t": -2,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1834,22 +1834,22 @@
       "kod": 85,
       "max": 5,
       "min": -4,
-      "yagis": 75
+      "yagis": 60
      },
      {
       "tarih": "2026-12-12",
       "kod": 66,
       "max": 7,
       "min": 1,
-      "yagis": 44
+      "yagis": 55
      }
     ]
    },
    "ordu": {
-    "t": 8,
-    "kod": 2,
+    "t": 6,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1863,22 +1863,22 @@
       "kod": 61,
       "max": 14,
       "min": 5,
-      "yagis": 65
+      "yagis": 58
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 15,
       "min": 3,
-      "yagis": 10
+      "yagis": 20
      }
     ]
    },
    "osmaniye": {
-    "t": 8,
-    "kod": 2,
+    "t": 7,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1892,14 +1892,14 @@
       "kod": 80,
       "max": 11,
       "min": 6,
-      "yagis": 68
+      "yagis": 75
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 13,
       "min": 9,
-      "yagis": 45
+      "yagis": 60
      }
     ]
    },
@@ -1907,7 +1907,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1921,43 +1921,43 @@
       "kod": 61,
       "max": 14,
       "min": 7,
-      "yagis": 33
+      "yagis": 40
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 15,
       "min": 7,
-      "yagis": 13
+      "yagis": 20
      }
     ]
    },
    "sakarya": {
-    "t": 7,
-    "kod": 3,
+    "t": 6,
+    "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 9,
       "min": 0,
-      "yagis": 25
+      "yagis": 68
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 12,
       "min": 4,
-      "yagis": 83
+      "yagis": 90
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 14,
       "min": 5,
-      "yagis": 90
+      "yagis": 94
      }
     ]
    },
@@ -1965,7 +1965,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -1979,7 +1979,7 @@
       "kod": 61,
       "max": 12,
       "min": 8,
-      "yagis": 38
+      "yagis": 48
      },
      {
       "tarih": "2026-12-12",
@@ -1991,10 +1991,10 @@
     ]
    },
    "siirt": {
-    "t": 1,
+    "t": 0,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2008,7 +2008,7 @@
       "kod": 73,
       "max": 2,
       "min": -1,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
@@ -2021,9 +2021,9 @@
    },
    "sinop": {
     "t": 6,
-    "kod": 3,
+    "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2037,22 +2037,22 @@
       "kod": 61,
       "max": 11,
       "min": 2,
-      "yagis": 48
+      "yagis": 55
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 14,
       "min": 3,
-      "yagis": 8
+      "yagis": 13
      }
     ]
    },
    "sivas": {
-    "t": -6,
-    "kod": 2,
+    "t": -9,
+    "kod": 1,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2066,14 +2066,14 @@
       "kod": 73,
       "max": 0,
       "min": -11,
-      "yagis": 98
+      "yagis": 100
      },
      {
       "tarih": "2026-12-12",
       "kod": 85,
       "max": 1,
       "min": -5,
-      "yagis": 46
+      "yagis": 62
      }
     ]
    },
@@ -2081,36 +2081,36 @@
     "t": 4,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 3,
       "max": 6,
       "min": -1,
-      "yagis": 15
+      "yagis": 5
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 3,
       "min": 2,
-      "yagis": 98
+      "yagis": 95
      },
      {
       "tarih": "2026-12-12",
       "kod": 61,
       "max": 6,
       "min": 3,
-      "yagis": 70
+      "yagis": 80
      }
     ]
    },
    "sirnak": {
-    "t": -6,
+    "t": -7,
     "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2124,7 +2124,7 @@
       "kod": 73,
       "max": 0,
       "min": -5,
-      "yagis": 100
+      "yagis": 95
      },
      {
       "tarih": "2026-12-12",
@@ -2136,24 +2136,24 @@
     ]
    },
    "tekirdag": {
-    "t": 8,
+    "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 9,
       "min": -1,
-      "yagis": 33
+      "yagis": 28
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 12,
       "min": 2,
-      "yagis": 35
+      "yagis": 50
      },
      {
       "tarih": "2026-12-12",
@@ -2168,7 +2168,7 @@
     "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2189,7 +2189,7 @@
       "kod": 80,
       "max": 11,
       "min": 2,
-      "yagis": 40
+      "yagis": 38
      }
     ]
    },
@@ -2197,7 +2197,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2211,22 +2211,22 @@
       "kod": 61,
       "max": 15,
       "min": 7,
-      "yagis": 60
+      "yagis": 53
      },
      {
       "tarih": "2026-12-12",
       "kod": 3,
       "max": 14,
       "min": 6,
-      "yagis": 5
+      "yagis": 8
      }
     ]
    },
    "tunceli": {
-    "t": -7,
-    "kod": 2,
+    "t": -8,
+    "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2247,22 +2247,22 @@
       "kod": 71,
       "max": 2,
       "min": -2,
-      "yagis": 98
+      "yagis": 100
      }
     ]
    },
    "usak": {
-    "t": 3,
+    "t": 2,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 85,
       "max": 5,
       "min": -3,
-      "yagis": 18
+      "yagis": 15
      },
      {
       "tarih": "2026-12-11",
@@ -2276,15 +2276,15 @@
       "kod": 80,
       "max": 10,
       "min": 4,
-      "yagis": 55
+      "yagis": 58
      }
     ]
    },
    "van": {
-    "t": -11,
-    "kod": 3,
+    "t": -10,
+    "kod": 2,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2298,7 +2298,7 @@
       "kod": 3,
       "max": -2,
       "min": -12,
-      "yagis": 5
+      "yagis": 3
      },
      {
       "tarih": "2026-12-12",
@@ -2313,7 +2313,7 @@
     "t": 8,
     "kod": 61,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
@@ -2342,14 +2342,14 @@
     "t": -3,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 85,
       "max": -2,
       "min": -8,
-      "yagis": 0
+      "yagis": 3
      },
      {
       "tarih": "2026-12-11",
@@ -2371,21 +2371,21 @@
     "t": 7,
     "kod": 3,
     "gunduz": false,
-    "zaman": "2026-12-10T18:15",
+    "zaman": "2026-12-10T20:00",
     "gunler": [
      {
       "tarih": "2026-12-10",
       "kod": 61,
       "max": 9,
       "min": 2,
-      "yagis": 48
+      "yagis": 40
      },
      {
       "tarih": "2026-12-11",
       "kod": 61,
       "max": 10,
       "min": 5,
-      "yagis": 88
+      "yagis": 95
      },
      {
       "tarih": "2026-12-12",
@@ -2397,7 +2397,7 @@
     ]
    }
   },
-  "alindi": "2026-12-10T15:20:02.088Z"
+  "alindi": "2026-12-10T17:08:51.628Z"
  },
  "gundem": {
   "kaynak": {
@@ -2407,7 +2407,7 @@
   "baslik": "Trump: Erdoğan'ın büyük hayranıyım, pazartesi burada olacak onunla görüşeceğim",
   "link": "https://www.trthaber.com/haber/dunya/trump-erdoganin-buyuk-hayraniyim-pazartesi-burada-olacak-onunla-gorusecegim-966133.html",
   "zaman": "2026-12-10T14:46:00.000Z",
-  "alindi": "2026-12-10T15:20:02.088Z"
+  "alindi": "2026-12-10T17:08:51.628Z"
  },
  "namaz": {
   "kaynak": {
@@ -3894,21 +3894,21 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-10 18:15:01",
+  "zaman": "2026-12-10 20:00:03",
   "satirlar": [
    {
     "kod": "gram-altin",
     "ad": "Gram altın",
-    "deger": 6170.44,
-    "degisim": -2.39
+    "deger": 6137.81,
+    "degisim": -2.91
    },
    {
     "kod": "ceyrek-altin",
     "ad": "Çeyrek altın",
-    "deger": 10204,
-    "degisim": -2.63
+    "deger": 10151,
+    "degisim": -3.14
    }
   ],
-  "alindi": "2026-12-10T15:20:02.088Z"
+  "alindi": "2026-12-10T17:08:51.628Z"
  }
 }
