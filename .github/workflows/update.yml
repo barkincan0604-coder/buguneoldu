@@ -77,7 +77,7 @@ jobs:
               fi
               sleep 5
             done
-            $gitti || echo "Bu çalışmanın verisi depoya yazılamadı.
+            $gitti || echo "Bu çalışmanın verisi depoya yazılamadı."
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
