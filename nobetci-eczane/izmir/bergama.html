@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Bergama nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">11 Aralık Cuma nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">12 Aralık Cumartesi nöbet listesi</span></div>
 </header>
 
 <style>
@@ -72,10 +72,10 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .src{font-size:12px;color:var(--mute)}
 </style>
 <section class="list" id="list" aria-label="Nöbetçi eczane listesi">
-<article class="ph"><b class="disp">Özge Eczanesi</b><div class="addr">Maltepe Mah. Böblingen Cad. No:62/B Bergama</div><div class="not">Nöbet: 19:00 – ertesi gün 09:00</div><div class="tel">0232 632 72 27</div>
-<div class="acts"><a class="call" href="tel:02326327227">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96zge%20Eczanesi%20Maltepe%20Mah.%20B%C3%B6blingen%20Cad.%20No%3A62%2FB%20Bergama%2C%20Bergama%20%2F%20%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Duygu Eczanesi</b><div class="addr">Ertuğrul Mah. Mustafa Yazıcı Cad.No:9/A</div><div class="not">Nöbet: 19:00 – ertesi gün 09:00</div><div class="tel">0232 632 50 15</div>
+<div class="acts"><a class="call" href="tel:02326325015">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Duygu%20Eczanesi%20Ertu%C4%9Frul%20Mah.%20Mustafa%20Yaz%C4%B1c%C4%B1%20Cad.No%3A9%2FA" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 11 Aralık Cuma nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 12 Aralık Cumartesi nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -100,9 +100,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-11 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-12 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-11';
+  const NOBET = '2026-12-12';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -112,7 +112,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 11 Aralık Cuma nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 12 Aralık Cumartesi nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();

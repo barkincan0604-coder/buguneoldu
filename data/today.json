@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T20:22:17.103Z",
+ "updatedAt": "2026-12-11T21:36:29.521Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.57
    }
   ],
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46448,
-  "try": 2378341,
-  "degisim": -2.26,
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "usd": 46751,
+  "try": 2393994,
+  "degisim": -1.57,
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "hava": {
   "kaynak": {
@@ -2407,7 +2407,7 @@
   "baslik": "Cumhurbaşkanı Erdoğan: Ortak bir gelecek inşa ediyoruz",
   "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-ortak-bir-gelecek-insa-ediyoruz-966254.html",
   "zaman": "2026-12-11T11:44:00.000Z",
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "namaz": {
   "kaynak": {
@@ -3879,14 +3879,14 @@
  "tarihte": {
   "kaynak": {
    "ad": "Vikipedi",
-   "url": "https://tr.wikipedia.org/wiki/11_Aral%C4%B1k",
+   "url": "https://tr.wikipedia.org/wiki/12_Aral%C4%B1k",
    "not": "CC BY-SA 4.0"
   },
-  "tarih": "2026-12-11",
-  "yil": 1962,
-  "metin": "Türkiye'de Millî Güvenlik Kurulu Genel Sekreterliği kuruldu.",
-  "link": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye",
-  "alindi": "2026-12-11T04:02:42.707Z"
+  "tarih": "2026-12-12",
+  "yil": 1949,
+  "metin": "TBMM, Türkiye'nin Avrupa Konseyine katılmasını onayladı.",
+  "link": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi",
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "altin": {
   "kaynak": {
@@ -3894,22 +3894,22 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-11 23:15:02",
+  "zaman": "2026-12-12 00:30:03",
   "satirlar": [
    {
     "kod": "gram-altin",
     "ad": "Gram altın",
-    "deger": 6121.65,
-    "degisim": 0.9
+    "deger": 6125,
+    "degisim": 0.95
    },
    {
     "kod": "ceyrek-altin",
     "ad": "Çeyrek altın",
-    "deger": 10132,
-    "degisim": 0.97
+    "deger": 10290,
+    "degisim": 2.54
    }
   ],
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5223,7 +5223,7 @@
    "ad": "UEFA",
    "url": "https://www.uefa.com/"
   },
-  "tarih": "2026-12-11",
+  "tarih": "2026-12-12",
   "sonuclar": [
    {
     "tarih": "2026-12-10",
@@ -5415,83 +5415,74 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "superlig": {
   "kaynak": {
    "ad": "TFF",
    "url": "https://www.tff.org/Default.aspx?pageID=198"
   },
-  "tarih": "2026-12-11",
+  "tarih": "2026-12-12",
   "hafta": 15,
   "sonuclar": [],
   "maclar": [
    {
-    "tarih": "2026-12-11",
-    "saat": "20:00",
-    "ev": "Çorum FK",
-    "deplasman": "Amedspor",
-    "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317915"
+    "tarih": "2026-12-12",
+    "saat": "13:30",
+    "ev": "Erzurumspor",
+    "deplasman": "Kasımpaşa",
+    "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317918"
+   },
+   {
+    "tarih": "2026-12-12",
+    "saat": "16:00",
+    "ev": "Alanyaspor",
+    "deplasman": "Samsunspor",
+    "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317912"
+   },
+   {
+    "tarih": "2026-12-12",
+    "saat": "19:00",
+    "ev": "Eyüpspor",
+    "deplasman": "Galatasaray",
+    "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317911"
    }
   ],
-  "alindi": "2026-12-11T20:22:17.103Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "tv": {
   "kaynak": {
    "ad": "kanalların yayın akışları",
    "url": ""
   },
-  "tarih": "2026-12-11",
+  "tarih": "2026-12-12",
   "liste": [
    {
     "kanal": "TRT 1",
     "saat": "20:00",
-    "ad": "Taşacak Bu Deniz",
+    "ad": "Gönül Dağı",
     "tur": "Dizi",
     "kaynak_url": "https://www.trt1.com.tr/yayin-akisi"
    },
    {
     "kanal": "ATV",
     "saat": "20:00",
-    "ad": "Vahşetin Çağrısı",
-    "tur": "Film",
+    "ad": "Kim Milyoner Olmak İster?",
+    "tur": "",
     "kaynak_url": "https://www.atv.com.tr/yayin-akisi"
-   },
-   {
-    "kanal": "Show TV",
-    "saat": "20:00",
-    "ad": "Kızılcık Şerbeti",
-    "tur": "Dizi",
-    "not": "Yeni bölüm",
-    "kaynak_url": "https://www.showtv.com.tr/yayin-akisi"
    },
    {
     "kanal": "Star TV",
     "saat": "20:00",
-    "ad": "Aykut Enişte 2",
-    "tur": "Film",
+    "ad": "Başkalarının Hayatı",
+    "tur": "Dizi",
     "kaynak_url": "https://www.startv.com.tr/yayin-akisi"
-   },
-   {
-    "kanal": "Kanal D",
-    "saat": "20:00",
-    "ad": "Beyaz'la Joker",
-    "tur": "",
-    "kaynak_url": "https://www.kanald.com.tr/yayin-akisi"
-   },
-   {
-    "kanal": "TV8",
-    "saat": "20:00",
-    "ad": "MasterChef Türkiye",
-    "tur": "Yarışma",
-    "not": "Yeni bölüm",
-    "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-11"
    }
   ],
-  "alindi": "2026-12-11T17:27:19.662Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  },
  "market": {
-  "tarih": "2026-12-11",
+  "tarih": "2026-12-12",
   "liste": [
    {
     "market": "BİM",
@@ -5536,8 +5527,8 @@
     "eski_fiyat": 399,
     "kaynak_url": "https://www.sokmarket.com.tr/milka-cilekli-cikolata-300-g-p-827597",
     "gun": "%50 indirim · bugünkü fiyat",
-    "baslangic": "2026-12-11",
-    "bitis": "2026-12-11"
+    "baslangic": "2026-12-12",
+    "bitis": "2026-12-12"
    },
    {
     "market": "ŞOK",
@@ -5546,8 +5537,8 @@
     "eski_fiyat": 529,
     "kaynak_url": "https://www.sokmarket.com.tr/omo-active-fresh-renkliler-toz-deterjan-4-5-kg-p-432",
     "gun": "%38 indirim · bugünkü fiyat",
-    "baslangic": "2026-12-11",
-    "bitis": "2026-12-11"
+    "baslangic": "2026-12-12",
+    "bitis": "2026-12-12"
    }
   ],
   "kaynaklar": [
@@ -5560,6 +5551,6 @@
     "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1"
    }
   ],
-  "alindi": "2026-12-11T11:14:36.681Z"
+  "alindi": "2026-12-11T21:36:29.521Z"
  }
 }

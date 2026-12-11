@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Gaziemir nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">11 Aralık Cuma nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">12 Aralık Cumartesi nöbet listesi</span></div>
 </header>
 
 <style>
@@ -72,12 +72,12 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .src{font-size:12px;color:var(--mute)}
 </style>
 <section class="list" id="list" aria-label="Nöbetçi eczane listesi">
-<article class="ph"><b class="disp">Balkan Eczanesi</b><div class="addr">Fatih Mahallesi 1099 Sokak No:70/C</div><div class="not">Nöbet: 19:00 – 23:59</div><div class="tel">0531 885 19 23</div>
-<div class="acts"><a class="call" href="tel:05318851923">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Balkan%20Eczanesi%20Fatih%20Mahallesi%201099%20Sokak%20No%3A70%2FC" target="_blank" rel="noopener">Yol tarifi</a></div></article>
-<article class="ph"><b class="disp">Ülker Eczanesi</b><div class="addr">Gazi Mahallesi Önder Caddesi No:23/D</div><div class="not">Nöbet: 19:00 – ertesi gün 09:00</div><div class="tel">0232 251 72 70</div>
-<div class="acts"><a class="call" href="tel:02322517270">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9Clker%20Eczanesi%20Gazi%20Mahallesi%20%C3%96nder%20Caddesi%20No%3A23%2FD" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Güzel Çiğdem Eczanesi</b><div class="addr">Yeşil Mah . Ş.Metin Henkoğlu Cad. No.5/D</div><div class="not">Nöbet: 19:00 – ertesi gün 09:00</div><div class="tel">0232 252 62 72</div>
+<div class="acts"><a class="call" href="tel:02322526272">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCzel%20%C3%87i%C4%9Fdem%20Eczanesi%20Ye%C5%9Fil%20Mah%20.%20%C5%9E.Metin%20Henko%C4%9Flu%20Cad.%20No.5%2FD" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Sarnıç Eczanesi</b><div class="addr">Menderes Mah. Büyük Menderes Cad. No:80/A</div><div class="not">Nöbet: 19:00 – 23:59</div><div class="tel">0232 281 11 42</div>
+<div class="acts"><a class="call" href="tel:02322811142">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sarn%C4%B1%C3%A7%20Eczanesi%20Menderes%20Mah.%20B%C3%BCy%C3%BCk%20Menderes%20Cad.%20No%3A80%2FA" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 11 Aralık Cuma nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 12 Aralık Cumartesi nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -102,9 +102,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-11 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-12 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-11';
+  const NOBET = '2026-12-12';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -114,7 +114,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 11 Aralık Cuma nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 12 Aralık Cumartesi nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();
