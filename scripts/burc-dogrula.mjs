@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const KEYS = ['koc', 'boga', 'ikizler', 'yengec', 'aslan', 'basak', 'terazi', 'akrep', 'yay', 'oglak', 'kova', 'balik'];
 // Sağlık, para/yatırım ve kesin kehanet çağrışımı yapan ifadeler yasak
-const YASAK = /doktor|hekim|ilaç|tedavi|teşhis|hastal|ameliyat|diyet|kilo ver|yatırım|borsa|hisse|kripto|bitcoin|altın al|döviz|faiz|kredi|borç|kumar|bahis|piyango|loto|kesinlikle olacak|mutlaka olacak|ölüm|kaza/;
+const YASAK = /doktor|hekim|ilaç|tedavi|teşhis|hastal|ameliyat|diyet|kilo ver|yatırım|borsa|hisse(?!t)|kripto|bitcoin|altın al|döviz|faiz|kredi|borç|kumar|bahis|piyango|loto|kesinlikle olacak|mutlaka olacak|ölüm|kaza(?!n)/;
 const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
 
 const hata = [];
