@@ -1,3 +1,5 @@
+> **KULLANILMIYOR (2026-12-11):** Spor ve TV artık GitHub Actions'ta kodla alınıyor (`scripts/sources/superlig.mjs`, `avrupa.mjs`, `tv.mjs`). Bu dosyayı kullanan bulut görevleri kapatıldı.
+
 # TV görevi (Claude bulut zamanlanmış görevi)
 
 Her gün **10:00**'da çalışır ve yalnızca bu akşamın TV yayınlarını yazar.

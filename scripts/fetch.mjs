@@ -16,6 +16,7 @@ import { akaryakit as akaryakitKaynagi } from './sources/akaryakit.mjs';
 import { eczane as eczaneKaynagi } from './sources/eczane.mjs';
 import { avrupa as avrupaKaynagi } from './sources/avrupa.mjs';
 import { superlig as superligKaynagi } from './sources/superlig.mjs';
+import { tv as tvKaynagi } from './sources/tv.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const P = f => new URL(f, ROOT);
@@ -324,6 +325,11 @@ await section('superlig', () => superligKaynagi({ bugun: TODAY, dun: addDays(TOD
 await section('avrupa', async () => {
   const { veri, hatalar } = await avrupaKaynagi({ bugun: TODAY, userAgent: USER_AGENT });
   for (const h of hatalar) console.warn('  uyarı avrupa: ' + h);
+  return veri;
+});
+if (MODE === 'full' || out.tv?.tarih !== TODAY || yasSaat('tv') >= 3) await section('tv', async () => {
+  const { veri, hatalar } = await tvKaynagi({ bugun: TODAY, userAgent: USER_AGENT });
+  for (const h of hatalar) console.warn('  uyarı tv: ' + h);
   return veri;
 });
 if (eczaneZamani()) await eczaneBolumu();

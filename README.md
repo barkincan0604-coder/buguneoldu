@@ -27,7 +27,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
 | Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
 | Spor | Otomatik, her yarım saatte: Süper Lig TFF'den (`scripts/sources/superlig.mjs`), Avrupa kupaları UEFA'dan — ertesi gün: ŞL'de günün bütün maçları (önce FB/GS), AL'de önce Beşiktaş + büyük kulüpler, KL'de yalnızca Trabzonspor (`scripts/sources/avrupa.mjs`) → `data/today.json > superlig, avrupa`. Dünün sonuçları + bugünün Süper Lig maçları/skorları |
-| TV | Otomatik, Claude bulut görevi her gün 10:00 → `data/tv.json`. Yalnızca kanalların kendi siteleri; talimat `scripts/gorevler/spor-tv.md` |
+| TV | Otomatik, 3 saatte bir ve gün başında: TRT 1, ATV, Show TV, Star TV, Kanal D, TV8'in kendi yayın akışı sayfalarından ana kuşak (20:00–21:30) yayını → `data/today.json > tv` (`scripts/sources/tv.mjs`). Her kanalda bugünün tarihi sayfadan doğrulanır; doğrulanamayan kanal atlanır. NOW robots.txt ile yasakladığı için yok |
 | Market indirimleri | Otomatik, Claude bulut görevi Pazartesi ve Perşembe 08:00 → `data/market.json`. Yalnızca A101 ve ŞOK'un kendi sayfaları; talimat `scripts/gorevler/market.md` |
 | Günün sözü | **Elle**, `data/manual.json` |
 | BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |

@@ -450,11 +450,13 @@ function renderGlobal() {
   });
 
   card('c-tv', () => {
-    const t = MAN.tv; if (!isObj(t) || t.tarih !== TODAY) return false;
+    // Kanalların kendi yayın akışlarından otomatik (today.json > tv); yoksa eski data/tv.json
+    const oto = isObj(D.tv) && D.tv.tarih === TODAY, t = oto ? D.tv : MAN.tv;
+    if (!isObj(t) || t.tarih !== TODAY) return false;
     const l = arr(t.liste).filter(x => str(x?.kanal) && str(x?.ad));
     if (!l.length) return false;
-    $('tv').innerHTML = l.map(x => `<div class="row tv"><div class="ch">${esc(x.kanal)}</div><div class="p"><b>${esc(x.ad)}</b><span>${esc(str(x.tur))}</span></div><div class="h num">${esc(str(x.saat))}</div></div>`).join('');
-    setSrc('s-tv', srcOf(t));
+    $('tv').innerHTML = l.map(x => `<div class="row tv"><div class="ch">${esc(x.kanal)}</div><div class="p"><b>${esc(x.ad)}</b><span>${esc([str(x.tur), str(x.not)].filter(Boolean).join(' · '))}</span></div><div class="h num">${esc(str(x.saat))}</div></div>`).join('');
+    setSrc('s-tv', oto ? l.map(x => ({ad: x.kanal, url: x.kaynak_url})) : srcOf(t));
   });
 
   card('c-mk', () => {
