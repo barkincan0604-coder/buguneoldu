@@ -1,8 +1,12 @@
 {
   "_aciklama": "OTOMATİK. Claude (Sonnet) bulut görevi yazar; talimat scripts/gorevler/spor-tv.md. Süper Lig ve Türk takımlarının Avrupa kupası maçları. Doğrulayıcı: node scripts/otomatik-dogrula.mjs spor",
-  "guncellendi": "",
-  "sonuclar_tarih": "",
-  "sonuclar": [],
-  "gunun_maci": [],
-  "kaynaklar": []
+  "guncellendi": "2026-12-11T10:00:00+03:00",
+  "sonuclar_tarih": "2026-12-07",
+  "sonuclar": [
+    {"lig": "Süper Lig", "ev": "Kasımpaşa", "skor": "1 – 1", "deplasman": "Göztepe", "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317902"}
+  ],
+  "gunun_maci": [
+    {"tarih": "2026-12-11", "saat": "20:00", "lig": "Süper Lig", "ev": "Arca Çorum", "deplasman": "Amed Sportif", "kaynak_url": "https://www.tff.org/default.aspx?pageID=198"}
+  ],
+  "kaynaklar": [{"ad": "TFF", "url": "https://www.tff.org/"}]
 }
