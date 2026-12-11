@@ -37,6 +37,11 @@ Metni değiştirmek isterseniz bu dosyayı düzenlemeniz yeterli.
 - `tarih`: bugün. `liste`: her kanal için bu akşamın **ana kuşak** (yaklaşık 20:00–21:00 arası başlayan) yayını; kanal başına **bir** kayıt, en fazla 6 kayıt.
 - Alanlar: `kanal` (ör. "TRT 1", "ATV", "Show TV", "Star TV", "Kanal D", "TV8"), `saat` (SS:DD), `tur` (Dizi, Film, Yarışma, Eğlence, Haber, Spor, Belgesel, Program, Talk show, Realite), `ad` (yayının adı), `kaynak_url`.
 - Bir kanalın akışı açılmıyorsa ya da bugünün akışı görünmüyorsa o kanalı **atla**.
+- Bugünün haftanın hangi günü olduğunu önce `TZ=Europe/Istanbul date '+%A %d %B'` ile öğren.
+- Okuma ipuçları (kendi doğrulamandan sonra kullan):
+  - Haftalık akış sayfalarında gün adı tarihten **önce** gelir: `Pazartesi | 07 ARALIK | Salı | 08 ARALIK ...` → "Pazartesi" 07 Aralık'a aittir, 08 Aralık'a değil.
+  - Show TV gibi sayfalarda gün başlıklarından sonra günlerin akışları **Pazartesi'den başlayarak sırayla** gelir; her günün bloğu sabah (~06:00) yayınıyla başlar. Bugünün bloğunu bu sıradan bul; bulduğun bloktaki 18:00 sonrası yayınlar bugüne aittir.
+  - HTML'den saat çıkmazsa aynı sayfayı WebFetch ile oku; o da olmazsa kanalı atla.
 
 ## 3. Denetle ve yayınla
 
