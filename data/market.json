@@ -1,6 +1,52 @@
 {
   "_aciklama": "OTOMATİK. Claude (Sonnet) bulut görevi yazar; talimat scripts/gorevler/market.md. A101 ve ŞOK aktüel ürünleri, marketlerin kendi sayfalarından. Doğrulayıcı: node scripts/otomatik-dogrula.mjs market",
-  "guncellendi": "",
-  "liste": [],
-  "kaynaklar": []
+  "guncellendi": "2026-12-11T08:00:00+03:00",
+  "liste": [
+    {
+      "market": "ŞOK",
+      "urun": "Omo Active Fresh Beyazlar toz deterjan 4,5 kg",
+      "gun": "İndirimli ürün",
+      "fiyat": 330,
+      "eski_fiyat": 529,
+      "baslangic": "2026-12-11",
+      "bitis": "2026-12-18",
+      "kaynak_url": "https://www.sokmarket.com.tr/omo-active-fresh-beyazlar-toz-deterjan-4-5-kg-p-434"
+    },
+    {
+      "market": "ŞOK",
+      "urun": "Milka Schoko & Keks 300 g",
+      "gun": "İndirimli ürün",
+      "fiyat": 199,
+      "eski_fiyat": 399,
+      "baslangic": "2026-12-11",
+      "bitis": "2026-12-18",
+      "kaynak_url": "https://www.sokmarket.com.tr/milka-schoko-keks-300-g-p-4611"
+    },
+    {
+      "market": "ŞOK",
+      "urun": "Milka Çilekli Çikolata 300 g",
+      "gun": "İndirimli ürün",
+      "fiyat": 199,
+      "eski_fiyat": 399,
+      "baslangic": "2026-12-11",
+      "bitis": "2026-12-18",
+      "kaynak_url": "https://www.sokmarket.com.tr/milka-cilekli-cikolata-300-g-p-827597"
+    },
+    {
+      "market": "ŞOK",
+      "urun": "Whiskas yetişkin kedi maması sığırlı 1,4 kg",
+      "gun": "İndirimli ürün",
+      "fiyat": 329,
+      "eski_fiyat": 549.95,
+      "baslangic": "2026-12-11",
+      "bitis": "2026-12-18",
+      "kaynak_url": "https://www.sokmarket.com.tr/whiskas-kedi-mamasi-sigirli-1-yas-1-4-kg-p-6632"
+    }
+  ],
+  "kaynaklar": [
+    {
+      "ad": "ŞOK İndirimli Ürünler",
+      "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1"
+    }
+  ]
 }
