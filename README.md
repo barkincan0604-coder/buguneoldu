@@ -26,7 +26,8 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | Akaryakıt | Otomatik, EPDK'dan günde 2 kez (05:30 ve ~16:30) |
 | Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
 | Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
-| Spor (Süper Lig + Türk takımlarının Avrupa maçları), TV | Otomatik, Claude bulut görevi her gün 10:00 ve 23:50 (spor) → `data/spor.json`, `data/tv.json`. Yalnızca TFF, UEFA ve kanalların kendi siteleri; talimat `scripts/gorevler/spor-tv.md` |
+| Spor: Avrupa kupaları (Türk takımları) | Otomatik, her güncellemede UEFA'nın maç verisinden → `data/today.json > avrupa` (`scripts/sources/avrupa.mjs`) |
+| Spor: Süper Lig, TV | Otomatik, Claude bulut görevi her gün 10:00 ve 23:50 (spor) → `data/spor.json`, `data/tv.json`. Yalnızca TFF ve kanalların kendi siteleri; talimat `scripts/gorevler/spor-tv.md` |
 | Market indirimleri | Otomatik, Claude bulut görevi Pazartesi ve Perşembe 08:00 → `data/market.json`. Yalnızca A101 ve ŞOK'un kendi sayfaları; talimat `scripts/gorevler/market.md` |
 | Günün sözü | **Elle**, `data/manual.json` |
 | BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |

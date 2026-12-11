@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import { ALTIN_KAYNAGI, BIST_KAYNAGI, USER_AGENT } from './config.mjs';
 import { akaryakit as akaryakitKaynagi } from './sources/akaryakit.mjs';
 import { eczane as eczaneKaynagi } from './sources/eczane.mjs';
+import { avrupa as avrupaKaynagi } from './sources/avrupa.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const P = f => new URL(f, ROOT);
@@ -318,6 +319,11 @@ await section('gundem', gundem);
 if (MODE === 'full' || stale('namaz')) await section('namaz', namaz);
 if (MODE === 'full' || stale('tarihte')) await section('tarihte', tarihte);
 if (MODE === 'full' || yasSaat('akaryakit') >= 10.5) await section('akaryakit', akaryakitBolumu);
+await section('avrupa', async () => {
+  const { veri, hatalar } = await avrupaKaynagi({ bugun: TODAY, userAgent: USER_AGENT });
+  for (const h of hatalar) console.warn('  uyarı avrupa: ' + h);
+  return veri;
+});
 if (eczaneZamani()) await eczaneBolumu();
 
 // ---------- yaz (yalnızca değiştiyse) ----------

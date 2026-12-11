@@ -12,22 +12,22 @@ Metni değiştirmek isterseniz bu dosyayı düzenlemeniz yeterli.
 
 ## 1. Spor → `data/spor.json`
 
-İzinli siteler: **tff.org** (Süper Lig), **uefa.com** (Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi).
+İzinli site: **tff.org**. Bu görev **yalnızca Süper Lig** yazar.
 
-- `sonuclar`: en son oynanmış maç gününün (dün ya da en fazla 4 gün önce) **biten** maçları.
-  - Süper Lig: o günün bütün maçları.
-  - Avrupa: yalnızca **Türk takımlarının** maçları.
+> Türk takımlarının Avrupa kupası maçları artık GitHub Actions tarafından UEFA'nın kendi maç verisinden otomatik alınıyor (`scripts/sources/avrupa.mjs`). Avrupa maçı **yazma**.
+
+- `sonuclar`: en son oynanmış Süper Lig maç gününün (bugün ya da en fazla 4 gün önce) **biten** bütün maçları.
   - `sonuclar_tarih`: bu maçların oynandığı gün (YYYY-AA-GG). Yalnızca bir günün maçlarını yaz; hiç sonuç yoksa `sonuclar: []`.
-- `gunun_maci`: **bugün** oynanacak Süper Lig maçları ve Türk takımlarının Avrupa maçları (Türkiye saatiyle `saat`).
-- `lig` alanı tam olarak şunlardan biri: `Süper Lig`, `Şampiyonlar Ligi`, `Avrupa Ligi`, `Konferans Ligi`.
+- `gunun_maci`: **bugün** oynanacak Süper Lig maçları (Türkiye saatiyle `saat`).
+- `lig` alanı her zaman `Süper Lig`.
 - Skor biçimi: `"2 – 1"` (ev sahibi önce, arada boşluklu uzun tire). Takım adlarını kaynaktaki kısa, bilinen haliyle yaz (ör. "Galatasaray", "Fenerbahçe").
 - `guncellendi`: şu anki zaman, ISO biçiminde Türkiye saatiyle (ör. `2026-12-11T10:00:00+03:00`).
-- `kaynaklar`: kullandığın siteler, ör. `[{"ad": "TFF", "url": "https://www.tff.org/"}, {"ad": "UEFA", "url": "https://www.uefa.com/"}]`.
+- `kaynaklar`: kullandığın siteler, ör. `[{"ad": "TFF", "url": "https://www.tff.org/"}]`.
 
 Örnek kayıtlar:
 ```json
 {"lig": "Süper Lig", "ev": "Galatasaray", "skor": "2 – 1", "deplasman": "Konyaspor", "kaynak_url": "https://www.tff.org/..."}
-{"tarih": "2026-12-11", "saat": "20:45", "lig": "Avrupa Ligi", "ev": "Fenerbahçe", "deplasman": "Lyon", "kaynak_url": "https://www.uefa.com/..."}
+{"tarih": "2026-12-11", "saat": "20:00", "lig": "Süper Lig", "ev": "Fenerbahçe", "deplasman": "Samsunspor", "kaynak_url": "https://www.tff.org/..."}
 ```
 
 ## 2. TV → `data/tv.json` (yalnızca 10:00 çalışmasında)

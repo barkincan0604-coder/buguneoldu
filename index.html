@@ -404,19 +404,30 @@ function renderGlobal() {
   });
 
   card('c-spor', () => {
-    const s = MAN.super_lig; if (!isObj(s)) return false;
+    const s = isObj(MAN.super_lig) ? MAN.super_lig : {}, av = isObj(D.avrupa) && ageH(D.avrupa.alindi) <= 48 ? D.avrupa : null;
     const fark = validISO(s.sonuclar_tarih) ? dayDiff(TODAY, s.sonuclar_tarih) : -1;
-    const res = fark >= 0 && fark <= 4 ? arr(s.sonuclar).filter(m => str(m?.ev) && str(m?.deplasman) && str(m?.skor)) : [];
-    const bugun = arr(s.gunun_maci).filter(m => m?.tarih === TODAY && str(m.ev) && str(m.deplasman));
+    const iyi = m => str(m?.ev) && str(m?.deplasman) && str(m?.skor);
+    // Süper Lig: bulut görevi (TFF); Avrupa: UEFA verisi (otomatik). UEFA varsa bulut görevinin Avrupa kayıtları yok sayılır.
+    const sl = fark >= 0 && fark <= 4 ? arr(s.sonuclar).filter(m => iyi(m) && (!av || m.lig === 'Süper Lig')).map(m => ({...m, tarih: s.sonuclar_tarih})) : [];
+    const eu = av ? arr(av.sonuclar).filter(m => iyi(m) && validISO(m.tarih) && dayDiff(TODAY, m.tarih) >= 0 && dayDiff(TODAY, m.tarih) <= 4) : [];
+    const res = [...sl, ...eu];
+    const bugun = [...arr(s.gunun_maci).filter(m => m?.tarih === TODAY && str(m.ev) && str(m.deplasman) && (!av || m.lig === 'Süper Lig')),
+                   ...(av && av.tarih === TODAY ? arr(av.maclar).filter(m => str(m?.ev) && str(m?.deplasman)) : [])]
+                  .sort((x, y) => String(x.saat || '').localeCompare(String(y.saat || '')));
     if (!res.length && !bugun.length) return false;
-    $('h-spor').textContent = res.length ? `Spor · ${s.sonuclar_tarih === YESTERDAY ? 'dünün' : fmtDate(s.sonuclar_tarih)} sonuçları` : 'Spor · bugünün maçları';
-    let sonLig = '';
-    $('matches').innerHTML = res.map(m => { const lg = str(m.lig), bas = lg && lg !== sonLig ? `<div class="lgh">${esc(lg)}</div>` : ''; sonLig = lg || sonLig;
-      return bas + `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${esc(m.skor)}</div><div class="t">${esc(m.deplasman)}</div></div>`; }).join('');
+    const gunAd = t => t === YESTERDAY ? 'dün' : t === TODAY ? 'bugün' : fmtDate(t);
+    const hepsiDun = res.length && res.every(m => m.tarih === YESTERDAY);
+    $('h-spor').textContent = !res.length ? 'Spor · bugünün maçları' : hepsiDun ? 'Spor · dünün sonuçları' : 'Spor · son sonuçlar';
+    let son = '';
+    $('matches').innerHTML = res.map(m => { const g = `${str(m.lig) || 'Maç'} · ${gunAd(m.tarih)}`, bas = g !== son ? `<div class="lgh">${esc(g)}</div>` : ''; son = g;
+      return bas + `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${esc(m.skor)}${str(m.not) ? ' <small>(' + esc(m.not) + ')</small>' : ''}</div><div class="t">${esc(m.deplasman)}</div></div>`; }).join('');
     show('matches', res.length > 0);
     $('today').textContent = bugun.length ? 'Bugün: ' + bugun.map(m => `${str(m.saat) ? str(m.saat) + ' · ' : ''}${m.ev} – ${m.deplasman}${str(m.lig) && m.lig !== 'Süper Lig' ? ' (' + m.lig + ')' : ''}`).join(' / ') : '';
     show('today', bugun.length > 0);
-    setSrc('s-spor', srcOf(s));
+    const kay = [];
+    if (sl.length || arr(s.gunun_maci).some(m => m?.tarih === TODAY && m.lig === 'Süper Lig')) kay.push(...srcOf(s).filter(k => !av || !/uefa/i.test(String(k.url) + k.ad)));
+    if (av && (eu.length || bugun.some(m => m.lig !== 'Süper Lig'))) kay.push(av.kaynak);
+    setSrc('s-spor', kay.length ? kay : srcOf(s));
   });
 
   card('c-tarih', () => {
