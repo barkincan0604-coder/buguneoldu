@@ -1,6 +1,6 @@
-# Spor ve TV görevi (Claude bulut zamanlanmış görevi)
+# TV görevi (Claude bulut zamanlanmış görevi)
 
-Her gün iki kez çalışır: **10:00** (spor + TV) ve **23:50** (yalnızca spor; o akşamın sonuçları ertesi sabah "dünün sonuçları" olarak görünür).
+Her gün **10:00**'da çalışır ve yalnızca bu akşamın TV yayınlarını yazar.
 Metni değiştirmek isterseniz bu dosyayı düzenlemeniz yeterli.
 
 ## Temel kural: uydurma yok
@@ -10,27 +10,11 @@ Metni değiştirmek isterseniz bu dosyayı düzenlemeniz yeterli.
 - Her kayda, bilgiyi okuduğun sayfanın tam adresini `kaynak_url` olarak yaz.
 - Bir sitenin robots.txt dosyası seni engelliyorsa o siteyi kullanma.
 
-## 1. Spor → `data/spor.json`
+## Spor (artık bu görevin işi değil)
 
-İzinli site: **tff.org**. Bu görev **yalnızca Süper Lig** yazar.
+Spor GitHub Actions'ta kodla, her yarım saatte otomatik alınıyor: Süper Lig TFF'den (`scripts/sources/superlig.mjs`), Avrupa kupaları UEFA'dan (`scripts/sources/avrupa.mjs`). `data/spor.json`'a **dokunma**.
 
-> Türk takımlarının Avrupa kupası maçları artık GitHub Actions tarafından UEFA'nın kendi maç verisinden otomatik alınıyor (`scripts/sources/avrupa.mjs`). Avrupa maçı **yazma**.
-
-- `sonuclar`: en son oynanmış Süper Lig maç gününün (bugün ya da en fazla 4 gün önce) **biten** bütün maçları.
-  - `sonuclar_tarih`: bu maçların oynandığı gün (YYYY-AA-GG). Yalnızca bir günün maçlarını yaz; hiç sonuç yoksa `sonuclar: []`.
-- `gunun_maci`: **bugün** oynanacak Süper Lig maçları (Türkiye saatiyle `saat`).
-- `lig` alanı her zaman `Süper Lig`.
-- Skor biçimi: `"2 – 1"` (ev sahibi önce, arada boşluklu uzun tire). Takım adlarını kaynaktaki kısa, bilinen haliyle yaz (ör. "Galatasaray", "Fenerbahçe").
-- `guncellendi`: şu anki zaman, ISO biçiminde Türkiye saatiyle (ör. `2026-12-11T10:00:00+03:00`).
-- `kaynaklar`: kullandığın siteler, ör. `[{"ad": "TFF", "url": "https://www.tff.org/"}]`.
-
-Örnek kayıtlar:
-```json
-{"lig": "Süper Lig", "ev": "Galatasaray", "skor": "2 – 1", "deplasman": "Konyaspor", "kaynak_url": "https://www.tff.org/..."}
-{"tarih": "2026-12-11", "saat": "20:00", "lig": "Süper Lig", "ev": "Fenerbahçe", "deplasman": "Samsunspor", "kaynak_url": "https://www.tff.org/..."}
-```
-
-## 2. TV → `data/tv.json` (yalnızca 10:00 çalışmasında)
+## TV → `data/tv.json`
 
 İzinli siteler (kanalların kendi yayın akışı sayfaları): **trt1.com.tr / trt.net.tr, atv.com.tr, showtv.com.tr, startv.com.tr, kanald.com.tr, tv8.com.tr**.
 
@@ -45,7 +29,7 @@ Metni değiştirmek isterseniz bu dosyayı düzenlemeniz yeterli.
 
 ## 3. Denetle ve yayınla
 
-1. `node scripts/otomatik-dogrula.mjs spor` ve (10:00 çalışmasında) `node scripts/otomatik-dogrula.mjs tv` çalıştır. Hata verirse **hatalı kaydı sil ya da düzelt** (uydurarak değil, sayfayı yeniden okuyarak) ve geçene kadar tekrarla.
-2. Yalnızca `data/spor.json` ve `data/tv.json` dosyalarını commit'le. Mesaj: `Spor/TV YYYY-AA-GG SS:DD`.
+1. `node scripts/otomatik-dogrula.mjs tv` çalıştır. Hata verirse **hatalı kaydı sil ya da düzelt** (uydurarak değil, sayfayı yeniden okuyarak) ve geçene kadar tekrarla.
+2. Yalnızca `data/tv.json` dosyasını commit'le. Mesaj: `TV YYYY-AA-GG`.
 3. `main` dalına push et. Reddedilirse `git pull --rebase origin main` yapıp tekrar dene (en fazla 3 kez).
 4. Başka dosyaya dokunma, PR açma, dal oluşturma.
