@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-11T06:32:28.641Z",
+ "alindi": "2026-12-11T15:58:35.335Z",
  "gunler": {
   "2026-12-10": {
    "adana": {
@@ -9329,6 +9329,12 @@
        "adres": "Cebeci Mah. Talatpaşa Cad. No:130/6 Altındağ/Ank.",
        "not": "Nöbet: 19:00 – ertesi gün 08:30",
        "tel": "0312 363 69 63"
+      },
+      {
+       "ad": "Sefa Çelik Eczanesi",
+       "adres": "Güneşevler Mah. Mehmet Akif Ersoy Cad. No:26/C",
+       "not": "Nöbet: 19:00 – ertesi gün 08:30",
+       "tel": "0530 485 30 97"
       }
      ],
      "ayas": [
@@ -9565,10 +9571,10 @@
      ],
      "pursaklar": [
       {
-       "ad": "Beyza Uzun Eczanesi",
-       "adres": "Mimar Sinan Mah. Çağatay Cad. 41/ I",
+       "ad": "Pursaklar Bulvar Eczanesi",
+       "adres": "Merkez Mah. Çağatay Cad. No:42/B",
        "not": "Nöbet: 19:00 – ertesi gün 08:30",
-       "tel": "0312 328 98 47"
+       "tel": "0501 161 76 42"
       }
      ],
      "sincan": [
@@ -9615,6 +9621,12 @@
        "adres": "İlkyerleşim Mah. 1939. Sok. Çınar Çarşısı No:5h Batıkent",
        "not": "Nöbet: 19:00 – ertesi gün 08:30",
        "tel": "0312 354 69 09"
+      },
+      {
+       "ad": "Günhan Eczanesi",
+       "adres": "Macun Mah. Bağdat Cad. No:101/3",
+       "not": "Nöbet: 19:00 – ertesi gün 08:30",
+       "tel": "0541 239 49 11"
       },
       {
        "ad": "Zek Eczanesi",
@@ -10565,6 +10577,12 @@
      ],
      "inegol": [
       {
+       "ad": "Defne Eczanesi",
+       "adres": "Süleymaniye Mah. Gençler Sok. No:17da",
+       "not": "Nöbet: 18:00 – ertesi gün 01:00",
+       "tel": "0541 533 59 73"
+      },
+      {
        "ad": "Gülçin Eczanesi",
        "adres": "Kemalpaşa Mah. Adnan Menderes Blv. No:41a",
        "not": "Nöbet: 18:00 – ertesi gün 01:00",
@@ -11251,12 +11269,6 @@
        "adres": "Karahasanlı Mahallesi 2094 Sokak No: 37 A",
        "not": "Nöbet: 18:00 – ertesi gün 08:30",
        "tel": "0505 642 05 08"
-      },
-      {
-       "ad": "Güleç Eczanesi",
-       "adres": "Değirmenönü Mahallesi 1471 Sokak No: 15 A",
-       "not": "Nöbet: 18:00 – ertesi gün 08:30",
-       "tel": "0258 265 55 67"
       },
       {
        "ad": "Kıvılcım Eczanesi",
@@ -12246,6 +12258,12 @@
       }
      ],
      "defne": [
+      {
+       "ad": "Çekmece Eczanesi",
+       "adres": "Çekmece Mah. Çekmece Cad. No: 290/1",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0326 232 37 98"
+      },
       {
        "ad": "Selin Eczanesi",
        "adres": "Aşağı Okçular Mah. Harbiye Bulv. Yavuz Apt. No:108/B",
