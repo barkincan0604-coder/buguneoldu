@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T09:52:01.371Z",
+ "updatedAt": "2026-12-11T09:58:47.308Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.09
    }
   ],
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "alindi": "2026-12-11T09:58:47.308Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46725,
-  "try": 2391836,
-  "degisim": -2.42,
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "usd": 46823,
+  "try": 2396855,
+  "degisim": -1.98,
+  "alindi": "2026-12-11T09:58:47.308Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,7 +2397,7 @@
     ]
    }
   },
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "alindi": "2026-12-11T09:58:47.308Z"
  },
  "gundem": {
   "kaynak": {
@@ -2407,7 +2407,7 @@
   "baslik": "TBMM Başkanı Numan Kurtulmuş Suriye'de",
   "link": "https://www.trthaber.com/haber/gundem/tbmm-baskani-numan-kurtulmus-suriyede-966223.html",
   "zaman": "2026-12-11T08:35:00.000Z",
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "alindi": "2026-12-11T09:58:47.308Z"
  },
  "namaz": {
   "kaynak": {
@@ -3909,7 +3909,7 @@
     "degisim": 0.64
    }
   ],
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "alindi": "2026-12-11T09:58:47.308Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5230,6 +5230,7 @@
     "lig": "Avrupa Ligi",
     "ev": "Leverkusen",
     "deplasman": "Beşiktaş",
+    "turk": true,
     "kaynak_url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
     "skor": "4 – 0"
    },
@@ -5238,6 +5239,39 @@
     "lig": "Konferans Ligi",
     "ev": "Trabzonspor",
     "deplasman": "Jablonec",
+    "turk": true,
+    "kaynak_url": "https://www.uefa.com/uefaconferenceleague/fixtures-results/",
+    "skor": "2 – 0"
+   },
+   {
+    "tarih": "2026-12-10",
+    "lig": "Avrupa Ligi",
+    "ev": "H. Beer-Sheva",
+    "deplasman": "Juventus",
+    "kaynak_url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+    "skor": "1 – 5"
+   },
+   {
+    "tarih": "2026-12-10",
+    "lig": "Avrupa Ligi",
+    "ev": "Benfica",
+    "deplasman": "OFI Crete",
+    "kaynak_url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+    "skor": "6 – 1"
+   },
+   {
+    "tarih": "2026-12-10",
+    "lig": "Avrupa Ligi",
+    "ev": "Milan",
+    "deplasman": "Sunderland",
+    "kaynak_url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+    "skor": "3 – 0"
+   },
+   {
+    "tarih": "2026-12-10",
+    "lig": "Konferans Ligi",
+    "ev": "Sint-Truidense",
+    "deplasman": "Ajax",
     "kaynak_url": "https://www.uefa.com/uefaconferenceleague/fixtures-results/",
     "skor": "2 – 0"
    },
@@ -5246,19 +5280,112 @@
     "lig": "Şampiyonlar Ligi",
     "ev": "LASK",
     "deplasman": "Fenerbahçe",
+    "turk": true,
     "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
     "skor": "2 – 2"
+   },
+   {
+    "tarih": "2026-12-09",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Liverpool",
+    "deplasman": "Porto",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "1 – 2"
+   },
+   {
+    "tarih": "2026-12-09",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Arsenal",
+    "deplasman": "Real Madrid",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "2 – 4"
+   },
+   {
+    "tarih": "2026-12-09",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Dortmund",
+    "deplasman": "Inter",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "2 – 1"
+   },
+   {
+    "tarih": "2026-12-09",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "PSV",
+    "deplasman": "Atlético Madrid",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "1 – 1"
    },
    {
     "tarih": "2026-12-08",
     "lig": "Şampiyonlar Ligi",
     "ev": "AEK Athens",
     "deplasman": "Galatasaray",
+    "turk": true,
     "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
     "skor": "3 – 3"
+   },
+   {
+    "tarih": "2026-12-08",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Bayern Münih",
+    "deplasman": "Slavia Praha",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "3 – 5"
+   },
+   {
+    "tarih": "2026-12-08",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Barcelona",
+    "deplasman": "Manchester City",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "2 – 1"
+   },
+   {
+    "tarih": "2026-12-08",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Aston Villa",
+    "deplasman": "PSG",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "1 – 1"
+   },
+   {
+    "tarih": "2026-12-08",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Manchester United",
+    "deplasman": "Leipzig",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "1 – 1"
+   },
+   {
+    "tarih": "2026-12-08",
+    "lig": "Şampiyonlar Ligi",
+    "ev": "Napoli",
+    "deplasman": "Club Brugge",
+    "kaynak_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+    "skor": "2 – 1"
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-11T09:52:01.371Z"
+  "alindi": "2026-12-11T09:58:47.308Z"
+ },
+ "superlig": {
+  "kaynak": {
+   "ad": "TFF",
+   "url": "https://www.tff.org/Default.aspx?pageID=198"
+  },
+  "tarih": "2026-12-11",
+  "hafta": 15,
+  "sonuclar": [],
+  "maclar": [
+   {
+    "tarih": "2026-12-11",
+    "saat": "20:00",
+    "ev": "Çorum FK",
+    "deplasman": "Amedspor",
+    "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317915"
+   }
+  ],
+  "alindi": "2026-12-11T09:58:47.308Z"
  }
 }
