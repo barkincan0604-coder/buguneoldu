@@ -28,7 +28,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
 | Spor | Otomatik, her yarım saatte: Süper Lig TFF'den (`scripts/sources/superlig.mjs`), Avrupa kupaları UEFA'dan — ertesi gün: ŞL'de günün bütün maçları (önce FB/GS), AL'de önce Beşiktaş + büyük kulüpler, KL'de yalnızca Trabzonspor (`scripts/sources/avrupa.mjs`) → `data/today.json > superlig, avrupa`. Dünün sonuçları + bugünün Süper Lig maçları/skorları |
 | TV | Otomatik, 3 saatte bir ve gün başında: TRT 1, ATV, Show TV, Star TV, Kanal D, TV8'in kendi yayın akışı sayfalarından ana kuşak (20:00–21:30) yayını → `data/today.json > tv` (`scripts/sources/tv.mjs`). Her kanalda bugünün tarihi sayfadan doğrulanır; doğrulanamayan kanal atlanır. NOW robots.txt ile yasakladığı için yok |
-| Market indirimleri | Otomatik, Claude bulut görevi Pazartesi ve Perşembe 08:00 → `data/market.json`. Yalnızca A101 ve ŞOK'un kendi sayfaları; talimat `scripts/gorevler/market.md` |
+| Market indirimleri | Otomatik, her gün: BİM Aktüel (son 7 günde başlayan aktüel günleri) ve ŞOK İndirimli Ürünler (eski/indirimli fiyatı yazanlar), önce gıda/temizlik → `data/today.json > market` (`scripts/sources/market.mjs`). A101/Migros/CarrefourSA bot korumalı, Hakmar indirim göstermiyor → yok |
 | Günün sözü | **Elle**, `data/manual.json` |
 | BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |
 
@@ -42,7 +42,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `data/history.json` | **Otomatik.** Dünle farkı hesaplamak için son 30 TCMB bülteni. |
 | `data/burc.json` | **Otomatik.** Günün burç yorumları (Claude bulut görevi). |
 | `data/manual.json` | **Elle.** Günün sözü (+ otomatik bölümler için yedek alanlar). |
-| `data/spor.json`, `data/tv.json`, `data/market.json` | **Otomatik**, Claude bulut görevleri yazar. Doğrulayıcı: `node scripts/otomatik-dogrula.mjs spor\|tv\|market` (izinli siteler, tarih, biçim). |
+| `data/spor.json`, `data/tv.json`, `data/market.json` | **Kullanılmıyor** (eski bulut görevlerinin dosyaları; görevler kapatıldı). Spor, TV ve market artık `data/today.json` içinde, kodla. |
 | `data/iller.json` | 81 il, 973 ilçe ([turkiye-api](https://github.com/ubeydeozdmr/turkiye-api), MIT). |
 | `scripts/fetch.mjs` | Veri toplayıcı (`--full` / `--quick`). |
 | `scripts/sources/akaryakit.mjs` | EPDK akaryakıt kaynağı. |

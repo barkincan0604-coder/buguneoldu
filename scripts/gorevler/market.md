@@ -1,3 +1,5 @@
+> **KULLANILMIYOR (2026-12-11):** Market artık GitHub Actions'ta kodla alınıyor (`scripts/sources/market.mjs`). Bu dosyayı kullanan bulut görevi kapatıldı.
+
 # Market indirimleri görevi (Claude bulut zamanlanmış görevi)
 
 Haftada iki kez çalışır: **Pazartesi ve Perşembe 08:00** (A101 ve ŞOK'un aktüel günlerine göre).

@@ -460,7 +460,8 @@ function renderGlobal() {
   });
 
   card('c-mk', () => {
-    const mk = MAN.market; if (!isObj(mk)) return false;
+    // Marketlerin kendi sayfalarından otomatik (today.json > market); yoksa eski data/market.json
+    const mk = isObj(D.market) && D.market.tarih === TODAY ? D.market : MAN.market; if (!isObj(mk)) return false;
     const l = arr(mk.liste).filter(x => str(x?.market) && str(x?.urun) && num(x?.fiyat) && validISO(x.baslangic) && validISO(x.bitis) && x.baslangic <= TODAY && TODAY <= x.bitis);
     if (!l.length) return false;
     $('market').innerHTML = l.map(x => `<div class="row mk"><div class="st" style="background:${MARKET_RENK[x.market.toLocaleUpperCase('tr')] || '#5B6B7F'}">${esc(x.market)}</div><div class="p"><b>${esc(x.urun)}</b><span>${esc(str(x.gun))}</span></div><div class="pr num">${esc(nf(x.fiyat))} ₺${num(x.eski_fiyat) ? `<s>${esc(nf(x.eski_fiyat))} ₺</s>` : ''}</div></div>`).join('');
