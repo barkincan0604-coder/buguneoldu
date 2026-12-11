@@ -39,7 +39,7 @@ if (tur === 'spor') {
   const g = Array.isArray(j.gunun_maci) ? j.gunun_maci : (hata.push('gunun_maci dizi değil'), []);
   if (s.length) {
     if (!ISO.test(j.sonuclar_tarih)) hata.push('sonuclar_tarih YYYY-AA-GG değil');
-    else { const f = gunFark(TODAY, j.sonuclar_tarih); if (f < 1 || f > 4) hata.push('sonuclar_tarih dün ile 4 gün öncesi arasında olmalı'); }
+    else { const f = gunFark(TODAY, j.sonuclar_tarih); if (f < 0 || f > 4) hata.push('sonuclar_tarih bugün ile 4 gün öncesi arasında olmalı'); }
   }
   if (s.length > 20) hata.push('en fazla 20 sonuç');
   if (g.length > 12) hata.push('en fazla 12 maç');
