@@ -1,12 +1,13 @@
 // Türk takımlarının Avrupa kupası maçları: UEFA'nın kendi maç verisi (uefa.com'un fikstür sayfalarını besleyen herkese açık uç).
 // Türk takımları ve büyük kulüpler. Yalnızca maç bilgisi (tarih, takımlar, skor) alınır; metin kopyalanmaz. Uydurma yok: yalnızca UEFA'nın döndürdüğü kayıtlar yazılır.
 const UC = 'https://match.uefa.com/v5/matches';
+// takip: o kupada gösterilecek Türk takımları (UEFA'daki adlarıyla). Diğer Türk takımları gösterilmez.
 const KUPALAR = [
-  { id: 1, ad: 'Şampiyonlar Ligi', sayfa: 'https://www.uefa.com/uefachampionsleague/fixtures-results/' },
-  { id: 14, ad: 'Avrupa Ligi', sayfa: 'https://www.uefa.com/uefaeuropaleague/fixtures-results/' },
-  { id: 2019, ad: 'Konferans Ligi', sayfa: 'https://www.uefa.com/uefaconferenceleague/fixtures-results/' },
+  { id: 1, ad: 'Şampiyonlar Ligi', takip: ['Fenerbahçe', 'Galatasaray'], sayfa: 'https://www.uefa.com/uefachampionsleague/fixtures-results/' },
+  { id: 14, ad: 'Avrupa Ligi', takip: ['Beşiktaş'], sayfa: 'https://www.uefa.com/uefaeuropaleague/fixtures-results/' },
+  { id: 2019, ad: 'Konferans Ligi', takip: ['Trabzonspor'], sayfa: 'https://www.uefa.com/uefaconferenceleague/fixtures-results/' },
 ];
-// Gösterilen maçlar: Türk takımları + büyük Avrupa kulüpleri (UEFA'daki adlarıyla → sitede gösterilen ad)
+// Gösterilen maçlar: takip edilen Türk takımları (KUPALAR.takip) + büyük Avrupa kulüpleri (UEFA'daki adlarıyla → sitede gösterilen ad)
 const BUYUK = {
   'Real Madrid': 'Real Madrid', 'Barcelona': 'Barcelona', 'Atleti': 'Atlético Madrid', 'Bayern München': 'Bayern Münih',
   'B. Dortmund': 'Dortmund', 'Leverkusen': 'Leverkusen', 'Man City': 'Manchester City', 'Liverpool': 'Liverpool',
@@ -32,7 +33,7 @@ export async function avrupa({ bugun, userAgent, geriGun = 6 }) {
     for (const m of j) {
       const ev = m.homeTeam, dep = m.awayTeam, t = new Date(m.kickOffTime?.dateTime);
       if (!ev || !dep || isNaN(t)) continue;
-      const turk = ev.countryCode === 'TUR' || dep.countryCode === 'TUR';
+      const turk = k.takip.includes(ev.internationalName) || k.takip.includes(dep.internationalName);
       if (!turk && !BUYUK[ev.internationalName] && !BUYUK[dep.internationalName]) continue;
       const ad = x => BUYUK[x.internationalName] || x.internationalName;
       const tarih = gunTR(t), kayit = { tarih, lig: k.ad, ev: ad(ev), deplasman: ad(dep), ...(turk ? { turk: true } : {}), kaynak_url: k.sayfa };

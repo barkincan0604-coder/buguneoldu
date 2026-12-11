@@ -414,12 +414,11 @@ function renderGlobal() {
     const dunSL = sl ? arr(sl.sonuclar).filter(m => iyi(m) && m.tarih === YESTERDAY && str(m.skor)) : [];
     const dunAV = av ? arr(av.sonuclar).filter(m => iyi(m) && m.tarih === YESTERDAY && str(m.skor)) : [];
     const bugSL = sl && sl.tarih === TODAY ? arr(sl.maclar).filter(m => iyi(m) && m.tarih === TODAY) : [];
-    const bugAV = av && av.tarih === TODAY ? arr(av.maclar).filter(m => iyi(m) && m.tarih === TODAY) : [];
+    const bugAV = []; // Avrupa maçları yalnızca ertesi gün sonuç olarak gösterilir
     const ligler = ['Şampiyonlar Ligi', 'Avrupa Ligi', 'Konferans Ligi'];
     ekle('Dün', 'Süper Lig', dunSL);
     for (const lg of ligler) ekle('Dün', lg, dunAV.filter(m => m.lig === lg));
     ekle('Bugün', 'Süper Lig', bugSL);
-    for (const lg of ligler) ekle('Bugün', lg, bugAV.filter(m => m.lig === lg));
     if (!gruplar.length) return false;
     const varDun = dunSL.length + dunAV.length > 0, varBug = bugSL.length + bugAV.length > 0;
     $('h-spor').textContent = varDun && varBug ? 'Spor · dün ve bugün' : varDun ? 'Spor · dünün sonuçları' : 'Spor · bugünün maçları';
