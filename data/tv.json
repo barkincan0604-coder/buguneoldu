@@ -1,6 +1,19 @@
 {
   "_aciklama": "OTOMATİK. Claude (Sonnet) bulut görevi yazar; talimat scripts/gorevler/spor-tv.md. Bu akşamın ana kuşak yayınları, kanalların kendi yayın akışlarından. Doğrulayıcı: node scripts/otomatik-dogrula.mjs tv",
   "tarih": "2026-12-11",
-  "liste": [],
-  "kaynaklar": []
+  "liste": [
+    {
+      "kanal": "Show TV",
+      "saat": "20:00",
+      "tur": "Dizi",
+      "ad": "Kızılcık Şerbeti",
+      "kaynak_url": "https://www.showtv.com.tr/yayin-akisi"
+    }
+  ],
+  "kaynaklar": [
+    {
+      "ad": "Show TV",
+      "url": "https://www.showtv.com.tr/yayin-akisi"
+    }
+  ]
 }
