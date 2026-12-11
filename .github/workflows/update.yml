@@ -64,10 +64,20 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Veri güncellemesi $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')"
+            gitti=false
             for i in 1 2 3; do
-              git pull --rebase --quiet && git push && break
+              if git pull --rebase --quiet; then
+                git push && { gitti=true; break; }
+              else
+                # Çakışma: yarım kalan birleştirmeyi bırak, depodaki son sağlam sürüme dön (bu çalışmanın verisi bir sonrakinde gelir)
+                git rebase --abort || true
+                git fetch --quiet origin main && git reset --hard --quiet origin/main
+                echo "::warning::Veri commit'i başka bir güncellemeyle çakıştı; depodaki son sürüm yayınlanacak."
+                break
+              fi
               sleep 5
             done
+            $gitti || echo "Bu çalışmanın verisi depoya yazılamadı.
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -75,6 +85,9 @@ jobs:
         id: site
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
+          # Bozuk dosya asla yayınlanmasın: çakışma işareti ya da geçersiz JSON varsa dur (site önceki sürümde kalır)
+          if grep -rlE '^(<<<<<<<|>>>>>>>|=======$)' data index.html hakkinda.html; then echo "::error::Çakışma işareti bulundu, yayın durduruldu."; exit 1; fi
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('data').filter(f=>f.endsWith('.json')))JSON.parse(fs.readFileSync('data/'+f,'utf8'))" || { echo "::error::Geçersiz JSON, yayın durduruldu."; exit 1; }
           mkdir -p _site
           cp index.html hakkinda.html robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png og.png _site/
           cp -r data _site/
