@@ -173,7 +173,7 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 <div class="grid">
 <div class="col">
 <section class="card" id="c-spor" aria-labelledby="h-spor" hidden>
-<h2 class="lbl" id="h-spor" style="margin:0">Spor · Süper Lig, dünün sonuçları</h2>
+<h2 class="lbl" id="h-spor" style="margin:0">Spor · dünün sonuçları</h2>
 <div id="matches"></div>
 <div class="note" id="today"></div>
 <div class="src" id="s-spor"></div>
@@ -194,6 +194,7 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 </div>
 
 <style>
+.lgh{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 .mk .st{width:58px;flex:none;font-weight:800;font-size:13px;text-align:center;padding:6px 0;border-radius:8px;color:#fff}
 .mk .p{flex:1 1 0;min-width:0}
 .mk .p b{display:block;font-weight:600}
@@ -280,6 +281,7 @@ function setSrc(id, parts) {
   $(id).innerHTML = html.length ? 'Kaynak: ' + html.join(' · ') : '';
 }
 const manSrc = sec => ({ad: str(sec?.kaynak) || 'elle derlendi'});
+const srcOf = sec => arr(sec?.kaynaklar).filter(k => isObj(k) && str(k.ad)).length ? arr(sec.kaynaklar).filter(k => isObj(k) && str(k.ad)).map(k => ({ad: k.ad, url: k.url})) : [manSrc(sec)];
 function card(id, fn) { try { show(id, fn() !== false); } catch (e) { console.warn(id, e); show(id, false); } }
 function locSuffix(name) { // Ankara'da, İzmir'de, Muş'ta
   const low = name.toLocaleLowerCase('tr');
@@ -407,12 +409,14 @@ function renderGlobal() {
     const res = fark >= 0 && fark <= 4 ? arr(s.sonuclar).filter(m => str(m?.ev) && str(m?.deplasman) && str(m?.skor)) : [];
     const bugun = arr(s.gunun_maci).filter(m => m?.tarih === TODAY && str(m.ev) && str(m.deplasman));
     if (!res.length && !bugun.length) return false;
-    $('h-spor').textContent = res.length ? `Spor · Süper Lig, ${s.sonuclar_tarih === YESTERDAY ? 'dünün' : fmtDate(s.sonuclar_tarih)} sonuçları` : 'Spor · Süper Lig';
-    $('matches').innerHTML = res.map(m => `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${esc(m.skor)}</div><div class="t">${esc(m.deplasman)}</div></div>`).join('');
+    $('h-spor').textContent = res.length ? `Spor · ${s.sonuclar_tarih === YESTERDAY ? 'dünün' : fmtDate(s.sonuclar_tarih)} sonuçları` : 'Spor · bugünün maçları';
+    let sonLig = '';
+    $('matches').innerHTML = res.map(m => { const lg = str(m.lig), bas = lg && lg !== sonLig ? `<div class="lgh">${esc(lg)}</div>` : ''; sonLig = lg || sonLig;
+      return bas + `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${esc(m.skor)}</div><div class="t">${esc(m.deplasman)}</div></div>`; }).join('');
     show('matches', res.length > 0);
-    $('today').textContent = bugun.length ? 'Bugün: ' + bugun.map(m => `${str(m.saat) ? str(m.saat) + ' · ' : ''}${m.ev} – ${m.deplasman}`).join(' / ') : '';
+    $('today').textContent = bugun.length ? 'Bugün: ' + bugun.map(m => `${str(m.saat) ? str(m.saat) + ' · ' : ''}${m.ev} – ${m.deplasman}${str(m.lig) && m.lig !== 'Süper Lig' ? ' (' + m.lig + ')' : ''}`).join(' / ') : '';
     show('today', bugun.length > 0);
-    setSrc('s-spor', [manSrc(s)]);
+    setSrc('s-spor', srcOf(s));
   });
 
   card('c-tarih', () => {
@@ -434,7 +438,7 @@ function renderGlobal() {
     const l = arr(t.liste).filter(x => str(x?.kanal) && str(x?.ad));
     if (!l.length) return false;
     $('tv').innerHTML = l.map(x => `<div class="row tv"><div class="ch">${esc(x.kanal)}</div><div class="p"><b>${esc(x.ad)}</b><span>${esc(str(x.tur))}</span></div><div class="h num">${esc(str(x.saat))}</div></div>`).join('');
-    setSrc('s-tv', [manSrc(t)]);
+    setSrc('s-tv', srcOf(t));
   });
 
   card('c-mk', () => {
@@ -442,7 +446,7 @@ function renderGlobal() {
     const l = arr(mk.liste).filter(x => str(x?.market) && str(x?.urun) && num(x?.fiyat) && validISO(x.baslangic) && validISO(x.bitis) && x.baslangic <= TODAY && TODAY <= x.bitis);
     if (!l.length) return false;
     $('market').innerHTML = l.map(x => `<div class="row mk"><div class="st" style="background:${MARKET_RENK[x.market.toLocaleUpperCase('tr')] || '#5B6B7F'}">${esc(x.market)}</div><div class="p"><b>${esc(x.urun)}</b><span>${esc(str(x.gun))}</span></div><div class="pr num">${esc(nf(x.fiyat))} ₺${num(x.eski_fiyat) ? `<s>${esc(nf(x.eski_fiyat))} ₺</s>` : ''}</div></div>`).join('');
-    setSrc('s-mk', [manSrc(mk)]);
+    setSrc('s-mk', srcOf(mk));
   });
 
   card('c-zd', () => {
@@ -571,10 +575,14 @@ function tidy() { // Bütün kartları gizli olan sütun ve ızgaraları da gizl
 }
 
 (async function main() {
-  const [T, M, IL, BZ, EZ] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json'), load('data/burc.json'), load('data/eczane.json')]);
+  const [T, M, IL, BZ, EZ, SP, TV, MK] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json'), load('data/burc.json'), load('data/eczane.json'), load('data/spor.json'), load('data/tv.json'), load('data/market.json')]);
   D = T || {}; MAN = M || {}; ECZ = EZ || {};
   // Burç: her sabah otomatik yazılan data/burc.json; bugünün değilse manual.json'daki elle girilen yorumlar
   if (isObj(BZ) && BZ.tarih === TODAY) MAN.burclar = BZ;
+  // Spor, TV, market: Claude bulut görevlerinin yazdığı dosyalar (scripts/gorevler/*.md). Bayatsa kart kendiliğinden gizlenir.
+  if (isObj(SP) && validISO(String(SP.guncellendi).slice(0, 10)) && dayDiff(TODAY, String(SP.guncellendi).slice(0, 10)) <= 2) MAN.super_lig = SP;
+  if (isObj(TV) && TV.tarih === TODAY) MAN.tv = TV;
+  if (isObj(MK) && arr(MK.liste).length) MAN.market = MK;
   ILLER = arr(IL?.iller).filter(x => isObj(x) && str(x.slug) && str(x.ad));
   if (!ILLER.length) ILLER = [{ad: 'Ankara', slug: 'ankara', ilceler: []}];
   const sel = $('city');
