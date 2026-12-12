@@ -55,7 +55,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Patnos nöbetçi eczaneler</h1>
-<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">12 Aralık Cumartesi nöbet listesi</span></div>
+<div class="sub"><span class="badge" id="state">Nöbette</span><span id="when">13 Aralık Pazar nöbet listesi</span></div>
 </header>
 
 <style>
@@ -72,10 +72,10 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .src{font-size:12px;color:var(--mute)}
 </style>
 <section class="list" id="list" aria-label="Nöbetçi eczane listesi">
-<article class="ph"><b class="disp">Yeşilçimen Eczanesi</b><div class="addr">Yeşil Çimen Mahallesi Van Bulvar Caddesi Kapı No:227a</div><div class="not">Nöbet: 08:00 – ertesi gün 08:00</div><div class="tel">0544 427 23 65</div>
-<div class="acts"><a class="call" href="tel:05444272365">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ye%C5%9Fil%C3%A7imen%20Eczanesi%20Ye%C5%9Fil%20%C3%87imen%20Mahallesi%20Van%20Bulvar%20Caddesi%20Kap%C4%B1%20No%3A227a%2C%20Patnos%20%2F%20A%C4%9Fr%C4%B1" target="_blank" rel="noopener">Yol tarifi</a></div></article>
+<article class="ph"><b class="disp">Çetinkaya Eczanesi</b><div class="addr">Alpaslan Mahallesi Sultanmut Caddesi Kapı No:96a</div><div class="not">Nöbet: 08:00 – ertesi gün 08:00</div><div class="tel">0472 616 15 16</div>
+<div class="acts"><a class="call" href="tel:04726161516">Ara</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%87etinkaya%20Eczanesi%20Alpaslan%20Mahallesi%20Sultanmut%20Caddesi%20Kap%C4%B1%20No%3A96a%2C%20Patnos%20%2F%20A%C4%9Fr%C4%B1" target="_blank" rel="noopener">Yol tarifi</a></div></article>
 </section>
-<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 12 Aralık Cumartesi nöbet listesi</div>
+<div class="src">Kaynak: <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet · Sağlık Bakanlığı (TİTCK)</a> · 13 Aralık Pazar nöbet listesi</div>
 
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -100,9 +100,9 @@ footer a{color:inherit}
 
 </div>
 <script>
-// Liste 2026-12-12 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
+// Liste 2026-12-13 nöbetine ait. Nöbet 19:00'da başlar, ertesi gün 09:00'da biter.
 (function () {
-  const NOBET = '2026-12-12';
+  const NOBET = '2026-12-13';
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
   const today = `${p.year}-${p.month}-${p.day}`, h = +p.hour;
   const d = new Date(today + 'T12:00:00Z'); if (h < 9) d.setUTCDate(d.getUTCDate() - 1);
@@ -112,7 +112,7 @@ footer a{color:inherit}
   s.textContent = NOBET > gecerli ? 'Yaklaşan nöbet' : 'Eski liste';
   if (NOBET < gecerli) {
     const st = document.getElementById('stale');
-    st.textContent = 'Bu liste 12 Aralık Cumartesi nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
+    st.textContent = 'Bu liste 13 Aralık Pazar nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin ya da e-Devlet’teki nöbetçi eczane sorgulamasına bakın.';
     st.hidden = false;
   }
 })();
