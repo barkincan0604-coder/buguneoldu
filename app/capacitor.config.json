@@ -1,0 +1,10 @@
+{
+  "appId": "com.bugunluk.app",
+  "appName": "Bugünlük",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_bno", "iconColor": "#1F43E0" }
+  }
+}

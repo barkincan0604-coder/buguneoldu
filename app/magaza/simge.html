@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Bugünlük uygulama simgesi kaynağı. ?s=boyut&tip=tam|yuvarlak|on|acilis&g=genislik&y=yukseklik -->
+<style>html,body{margin:0;overflow:hidden}svg{display:block}</style></head>
+<body><script>
+const q = new URLSearchParams(location.search), tip = q.get('tip') || 'tam';
+const W = +(q.get('g') || q.get('s') || 512), H = +(q.get('y') || q.get('s') || 512);
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+// Marka işareti: mavi yuvarlatılmış kare + beyaz gün doğumu (yarım güneş ve ufuk çizgisi)
+const isaret = (cx, cy, k) => {
+  const r = k * 8 / 28, x = cx - k / 2, y = cy - k / 2;
+  return `<rect x="${x}" y="${y}" width="${k}" height="${k}" rx="${r}" fill="#1F43E0"/>
+  ${(() => { // yarım güneş, ufuk çizgisi ve beş ışın
+    const gy = cy + k * 0.12, gr = k * 0.16, w = k * 0.055;
+    const isin = [-150, -120, -90, -60, -30].map(a => { const t = a * Math.PI / 180, r1 = gr + k * 0.07, r2 = gr + k * 0.15;
+      return `<line x1="${cx + r1 * Math.cos(t)}" y1="${gy + r1 * Math.sin(t)}" x2="${cx + r2 * Math.cos(t)}" y2="${gy + r2 * Math.sin(t)}" stroke="#fff" stroke-width="${w}" stroke-linecap="round"/>`; }).join('');
+    return `<path d="M${cx - gr} ${gy} A${gr} ${gr} 0 0 1 ${cx + gr} ${gy} Z" fill="#fff"/>${isin}
+  <rect x="${cx - k * 0.32}" y="${gy + k * 0.06}" width="${k * 0.64}" height="${w}" rx="${w / 2}" fill="#fff"/>`; })()}`;
+};
+let ic = '';
+if (tip === 'on') ic = isaret(W / 2, H / 2, W * 0.42);                                   // uyarlanabilir simge ön katmanı (şeffaf)
+else if (tip === 'acilis') ic = `<rect width="${W}" height="${H}" fill="#0E1B2C"/>` + isaret(W / 2, H / 2, Math.min(W, H) * 0.22);
+else if (tip === 'yuvarlak') ic = `<circle cx="${W / 2}" cy="${H / 2}" r="${W / 2}" fill="#0E1B2C"/>` + isaret(W / 2, H / 2, W * 0.5);
+else ic = `<rect width="${W}" height="${H}" rx="${tip === 'magaza' ? 0 : W * 0.18}" fill="#0E1B2C"/>` + isaret(W / 2, H / 2, W * 0.5);
+document.body.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${ic}</svg>`;
+</script></body></html>

@@ -10,7 +10,7 @@ on:
     - cron: '0 21 * * *'       # 24:00 TSİ — aynı hızlı güncelleme
   push:
     branches: [main]           # manual.json ya da kod değişince sayfaları üret ve yayınla
-    paths-ignore: ['README.md']
+    paths-ignore: ['README.md', 'app/**', '.github/workflows/android.yml']
   workflow_dispatch:
     inputs:
       mod:

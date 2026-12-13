@@ -327,9 +327,18 @@ function locSuffix(name) { // Ankara'da, İzmir'de, Muş'ta
   const v = (low.match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ['a'])[0];
   return `${name}'${/[çfhkpsşt]$/.test(low) ? 't' : 'd'}${'aıou'.includes(v) ? 'a' : 'e'}`;
 }
+// Uygulamada (app/) BNO_BASE = 'https://buguneoldu.com/': veri siteden okunur, son iyi kopya cihazda saklanır (çevrimdışı).
 async function load(u) {
-  try { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) return null; const j = JSON.parse(await r.text()); return isObj(j) ? j : null; }
-  catch (e) { console.warn('Okunamadı:', u, e); return null; }
+  const url = (window.BNO_BASE || '') + u;
+  try {
+    const r = await fetch(url, {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const t = await r.text(), j = JSON.parse(t); if (!isObj(j)) return null;
+    if (window.BNO_BASE && window.caches) caches.open('bno-veri').then(c => c.put(url, new Response(t))).catch(() => {});
+    return j;
+  } catch (e) {
+    if (window.BNO_BASE && window.caches) try { const c = await caches.match(url); if (c) { window.BNO_CEVRIMDISI = true; const j = JSON.parse(await c.text()); return isObj(j) ? j : null; } } catch (e2) {}
+    console.warn('Okunamadı:', u, e); return null;
+  }
 }
 
 const WMO = {0:'Açık',1:'Az bulutlu',2:'Parçalı bulutlu',3:'Kapalı',45:'Sisli',48:'Kırağılı sis',51:'Hafif çisenti',53:'Çisenti',55:'Yoğun çisenti',56:'Dondurucu çisenti',57:'Dondurucu çisenti',
@@ -552,6 +561,7 @@ function renderPrayer(slug) {
 }
 
 function renderCity(slug) {
+  setTimeout(() => dispatchEvent(new CustomEvent('bno-il', {detail: slug})), 0);
   const il = ILLER.find(x => x.slug === slug) || ILLER[0];
   slug = il.slug;
   document.querySelectorAll('.cityName').forEach(e => e.textContent = il.ad);
@@ -687,6 +697,7 @@ addEventListener('resize', () => { clearTimeout(yerTik); yerTik = setTimeout(() 
   if (isObj(MK) && arr(MK.liste).length) MAN.market = MK;
   ILLER = arr(IL?.iller).filter(x => isObj(x) && str(x.slug) && str(x.ad));
   if (!ILLER.length) ILLER = [{ad: 'Ankara', slug: 'ankara', ilceler: []}];
+  window.BNO_ILLER = ILLER;
   const sel = $('city');
   sel.innerHTML = ILLER.map(x => `<option value="${esc(x.slug)}">${esc(x.ad)}</option>`).join('');
   let saved = null; try { saved = localStorage.getItem('bno-il'); } catch (e) {}

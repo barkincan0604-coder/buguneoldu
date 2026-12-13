@@ -1,0 +1,85 @@
+# Bugünlük Android uygulaması: app/ klasöründen APK derler.
+# Çıktı: işin "Artifacts" bölümünde bugunluk-apk (telefona kurup denemek için).
+# Play Store için imzalı paket (AAB), imza anahtarı Secrets'a eklenince aynı işte üretilir.
+name: Android uygulaması (Bugünlük)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'index.html', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANAHTAR_VAR: ${{ secrets.BNO_KEYSTORE_BASE64 != '' }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Web klasörünü hazırla ve Android projesine kopyala
+        run: node hazirla.mjs && npx cap sync android
+
+      - name: Deneme APK'sı derle
+        working-directory: app/android
+        env:
+          BNO_BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mv app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/bugunluk-${{ github.run_number }}-deneme.apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bugunluk-apk
+          path: app/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+      - name: Play Store paketi (AAB) — imza anahtarı varsa
+        id: aab
+        if: env.ANAHTAR_VAR == 'true'
+        working-directory: app/android
+        env:
+          ANAHTAR: ${{ secrets.BNO_KEYSTORE_BASE64 }}
+          BNO_BUILD_NUMBER: ${{ github.run_number }}
+          BNO_KEYSTORE_PASSWORD: ${{ secrets.BNO_KEYSTORE_PASSWORD }}
+          BNO_KEY_ALIAS: ${{ secrets.BNO_KEY_ALIAS }}
+          BNO_KEY_PASSWORD: ${{ secrets.BNO_KEY_PASSWORD }}
+        run: |
+          echo "$ANAHTAR" | base64 -d > "$RUNNER_TEMP/yukleme.jks"
+          export BNO_KEYSTORE="$RUNNER_TEMP/yukleme.jks"
+          ./gradlew bundleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/yukleme.jks"
+
+      - uses: actions/upload-artifact@v7
+        if: steps.aab.outcome == 'success'
+        with:
+          name: bugunluk-play-aab
+          path: app/android/app/build/outputs/bundle/release/*.aab
+          retention-days: 30
