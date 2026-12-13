@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-13T10:26:20.656Z",
+ "alindi": "2026-12-13T15:58:15.456Z",
  "gunler": {
   "2026-12-12": {
    "adana": {
@@ -17731,6 +17731,12 @@
        "tel": "0352 326 62 62"
       },
       {
+       "ad": "Çınarım Eczanesi",
+       "adres": "Beyazşehir Mah. 4096 Sk. No:12",
+       "not": "Nöbet: 08:30 – ertesi gün 08:30",
+       "tel": "0352 222 10 75"
+      },
+      {
        "ad": "Su Eczanesi",
        "adres": "Örnekevler Mah. Çıçek Sok. No: 25/A",
        "not": "Nöbet: 08:30 – ertesi gün 08:30",
@@ -17743,22 +17749,16 @@
        "tel": "0352 320 15 65"
       },
       {
-       "ad": "Çınarım Eczanesi",
-       "adres": "Beyazşehir Mah. 4096 Sk. No:12",
-       "not": "Nöbet: 08:30 – ertesi gün 08:30",
-       "tel": "0352 222 10 75"
+       "ad": "Erdoğmuş Eczanesi",
+       "adres": "Ertuğrul Gazi Mahallesi Hakikat Caddesi, 35/E",
+       "not": "Nöbet: 08:30 – ertesi gün 01:00",
+       "tel": "0352 504 74 54"
       },
       {
        "ad": "Savaşer Eczanesi",
        "adres": "Sahabiye Mah. Ahmet Paşa Cad. No:69/ 1 C",
        "not": "Nöbet: 08:30 – ertesi gün 01:00",
        "tel": "0352 513 21 80"
-      },
-      {
-       "ad": "Erdoğmuş Eczanesi",
-       "adres": "Ertuğrul Gazi Mahallesi Hakikat Caddesi, 35/E",
-       "not": "Nöbet: 08:30 – ertesi gün 01:00",
-       "tel": "0352 504 74 54"
       }
      ],
      "melikgazi": [
@@ -17769,28 +17769,28 @@
        "tel": "0352 231 63 31"
       },
       {
-       "ad": "Lidya Eczanesi",
-       "adres": "Danişmentgazi Mah. Reşadiye Sokak No:30/D",
-       "not": "Nöbet: 08:30 – ertesi gün 01:00",
-       "tel": ""
-      },
-      {
-       "ad": "Kayseripark Meltem Zenger Eczanesi",
-       "adres": "Alparslan Mah. Kızılırmak Cad. No: 120/A",
-       "not": "Nöbet: 08:30 – ertesi gün 01:00",
-       "tel": "0352 235 55 52"
-      },
-      {
        "ad": "Huzur Eczanesi",
        "adres": "Altınoluk Mah. Sakar Cad. 16/B",
        "not": "Nöbet: 08:30 – ertesi gün 01:00",
        "tel": "0352 355 32 00"
       },
       {
+       "ad": "Lidya Eczanesi",
+       "adres": "Danişmentgazi Mah. Reşadiye Sokak No:30/D",
+       "not": "Nöbet: 08:30 – ertesi gün 01:00",
+       "tel": ""
+      },
+      {
        "ad": "Yıldırım Beyazıt Eczanesi",
        "adres": "Yıldırım Beyazıt Mah.Fatıh Cad.Yunus Apt.No:5",
        "not": "Nöbet: 08:30 – ertesi gün 01:00",
        "tel": "0352 224 19 48"
+      },
+      {
+       "ad": "Kayseripark Meltem Zenger Eczanesi",
+       "adres": "Alparslan Mah. Kızılırmak Cad. No: 120/A",
+       "not": "Nöbet: 08:30 – ertesi gün 01:00",
+       "tel": "0352 235 55 52"
       },
       {
        "ad": "Fatih Eczanesi",
@@ -17801,16 +17801,16 @@
      ],
      "talas": [
       {
-       "ad": "Vardır Bir Hikmeti Eczanesi",
-       "adres": "Mevlana Mah. Karasu Cad. 17/1",
-       "not": "Nöbet: 08:30 – ertesi gün 01:00",
-       "tel": "0352 503 13 31"
-      },
-      {
        "ad": "Soncan Eczanesi",
        "adres": "Harman Mah. Erhan Cad. No: 96",
        "not": "Nöbet: 08:30 – ertesi gün 01:00",
        "tel": "0352 437 93 65"
+      },
+      {
+       "ad": "Vardır Bir Hikmeti Eczanesi",
+       "adres": "Mevlana Mah. Karasu Cad. 17/1",
+       "not": "Nöbet: 08:30 – ertesi gün 01:00",
+       "tel": "0352 503 13 31"
       }
      ]
     }
