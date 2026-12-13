@@ -480,12 +480,16 @@ function renderGlobal() {
     if (!gruplar.length) return false;
     const varDun = dunSL.length + dunAV.length > 0, varBug = bugSL.length + bugAV.length > 0;
     $('h-spor').textContent = varDun && varBug ? 'Spor · dün ve bugün' : varDun ? 'Spor · dünün sonuçları' : 'Spor · bugünün maçları';
-    const orta = m => str(m.skor) ? esc(m.skor) + (m.durum === 'canlı' ? ' <small class="canli">canlı</small>' : '') + (str(m.not) ? ` <small>(${esc(m.not)})</small>` : '')
-                                  : `<small>${esc(str(m.saat) || '–')}</small>`;
+    // Skoru olmayan bugünkü maç: başlama saatine göre "oynanıyor" / "skor bekleniyor" (TFF skoru maç bitince yazar)
+    const {h: sh, m: sm} = nowTR(), simdiDk = sh * 60 + sm;
+    const durum = m => { if (m.tarih !== TODAY || !/^\d{1,2}:\d\d$/.test(str(m.saat))) return ''; const [a, b] = m.saat.split(':').map(Number), fark = simdiDk - (a * 60 + b);
+      return fark < 0 ? '' : fark <= 115 ? 'oynanıyor' : 'skor bekleniyor'; };
+    const orta = m => { if (str(m.skor)) return esc(m.skor) + (m.durum === 'canlı' ? ' <small class="canli">canlı</small>' : '') + (str(m.not) ? ` <small>(${esc(m.not)})</small>` : '');
+      const d = durum(m); return d === 'oynanıyor' ? `<small class="canli">oynanıyor</small>` : d ? `<small>${d}</small>` : `<small>${esc(str(m.saat) || '–')}</small>`; };
     $('matches').innerHTML = gruplar.map(g => `<div class="lgh">${esc(g.baslik)}</div>` + g.maclar.map(m =>
       `<div class="row match"><div class="t">${esc(m.ev)}</div><div class="s disp num">${orta(m)}</div><div class="t">${esc(m.deplasman)}</div></div>`).join('')).join('');
     show('matches', true);
-    $('today').textContent = varBug ? 'Skorlar yaklaşık yarım saatte bir güncellenir.' : '';
+    $('today').textContent = varBug ? 'Skorlar maç bitince TFF\'den alınır; sayfa yarım saatte bir yenilenir.' : '';
     show('today', varBug);
     const kay = [];
     if (dunSL.length || bugSL.length) kay.push(sl.kaynak);
