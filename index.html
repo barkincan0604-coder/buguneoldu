@@ -76,6 +76,9 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.duzen{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;margin-bottom:16px}
+.duzen.iki{grid-template-columns:1fr 1fr}
+.duzen .col[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .head small{font-size:13px;color:var(--mute)}
@@ -604,10 +607,38 @@ function renderCity(slug) {
   tidy();
 }
 
-function tidy() { // Bütün kartları gizli olan sütun ve ızgaraları da gizle
+// Yerleşim: geniş ekranda kartlar iki sütuna "duvar" gibi dizilir — her kart sırayla kısa kalan
+// sütuna girer, böylece kart altlarında boşluk kalmaz. Dar ekranda tek sütun, aşağıdaki sırayla.
+const SIRA_GENIS = ['c-para', 'c-news', 'c-wx', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tv', 'c-tarih', 'c-mk', 'c-zd', 'c-ck'];
+const SIRA_DAR = ['c-para', 'c-fuel', 'c-ecz', 'c-news', 'c-wx', 'c-pray', 'c-spor', 'c-tarih', 'c-tv', 'c-mk', 'c-zd', 'c-ck'];
+let duzenGenis = null;
+function yerlestir(zorla) {
+  let d = $('duzen');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'duzen'; d.className = 'duzen';
+    d.innerHTML = '<div class="col"></div><div class="col"></div>';
+    document.querySelector('.grid').before(d);
+  }
+  const genis = d.clientWidth >= 936;
+  if (!zorla && genis === duzenGenis) return;
+  duzenGenis = genis;
+  const [a, b] = d.children;
+  a.hidden = b.hidden = false;
+  d.classList.toggle('iki', genis);
+  for (const id of genis ? SIRA_GENIS : SIRA_DAR) {
+    const k = $(id); if (!k) continue;
+    const hedef = !genis || k.hidden ? a : (a.offsetHeight <= b.offsetHeight ? a : b);
+    hedef.append(k);
+  }
+}
+function tidy() { // Kartları yerleştir; boş kalan eski ızgaraları ve sütunları gizle
+  yerlestir(true);
   document.querySelectorAll('.col').forEach(c => { c.hidden = ![...c.children].some(x => !x.hidden); });
   document.querySelectorAll('.grid').forEach(g => { g.hidden = ![...g.children].some(x => !x.hidden); });
+  $('duzen').hidden = false;
 }
+let yerTik;
+addEventListener('resize', () => { clearTimeout(yerTik); yerTik = setTimeout(() => { if ($('duzen')) { const o = duzenGenis; yerlestir(false); if (o !== duzenGenis) tidy(); } }, 150); });
 
 (async function main() {
   const [T, M, IL, BZ, EZ, SP, TV, MK] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json'), load('data/burc.json'), load('data/eczane.json'), load('data/spor.json'), load('data/tv.json'), load('data/market.json')]);
