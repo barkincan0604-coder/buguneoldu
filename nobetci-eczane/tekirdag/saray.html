@@ -20,6 +20,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -35,6 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://buguneoldu.com/"},{"@type":"ListItem","position":2,"name":"Nöbetçi eczaneler","item":"https://buguneoldu.com/nobetci-eczane/"},{"@type":"ListItem","position":3,"name":"Tekirdağ","item":"https://buguneoldu.com/nobetci-eczane/tekirdag/"},{"@type":"ListItem","position":4,"name":"Saray","item":"https://buguneoldu.com/nobetci-eczane/tekirdag/saray.html"}]},{"@type":"ItemList","name":"Saray nöbetçi eczaneler (2026-12-13)","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Pharmacy","name":"Emir Eczanesi","telephone":"+905407681835","address":{"@type":"PostalAddress","streetAddress":"Ayaspaşa Mah. Gürselpaşa Cad. No:4d","addressLocality":"Saray","addressRegion":"Tekirdağ","addressCountry":"TR"}}}]}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -51,7 +53,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .badge{background:var(--okBg);color:var(--ok);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
 </style>
 <a class="brand" href="../../"><i></i><b class="disp">Bugün Ne Oldu</b></a>
-<nav class="crumb"><a href="../../">Ana sayfa</a> › Nöbetçi eczaneler › Tekirdağ › Saray</nav>
+<nav class="crumb"><a href="../../">Ana sayfa</a> › <a href="../">Nöbetçi eczaneler</a> › <a href="./">Tekirdağ</a> › Saray</nav>
 <div class="stale" id="stale" hidden></div>
 <header>
 <h1 class="disp">Saray nöbetçi eczaneler</h1>
@@ -91,10 +93,11 @@ footer a{color:inherit}
 <div class="ilce">
 <a href="cerkezkoy.html">Çerkezköy</a><a href="corlu.html">Çorlu</a><a href="ergene.html">Ergene</a><a href="hayrabolu.html">Hayrabolu</a><a href="kapakli.html">Kapaklı</a><a href="malkara.html">Malkara</a><a href="marmaraereglisi.html">Marmaraereğlisi</a><a href="muratli.html">Muratlı</a><a href="suleymanpasa.html">Süleymanpaşa</a><a href="sarkoy.html">Şarköy</a>
 </div>
+<a href="./" style="font-weight:600;text-decoration:none">Tüm Tekirdağ nöbetçi eczaneleri →</a>
 </section>
 <section class="card" aria-labelledby="h-i">
 <h2 class="lbl" id="h-i" style="margin:0">Nöbetçi eczane nasıl çalışır?</h2>
-<p class="info">Her eczanenin nöbet saatleri altında yazar. Liste e-Devlet'ten alınır (Türk Eczacıları Birliği kayıtları, il sağlık müdürlüğü onaylı). Nöbetlerde zorunlu değişiklik olabileceğinden gitmeden önce eczaneyi arayın.</p>
+<p class="info">Liste e-Devlet'ten alınır (Türk Eczacıları Birliği kayıtları, il sağlık müdürlüğü onaylı). Her eczanenin nöbet saatleri altında yazar. Nöbetlerde zorunlu değişiklik olabileceğinden gitmeden önce eczaneyi arayın.</p>
 </section>
 <footer>buguneoldu.com · Liste her gün güncellenir · <a href="../../hakkinda.html">Hakkında ve gizlilik</a></footer>
 
