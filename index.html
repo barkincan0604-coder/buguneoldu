@@ -64,13 +64,36 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 .hero{background:var(--hero);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .hero .day{font-weight:800;font-size:clamp(44px,9vw,64px);line-height:1}
 .hero .date{font-weight:500;font-size:clamp(20px,4vw,28px);color:#D5DDEA}
-.hero p{flex:1 1 300px;max-width:520px;margin:0;font-size:19px;line-height:1.45;color:var(--heroInk)}
+.hero{align-items:stretch}
+.hsol{flex:1 1 300px;display:flex;flex-direction:column;gap:4px}
+.hero p{max-width:520px;margin:14px 0 0;font-size:18px;line-height:1.45;color:var(--heroInk)}
+.hero p:empty{display:none}
+.hwx{flex:1 1 340px;max-width:520px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:18px 20px}
+.hwx[hidden]{display:none}
+.hwx .lbl{color:#9DB0FF}
+.hwx .chip{background:rgba(255,255,255,.08);color:#fff;flex:1 1 78px;padding:9px 12px}
+.hwx .chip div{white-space:nowrap}
+.hwx .chip div:last-child{font-size:18px}
+@media (max-width:420px){.hwx{padding:16px}.hwx .chip{padding:8px 10px}.hwx .chip div:last-child{font-size:16px}}
+.hwx .chip div:first-child{color:#A9B8CC}
+.hwx .src{color:#A9B8CC}
+.hwx .src a{color:#D5DDEA}
 </style>
 <section class="hero">
-<div><div class="lbl" style="color:#9DB0FF">Tarih ve gün</div>
+<div class="hsol"><div class="lbl" style="color:#9DB0FF">Tarih ve gün</div>
 <div class="disp day" id="day">—</div>
-<div class="disp date" id="date">—</div></div>
-<p id="summary"></p>
+<div class="disp date" id="date">—</div>
+<p id="summary"></p></div>
+<section class="hwx" id="c-wx" aria-labelledby="h-wx" hidden>
+<h2 class="lbl" id="h-wx" style="margin:0">Hava durumu · <span class="cityName"></span></h2>
+<div class="temp"><b class="disp num" id="wxT"></b><span id="wxD"></span></div>
+<div class="chips">
+<div class="chip"><div>Yağış</div><div class="num" id="wxR"></div></div>
+<div class="chip"><div>Bugün</div><div class="num" id="wxHL"></div></div>
+<div class="chip" id="wxTmC"><div>Yarın</div><div class="num" id="wxTm"></div></div>
+</div>
+<div class="src" id="s-wx"></div>
+</section>
 </section>
 
 <style>
@@ -155,16 +178,6 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 <div class="nmeta" id="newsMeta"></div>
 <button type="button" class="btn" id="newsNext" hidden>Sonraki haber</button>
 <div class="src" id="s-news"></div>
-</section>
-<section class="card" id="c-wx" aria-labelledby="h-wx" hidden>
-<h2 class="lbl" id="h-wx" style="margin:0">Hava durumu · <span class="cityName"></span></h2>
-<div class="temp"><b class="disp num" id="wxT"></b><span id="wxD"></span></div>
-<div class="chips">
-<div class="chip"><div>Yağış ihtimali</div><div class="num" id="wxR"></div></div>
-<div class="chip"><div>Bugün</div><div class="num" id="wxHL"></div></div>
-<div class="chip" id="wxTmC"><div>Yarın</div><div class="num" id="wxTm"></div></div>
-</div>
-<div class="src" id="s-wx"></div>
 </section>
 <section class="card" id="c-pray" aria-labelledby="h-pray" hidden>
 <div class="head"><h2 class="lbl" id="h-pray" style="margin:0">Namaz vakitleri · <span class="cityName"></span></h2><small id="hijri"></small></div>
@@ -602,15 +615,15 @@ function renderCity(slug) {
   const parts = [];
   const usd = arr(D.doviz?.kurlar).find(k => k?.kod === 'USD');
   if (!$('c-para').hidden && usd && num(usd.deger)) parts.push(`Dolar ${nf(usd.deger)} ₺${num(usd.degisim) ? ', ' + (usd.degisim > 0 ? 'bir önceki güne göre biraz yüksek' : usd.degisim < 0 ? 'bir önceki güne göre biraz düşük' : 'bir önceki günle aynı') : ''}.`);
-  if (wx && wx.durum) parts.push(`${locSuffix(il.ad)} hava ${wx.durum.toLocaleLowerCase('tr')}, ${deg(wx.t)}.`);
+  if (wx && wx.durum && $('c-wx').hidden) parts.push(`${locSuffix(il.ad)} hava ${wx.durum.toLocaleLowerCase('tr')}, ${deg(wx.t)}.`);
   $('summary').textContent = parts.join(' ');
   tidy();
 }
 
 // Yerleşim: geniş ekranda kartlar iki sütuna "duvar" gibi dizilir — her kart sırayla kısa kalan
 // sütuna girer, böylece kart altlarında boşluk kalmaz. Dar ekranda tek sütun, aşağıdaki sırayla.
-const SIRA_GENIS = ['c-wx', 'c-para', 'c-news', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tv', 'c-tarih', 'c-mk', 'c-zd', 'c-ck'];
-const SIRA_DAR = ['c-wx', 'c-para', 'c-fuel', 'c-ecz', 'c-news', 'c-pray', 'c-spor', 'c-tarih', 'c-tv', 'c-mk', 'c-zd', 'c-ck'];
+const SIRA_GENIS = ['c-para', 'c-news', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tv', 'c-tarih', 'c-mk', 'c-zd', 'c-ck'];
+const SIRA_DAR = ['c-para', 'c-fuel', 'c-ecz', 'c-news', 'c-pray', 'c-spor', 'c-tarih', 'c-tv', 'c-mk', 'c-zd', 'c-ck'];
 let duzenGenis = null;
 function yerlestir(zorla) {
   let d = $('duzen');
