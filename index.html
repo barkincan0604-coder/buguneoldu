@@ -68,13 +68,14 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 .hsol{flex:1 1 300px;display:flex;flex-direction:column;gap:4px}
 .hero p{max-width:520px;margin:14px 0 0;font-size:18px;line-height:1.45;color:var(--heroInk)}
 .hero p:empty{display:none}
-.hwx{flex:1 1 340px;max-width:520px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:18px 20px}
+.hwx{flex:1 1 340px;max-width:520px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;border-top:1px solid rgba(255,255,255,.10);padding-top:18px}
+@media (min-width:760px){.hwx{border-top:0;border-left:1px solid rgba(255,255,255,.10);padding:0 0 0 28px}}
 .hwx[hidden]{display:none}
 .hwx .lbl{color:#9DB0FF}
-.hwx .chip{background:rgba(255,255,255,.08);color:#fff;flex:1 1 78px;padding:9px 12px}
+.hwx .chip{background:rgba(255,255,255,.06);color:#fff;flex:1 1 78px;padding:9px 12px}
 .hwx .chip div{white-space:nowrap}
 .hwx .chip div:last-child{font-size:18px}
-@media (max-width:420px){.hwx{padding:16px}.hwx .chip{padding:8px 10px}.hwx .chip div:last-child{font-size:16px}}
+@media (max-width:420px){.hwx .chip{padding:8px 10px}.hwx .chip div:last-child{font-size:16px}}
 .hwx .chip div:first-child{color:#A9B8CC}
 .hwx .src{color:#A9B8CC}
 .hwx .src a{color:#D5DDEA}
