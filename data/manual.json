@@ -1,79 +1,951 @@
 {
-  "_aciklama": "ELLE DOLDURULAN VERİ. Her bölümde '_aciklama' (nasıl doldurulur) ve '_ornek' (biçim örneği) var; bu iki alan sitede GÖSTERİLMEZ. Sitede yalnızca gerçek alanlar (ör. 'iller', 'liste') kullanılır. Bir bölüm boşsa ya da tarihi eskiyse o kart otomatik gizlenir. Tarihler YYYY-AA-GG biçiminde (ör. 2026-12-09). Ondalık sayılarda nokta kullanın (56.90). Düzenledikten sonra dosyanın geçerli JSON olduğundan emin olun (virgül ve tırnaklara dikkat); GitHub'da kaydedince site birkaç dakika içinde güncellenir.",
-
-  "akaryakit": {
-    "_aciklama": "İl bazında litre fiyatları (TL). Anahtar ilin slug'ıdır (data/iller.json'daki 'slug': istanbul, ankara, izmir ...). 'degisim' isteğe bağlıdır: dünkü fiyata göre TL farkı (artış pozitif, düşüş negatif). 'tarih' 3 günden eskiyse kart gizlenir.",
-    "_ornek": {
-      "tarih": "2026-12-09",
-      "kaynak": "Dağıtım şirketi il fiyat listesi",
-      "iller": { "ankara": { "benzin": 56.90, "motorin": 55.40, "lpg": 28.70, "degisim": { "benzin": 0.40, "motorin": 0, "lpg": -0.10 } } }
-    },
-    "tarih": "",
-    "kaynak": "",
-    "iller": {}
+ "_aciklama": "ELLE DOLDURULAN VERİ. Her bölümde '_aciklama' (nasıl doldurulur) ve '_ornek' (biçim örneği) var; bu iki alan sitede GÖSTERİLMEZ. Sitede yalnızca gerçek alanlar (ör. 'iller', 'liste') kullanılır. Bir bölüm boşsa ya da tarihi eskiyse o kart otomatik gizlenir. Tarihler YYYY-AA-GG biçiminde (ör. 2026-12-09). Ondalık sayılarda nokta kullanın (56.90). Düzenledikten sonra dosyanın geçerli JSON olduğundan emin olun (virgül ve tırnaklara dikkat); GitHub'da kaydedince site birkaç dakika içinde güncellenir.",
+ "akaryakit": {
+  "_aciklama": "İl bazında litre fiyatları (TL). Anahtar ilin slug'ıdır (data/iller.json'daki 'slug': istanbul, ankara, izmir ...). 'degisim' isteğe bağlıdır: dünkü fiyata göre TL farkı (artış pozitif, düşüş negatif). 'tarih' 3 günden eskiyse kart gizlenir.",
+  "_ornek": {
+   "tarih": "2026-12-09",
+   "kaynak": "Dağıtım şirketi il fiyat listesi",
+   "iller": {
+    "ankara": {
+     "benzin": 56.9,
+     "motorin": 55.4,
+     "lpg": 28.7,
+     "degisim": {
+      "benzin": 0.4,
+      "motorin": 0,
+      "lpg": -0.1
+     }
+    }
+   }
   },
-
-  "eczaneler": {
-    "_aciklama": "Nöbet listesi. 'tarih' nöbetin başladığı gündür (akşam 19:00 → ertesi sabah 09:00). Liste yalnızca o nöbet süresince gösterilir; eski tarihli liste ana sayfada gizlenir. Anahtarlar il ve ilçe slug'ıdır (iller.json). Verisi olan her ilçe için /nobetci-eczane/{il}/{ilce}.html sayfası otomatik üretilir ve sitemap'e eklenir; verisi olmayan ilçeye sayfa üretilmez.",
-    "_ornek": {
-      "tarih": "2026-12-09",
-      "kaynak": "Ankara Eczacı Odası",
-      "liste": { "ankara": { "cankaya": [ { "ad": "Örnek Eczanesi", "adres": "Kızılay Mah. Atatürk Blv. No: 1", "tel": "0312 000 00 00" } ] } }
-    },
-    "tarih": "",
-    "kaynak": "",
-    "liste": {}
+  "tarih": "",
+  "kaynak": "",
+  "iller": {}
+ },
+ "eczaneler": {
+  "_aciklama": "Nöbet listesi. 'tarih' nöbetin başladığı gündür (akşam 19:00 → ertesi sabah 09:00). Liste yalnızca o nöbet süresince gösterilir; eski tarihli liste ana sayfada gizlenir. Anahtarlar il ve ilçe slug'ıdır (iller.json). Verisi olan her ilçe için /nobetci-eczane/{il}/{ilce}.html sayfası otomatik üretilir ve sitemap'e eklenir; verisi olmayan ilçeye sayfa üretilmez.",
+  "_ornek": {
+   "tarih": "2026-12-09",
+   "kaynak": "Ankara Eczacı Odası",
+   "liste": {
+    "ankara": {
+     "cankaya": [
+      {
+       "ad": "Örnek Eczanesi",
+       "adres": "Kızılay Mah. Atatürk Blv. No: 1",
+       "tel": "0312 000 00 00"
+      }
+     ]
+    }
+   }
   },
-
-  "super_lig": {
-    "_aciklama": "'sonuclar_tarih' sonuçların oynandığı gün; 4 günden eskiyse sonuçlar gizlenir. 'gunun_maci' içinde yalnızca 'tarih'i bugün olan maçlar gösterilir.",
-    "_ornek": {
-      "sonuclar_tarih": "2026-12-08",
-      "sonuclar": [ { "ev": "Ev sahibi takım", "skor": "2 – 1", "deplasman": "Konuk takım" } ],
-      "gunun_maci": [ { "tarih": "2026-12-09", "saat": "20:00", "ev": "Ev sahibi takım", "deplasman": "Konuk takım" } ]
-    },
-    "kaynak": "",
-    "sonuclar_tarih": "",
-    "sonuclar": [],
-    "gunun_maci": []
+  "tarih": "",
+  "kaynak": "",
+  "liste": {}
+ },
+ "super_lig": {
+  "_aciklama": "'sonuclar_tarih' sonuçların oynandığı gün; 4 günden eskiyse sonuçlar gizlenir. 'gunun_maci' içinde yalnızca 'tarih'i bugün olan maçlar gösterilir.",
+  "_ornek": {
+   "sonuclar_tarih": "2026-12-08",
+   "sonuclar": [
+    {
+     "ev": "Ev sahibi takım",
+     "skor": "2 – 1",
+     "deplasman": "Konuk takım"
+    }
+   ],
+   "gunun_maci": [
+    {
+     "tarih": "2026-12-09",
+     "saat": "20:00",
+     "ev": "Ev sahibi takım",
+     "deplasman": "Konuk takım"
+    }
+   ]
   },
-
-  "tv": {
-    "_aciklama": "Bu akşamın ana kuşak yayınları. Yalnızca 'tarih' bugünse gösterilir. 'tur': Dizi, Film, Yarışma, Eğlence, Haber...",
-    "_ornek": {
-      "tarih": "2026-12-09",
-      "liste": [ { "kanal": "TRT 1", "saat": "20:00", "tur": "Dizi", "ad": "Dizi adı" } ]
-    },
-    "kaynak": "",
-    "tarih": "",
-    "liste": []
+  "kaynak": "",
+  "sonuclar_tarih": "",
+  "sonuclar": [],
+  "gunun_maci": []
+ },
+ "tv": {
+  "_aciklama": "Bu akşamın ana kuşak yayınları. Yalnızca 'tarih' bugünse gösterilir. 'tur': Dizi, Film, Yarışma, Eğlence, Haber...",
+  "_ornek": {
+   "tarih": "2026-12-09",
+   "liste": [
+    {
+     "kanal": "TRT 1",
+     "saat": "20:00",
+     "tur": "Dizi",
+     "ad": "Dizi adı"
+    }
+   ]
   },
-
-  "market": {
-    "_aciklama": "Aktüel indirimler. Her ürün 'baslangic' ile 'bitis' tarihleri (dahil) arasında gösterilir. 'market': A101, BİM veya ŞOK (renk buna göre seçilir). 'gun' kısa açıklamadır (ör. 'Perşembe aktüel'). Fiyatlar TL, sayı olarak.",
-    "_ornek": {
-      "liste": [ { "market": "A101", "urun": "Ürün adı", "gun": "Perşembe aktüel", "fiyat": 199.00, "eski_fiyat": 249.00, "baslangic": "2026-12-11", "bitis": "2026-12-17" } ]
-    },
-    "kaynak": "",
-    "liste": []
+  "kaynak": "",
+  "tarih": "",
+  "liste": []
+ },
+ "market": {
+  "_aciklama": "Aktüel indirimler. Her ürün 'baslangic' ile 'bitis' tarihleri (dahil) arasında gösterilir. 'market': A101, BİM veya ŞOK (renk buna göre seçilir). 'gun' kısa açıklamadır (ör. 'Perşembe aktüel'). Fiyatlar TL, sayı olarak.",
+  "_ornek": {
+   "liste": [
+    {
+     "market": "A101",
+     "urun": "Ürün adı",
+     "gun": "Perşembe aktüel",
+     "fiyat": 199.0,
+     "eski_fiyat": 249.0,
+     "baslangic": "2026-12-11",
+     "bitis": "2026-12-17"
+    }
+   ]
   },
-
-  "burclar": {
-    "_aciklama": "Günlük burç yorumları; yalnızca 'tarih' bugünse gösterilir. Anahtarlar: koc, boga, ikizler, yengec, aslan, basak, terazi, akrep, yay, oglak, kova, balik. Yorumu olmayan burç listede çıkmaz.",
-    "_ornek": {
-      "tarih": "2026-12-09",
-      "yorumlar": { "koc": "İş, aşk ve sağlık üzerine iki üç cümlelik kısa yorum." }
-    },
-    "kaynak": "",
-    "tarih": "",
-    "yorumlar": {}
+  "kaynak": "",
+  "liste": []
+ },
+ "burclar": {
+  "_aciklama": "Günlük burç yorumları; yalnızca 'tarih' bugünse gösterilir. Anahtarlar: koc, boga, ikizler, yengec, aslan, basak, terazi, akrep, yay, oglak, kova, balik. Yorumu olmayan burç listede çıkmaz.",
+  "_ornek": {
+   "tarih": "2026-12-09",
+   "yorumlar": {
+    "koc": "İş, aşk ve sağlık üzerine iki üç cümlelik kısa yorum."
+   }
   },
-
-  "gunun_sozu": {
-    "_aciklama": "Sözler listesi; her gün sıradaki söz gösterilir (yılın gününe göre döner). Tarih gerekmez. Liste boşsa söz satırı gizlenir.",
-    "_ornek": {
-      "liste": [ { "soz": "Kısa bir söz.", "soyleyen": "Söyleyen kişi" } ]
-    },
-    "liste": []
-  }
+  "kaynak": "",
+  "tarih": "",
+  "yorumlar": {}
+ },
+ "gunun_sozu": {
+  "_aciklama": "Her gün sıradaki söz gösterilir (yılın gününe göre döner). Şu an Türk atasözleri (anonim, telifsiz). 'baslik' satırın başında yazar. Liste boşsa satır gizlenir.",
+  "_ornek": {
+   "liste": [
+    {
+     "soz": "Kısa bir söz.",
+     "soyleyen": "Söyleyen kişi"
+    }
+   ]
+  },
+  "liste": [
+   {
+    "soz": "Damlaya damlaya göl olur."
+   },
+   {
+    "soz": "Ağaç yaşken eğilir."
+   },
+   {
+    "soz": "Sakla samanı, gelir zamanı."
+   },
+   {
+    "soz": "Bugünün işini yarına bırakma."
+   },
+   {
+    "soz": "Mum dibine ışık vermez."
+   },
+   {
+    "soz": "Su testisi su yolunda kırılır."
+   },
+   {
+    "soz": "Komşu komşunun külüne muhtaçtır."
+   },
+   {
+    "soz": "Ak akçe kara gün içindir."
+   },
+   {
+    "soz": "Bir elin nesi var, iki elin sesi var."
+   },
+   {
+    "soz": "Birlikten kuvvet doğar."
+   },
+   {
+    "soz": "Dost kara günde belli olur."
+   },
+   {
+    "soz": "Erken kalkan yol alır."
+   },
+   {
+    "soz": "Gülü seven dikenine katlanır."
+   },
+   {
+    "soz": "İşleyen demir ışıldar."
+   },
+   {
+    "soz": "Keskin sirke küpüne zarardır."
+   },
+   {
+    "soz": "Lafla peynir gemisi yürümez."
+   },
+   {
+    "soz": "Meyve veren ağacı taşlarlar."
+   },
+   {
+    "soz": "Nerede birlik, orada dirlik."
+   },
+   {
+    "soz": "Öfkeyle kalkan zararla oturur."
+   },
+   {
+    "soz": "Sabır acıdır, meyvesi tatlıdır."
+   },
+   {
+    "soz": "Tatlı dil yılanı deliğinden çıkarır."
+   },
+   {
+    "soz": "Üzüm üzüme baka baka kararır."
+   },
+   {
+    "soz": "Yalancının mumu yatsıya kadar yanar."
+   },
+   {
+    "soz": "Acele işe şeytan karışır."
+   },
+   {
+    "soz": "Akıl akıldan üstündür."
+   },
+   {
+    "soz": "Az veren candan, çok veren maldan."
+   },
+   {
+    "soz": "Balık baştan kokar."
+   },
+   {
+    "soz": "Bin bilsen de bir bilene danış."
+   },
+   {
+    "soz": "Bir musibet bin nasihatten iyidir."
+   },
+   {
+    "soz": "Boş çuval ayakta durmaz."
+   },
+   {
+    "soz": "Çok gezen çok bilir."
+   },
+   {
+    "soz": "Damdan düşen halimden bilir."
+   },
+   {
+    "soz": "Denize düşen yılana sarılır."
+   },
+   {
+    "soz": "Dereyi görmeden paçaları sıvama."
+   },
+   {
+    "soz": "Dikensiz gül olmaz."
+   },
+   {
+    "soz": "Dil kılıçtan keskindir."
+   },
+   {
+    "soz": "Doğru söyleyeni dokuz köyden kovarlar."
+   },
+   {
+    "soz": "Dost acı söyler."
+   },
+   {
+    "soz": "Emek olmadan yemek olmaz."
+   },
+   {
+    "soz": "Ev alma, komşu al."
+   },
+   {
+    "soz": "Gün doğmadan neler doğar."
+   },
+   {
+    "soz": "Güvenme varlığa, düşersin darlığa."
+   },
+   {
+    "soz": "Hatasız kul olmaz."
+   },
+   {
+    "soz": "İki gönül bir olunca samanlık seyran olur."
+   },
+   {
+    "soz": "İnsan yedisinde ne ise yetmişinde de odur."
+   },
+   {
+    "soz": "İstediğini söyleyen istemediğini işitir."
+   },
+   {
+    "soz": "İyilik eden iyilik bulur."
+   },
+   {
+    "soz": "Kaz gelecek yerden tavuk esirgenmez."
+   },
+   {
+    "soz": "Keskin kılıç kınını keser."
+   },
+   {
+    "soz": "Kırk yıllık Kani, olur mu Yani?"
+   },
+   {
+    "soz": "Kızım sana söylüyorum, gelinim sen anla."
+   },
+   {
+    "soz": "Kol kırılır, yen içinde."
+   },
+   {
+    "soz": "Korkunun ecele faydası yok."
+   },
+   {
+    "soz": "Kurt dumanlı havayı sever."
+   },
+   {
+    "soz": "Mart kapıdan baktırır, kazma kürek yaktırır."
+   },
+   {
+    "soz": "Misafir umduğunu değil, bulduğunu yer."
+   },
+   {
+    "soz": "Ne ekersen onu biçersin."
+   },
+   {
+    "soz": "Parayı veren düdüğü çalar."
+   },
+   {
+    "soz": "Rüzgâr eken fırtına biçer."
+   },
+   {
+    "soz": "Sağlık varlıktan iyidir."
+   },
+   {
+    "soz": "Sakınan göze çöp batar."
+   },
+   {
+    "soz": "Söz gümüşse sükût altındır."
+   },
+   {
+    "soz": "Sütten ağzı yanan yoğurdu üfleyerek yer."
+   },
+   {
+    "soz": "Taşıma su ile değirmen dönmez."
+   },
+   {
+    "soz": "Tilkinin dönüp dolaşıp geleceği yer kürkçü dükkânıdır."
+   },
+   {
+    "soz": "Ummadığın taş baş yarar."
+   },
+   {
+    "soz": "Üşenen, erinen, tez kocar."
+   },
+   {
+    "soz": "Vakit nakittir."
+   },
+   {
+    "soz": "Yavaş giden yol alır."
+   },
+   {
+    "soz": "Yazın gölge hoş, kışın çuval boş."
+   },
+   {
+    "soz": "Yuvayı dişi kuş yapar."
+   },
+   {
+    "soz": "Zararın neresinden dönülse kârdır."
+   },
+   {
+    "soz": "Adam adama lazım olur."
+   },
+   {
+    "soz": "Ağlamayan çocuğa meme vermezler."
+   },
+   {
+    "soz": "Ak koyunun kara kuzusu da olur."
+   },
+   {
+    "soz": "Altın yere düşmekle değerinden bir şey kaybetmez."
+   },
+   {
+    "soz": "Aslan yattığı yerden belli olur."
+   },
+   {
+    "soz": "Atın ölümü arpadan olsun."
+   },
+   {
+    "soz": "Ayağını yorganına göre uzat."
+   },
+   {
+    "soz": "Bakarsan bağ olur, bakmazsan dağ olur."
+   },
+   {
+    "soz": "Bal tutan parmağını yalar."
+   },
+   {
+    "soz": "Bilmemek ayıp değil, öğrenmemek ayıptır."
+   },
+   {
+    "soz": "Bin işit, bir söyle."
+   },
+   {
+    "soz": "Bir fincan kahvenin kırk yıl hatırı vardır."
+   },
+   {
+    "soz": "Bir kötünün yedi mahalleye zararı vardır."
+   },
+   {
+    "soz": "Borç yiğidin kamçısıdır."
+   },
+   {
+    "soz": "Bugünkü tavuk yarınki kazdan iyidir."
+   },
+   {
+    "soz": "Cahile söz anlatmak, deveye hendek atlatmaktan zordur."
+   },
+   {
+    "soz": "Cömert ile Hızır yoldaştır."
+   },
+   {
+    "soz": "Çok bilen çok yanılır."
+   },
+   {
+    "soz": "Çocuktan al haberi."
+   },
+   {
+    "soz": "Dağ dağa kavuşmaz, insan insana kavuşur."
+   },
+   {
+    "soz": "Davulun sesi uzaktan hoş gelir."
+   },
+   {
+    "soz": "Deli deliyi görünce çomağını saklar."
+   },
+   {
+    "soz": "Derdini söylemeyen derman bulamaz."
+   },
+   {
+    "soz": "Dervişin fikri ne ise zikri de odur."
+   },
+   {
+    "soz": "Dilenciye hıyar vermişler, eğri diye beğenmemiş."
+   },
+   {
+    "soz": "Doğru söz acıdır."
+   },
+   {
+    "soz": "Dost başa, düşman ayağa bakar."
+   },
+   {
+    "soz": "Düşmez kalkmaz bir Allah."
+   },
+   {
+    "soz": "Eğri otur, doğru konuş."
+   },
+   {
+    "soz": "El elden üstündür."
+   },
+   {
+    "soz": "Emanet ata binen tez iner."
+   },
+   {
+    "soz": "Eşek hoşaftan ne anlar?"
+   },
+   {
+    "soz": "Evdeki hesap çarşıya uymaz."
+   },
+   {
+    "soz": "Göz görmeyince gönül katlanır."
+   },
+   {
+    "soz": "Güneş balçıkla sıvanmaz."
+   },
+   {
+    "soz": "Her işte bir hayır vardır."
+   },
+   {
+    "soz": "Her kuşun eti yenmez."
+   },
+   {
+    "soz": "Her yokuşun bir inişi vardır."
+   },
+   {
+    "soz": "Horoz ölür, gözü çöplükte kalır."
+   },
+   {
+    "soz": "İki dinle, bir söyle."
+   },
+   {
+    "soz": "İt ürür, kervan yürür."
+   },
+   {
+    "soz": "Kendi düşen ağlamaz."
+   },
+   {
+    "soz": "Kervan yolda düzülür."
+   },
+   {
+    "soz": "Kimi kaz yer, kimi kaz bakar."
+   },
+   {
+    "soz": "Kişi arkadaşından bellidir."
+   },
+   {
+    "soz": "Kul sıkışmayınca Hızır yetişmez."
+   },
+   {
+    "soz": "Kurunun yanında yaş da yanar."
+   },
+   {
+    "soz": "Mal canın yongasıdır."
+   },
+   {
+    "soz": "Minareyi çalan kılıfını hazırlar."
+   },
+   {
+    "soz": "Ne şiş yansın ne kebap."
+   },
+   {
+    "soz": "Nerede hareket orada bereket."
+   },
+   {
+    "soz": "Niyet hayır, akıbet hayır."
+   },
+   {
+    "soz": "Ölmüş eşek kurttan korkmaz."
+   },
+   {
+    "soz": "Para parayı çeker."
+   },
+   {
+    "soz": "Perşembenin gelişi çarşambadan bellidir."
+   },
+   {
+    "soz": "Sabreden derviş muradına ermiş."
+   },
+   {
+    "soz": "Sağır duymaz, uydurur."
+   },
+   {
+    "soz": "Sel gider, kum kalır."
+   },
+   {
+    "soz": "Sona kalan dona kalır."
+   },
+   {
+    "soz": "Söz ola kese savaşı, söz ola kestire başı."
+   },
+   {
+    "soz": "Tok açın halinden bilmez."
+   },
+   {
+    "soz": "Tavşan dağa küsmüş, dağın haberi olmamış."
+   },
+   {
+    "soz": "Tembel gemiye binerse ya rüzgâr olmaz ya kürek."
+   },
+   {
+    "soz": "Utanmaz kişinin yüzüne tükürmüşler, yağmur yağıyor demiş."
+   },
+   {
+    "soz": "Üzümünü ye, bağını sorma."
+   },
+   {
+    "soz": "Vakitsiz öten horozun başını keserler."
+   },
+   {
+    "soz": "Yağmur yağarken küpleri doldur."
+   },
+   {
+    "soz": "Yalnız taş duvar olmaz."
+   },
+   {
+    "soz": "Yaş yetmiş, iş bitmiş."
+   },
+   {
+    "soz": "Yiğit düştüğü yerden kalkar."
+   },
+   {
+    "soz": "Yolu bilen yolcu yorulmaz."
+   },
+   {
+    "soz": "Zengin arabasını dağdan aşırır, fakir düz ovada yolunu şaşırır."
+   },
+   {
+    "soz": "Acı patlıcanı kırağı çalmaz."
+   },
+   {
+    "soz": "Ağır kazan geç kaynar."
+   },
+   {
+    "soz": "Akarsu çukurunu kendi kazar."
+   },
+   {
+    "soz": "Aklın yolu birdir."
+   },
+   {
+    "soz": "Alçak yerde tepecik kendini dağ sanır."
+   },
+   {
+    "soz": "Anasına bak, kızını al."
+   },
+   {
+    "soz": "Armut dibine düşer."
+   },
+   {
+    "soz": "At sahibine göre kişner."
+   },
+   {
+    "soz": "Aza kanaat etmeyen çoğu hiç bulamaz."
+   },
+   {
+    "soz": "Baş başa vermeyince taş yerinden kalkmaz."
+   },
+   {
+    "soz": "Besle kargayı, oysun gözünü."
+   },
+   {
+    "soz": "Biri yer biri bakar, kıyamet ondan kopar."
+   },
+   {
+    "soz": "Bir koltuğa iki karpuz sığmaz."
+   },
+   {
+    "soz": "Boşboğazın sırrı olmaz."
+   },
+   {
+    "soz": "Bulanık suda balık avlanır."
+   },
+   {
+    "soz": "Can boğazdan gelir."
+   },
+   {
+    "soz": "Cefayı çeken bilir."
+   },
+   {
+    "soz": "Çivi çiviyi söker."
+   },
+   {
+    "soz": "Çobansız koyunu kurt kapar."
+   },
+   {
+    "soz": "Danışan dağı aşmış, danışmayan düz yolda şaşmış."
+   },
+   {
+    "soz": "Demir tavında dövülür."
+   },
+   {
+    "soz": "Derin sular sessiz akar."
+   },
+   {
+    "soz": "Deveye sormuşlar boynun neden eğri, nerem doğru ki demiş."
+   },
+   {
+    "soz": "Dökülen su toplanmaz."
+   },
+   {
+    "soz": "El için ağlayan gözden olur."
+   },
+   {
+    "soz": "Elma ağacından ırak düşmez."
+   },
+   {
+    "soz": "Ense kulaktan ileri gitmez."
+   },
+   {
+    "soz": "Eski dost düşman olmaz."
+   },
+   {
+    "soz": "Gidenin arkasından su dökülür."
+   },
+   {
+    "soz": "Görünen köy kılavuz istemez."
+   },
+   {
+    "soz": "Gönülden gönüle yol vardır."
+   },
+   {
+    "soz": "Gözden ırak olan gönülden de ırak olur."
+   },
+   {
+    "soz": "Güzel söz can azığıdır."
+   },
+   {
+    "soz": "Hamama giren terler."
+   },
+   {
+    "soz": "Her ağacın meyvesi olmaz."
+   },
+   {
+    "soz": "Her gördüğün sakallıyı baban sanma."
+   },
+   {
+    "soz": "Her horoz kendi çöplüğünde öter."
+   },
+   {
+    "soz": "Her koyun kendi bacağından asılır."
+   },
+   {
+    "soz": "Herkes kendi evinin önünü süpürse sokak tertemiz olur."
+   },
+   {
+    "soz": "Huylu huyundan vazgeçmez."
+   },
+   {
+    "soz": "İğneyi kendine, çuvaldızı başkasına batır."
+   },
+   {
+    "soz": "İki cambaz bir ipte oynamaz."
+   },
+   {
+    "soz": "İnsanın eti yenmez, derisi giyilmez, tatlı dilinden başka nesi var?"
+   },
+   {
+    "soz": "İş bilenin, kılıç kuşananın."
+   },
+   {
+    "soz": "İşten artmaz, dişten artar."
+   },
+   {
+    "soz": "Kanaat tükenmez bir hazinedir."
+   },
+   {
+    "soz": "Kara gün kararıp kalmaz."
+   },
+   {
+    "soz": "Kedi uzanamadığı ciğere mundar der."
+   },
+   {
+    "soz": "Kişinin kendine ettiğini kimse edemez."
+   },
+   {
+    "soz": "Komşunun tavuğu komşuya kaz görünür."
+   },
+   {
+    "soz": "Korkak bezirgân ne kâr eder ne zarar."
+   },
+   {
+    "soz": "Köprüyü geçene kadar ayıya dayı de."
+   },
+   {
+    "soz": "Kurt kocayınca köpeklerin maskarası olur."
+   },
+   {
+    "soz": "Kuş kanadıyla, insan arkadaşıyla."
+   },
+   {
+    "soz": "Laf ile pilav pişerse deniz kadar yağ benden."
+   },
+   {
+    "soz": "Misafir on kısmetle gelir, birini yer, dokuzunu bırakır."
+   },
+   {
+    "soz": "Ne doğrarsan aşına, o gelir kaşığına."
+   },
+   {
+    "soz": "Oğlan dayıya, kız halaya çeker."
+   },
+   {
+    "soz": "Olacak olur, olmayacak olmaz."
+   },
+   {
+    "soz": "Ölüm var, dönüm yok."
+   },
+   {
+    "soz": "Öğrenmenin yaşı yoktur."
+   },
+   {
+    "soz": "Öksüz çocuk göbeğini kendi keser."
+   },
+   {
+    "soz": "Pire için yorgan yakılmaz."
+   },
+   {
+    "soz": "Sabrın sonu selamettir."
+   },
+   {
+    "soz": "Sakal bitinceye kadar bıyık yerinden oynar."
+   },
+   {
+    "soz": "Serçeden korkan darı ekmez."
+   },
+   {
+    "soz": "Sinek küçüktür ama mide bulandırır."
+   },
+   {
+    "soz": "Söyleyene bakma, söylenene bak."
+   },
+   {
+    "soz": "Taş yerinde ağırdır."
+   },
+   {
+    "soz": "Tek kanatla kuş uçmaz."
+   },
+   {
+    "soz": "Terzi kendi söküğünü dikemez."
+   },
+   {
+    "soz": "Ucuz etin yahnisi tatsız olur."
+   },
+   {
+    "soz": "Üç kişinin bildiği sır değildir."
+   },
+   {
+    "soz": "Ürkek ata yan bakılmaz."
+   },
+   {
+    "soz": "Yalan ile kuyruklu yıldız bir yerde durmaz."
+   },
+   {
+    "soz": "Yaprak kımıldamasa dal da kımıldamaz."
+   },
+   {
+    "soz": "Yara iyileşir ama izi kalır."
+   },
+   {
+    "soz": "Yazın başı pişen, kışın aşı pişer."
+   },
+   {
+    "soz": "Yel kayadan ne alır?"
+   },
+   {
+    "soz": "Yenilen pehlivan güreşe doymaz."
+   },
+   {
+    "soz": "Yılan yumuşaktır ama zehirlidir."
+   },
+   {
+    "soz": "Yolda gelen yoldaş olur."
+   },
+   {
+    "soz": "Yorgan gitti, kavga bitti."
+   },
+   {
+    "soz": "Zahmetsiz rahmet olmaz."
+   },
+   {
+    "soz": "Ağaca dayanma çürür, insana dayanma ölür."
+   },
+   {
+    "soz": "Allah dağına göre kar verir."
+   },
+   {
+    "soz": "Anlayana sivrisinek saz, anlamayana davul zurna az."
+   },
+   {
+    "soz": "Arı kızdıranı sokar."
+   },
+   {
+    "soz": "Aşağı tükürsem sakal, yukarı tükürsem bıyık."
+   },
+   {
+    "soz": "Atalar sözü aklın gözü."
+   },
+   {
+    "soz": "Ateş düştüğü yeri yakar."
+   },
+   {
+    "soz": "Bağ dua değil, çapa ister."
+   },
+   {
+    "soz": "Bana dokunmayan yılan bin yaşasın."
+   },
+   {
+    "soz": "Baş yarılır börk içinde, kol kırılır yen içinde."
+   },
+   {
+    "soz": "Bir çiçekle yaz olmaz."
+   },
+   {
+    "soz": "Boş tencere tıngırdar."
+   },
+   {
+    "soz": "Bükemediğin eli öpeceksin."
+   },
+   {
+    "soz": "Cennetin anahtarı sabırdır."
+   },
+   {
+    "soz": "Çabuk parlayan çabuk söner."
+   },
+   {
+    "soz": "Çam ağacına armut asılmaz."
+   },
+   {
+    "soz": "Dibi delik kova su tutmaz."
+   },
+   {
+    "soz": "Doğmadık çocuğa don biçilmez."
+   },
+   {
+    "soz": "Dost ile ye iç, alışveriş etme."
+   },
+   {
+    "soz": "Eline, beline, diline sahip ol."
+   },
+   {
+    "soz": "Et kokarsa tuzlanır, tuz kokarsa ne yapılır?"
+   },
+   {
+    "soz": "Gülme komşuna, gelir başına."
+   },
+   {
+    "soz": "Her derdin bir dermanı vardır."
+   },
+   {
+    "soz": "Her güzelin bir kusuru vardır."
+   },
+   {
+    "soz": "Her sakalın bir tarağı vardır."
+   },
+   {
+    "soz": "İnsan söz ile, hayvan yular ile bağlanır."
+   },
+   {
+    "soz": "İşini bilen kul, dağdan yol açar."
+   },
+   {
+    "soz": "Kabağın da çiçeği olur."
+   },
+   {
+    "soz": "Kalp kalbe karşıdır."
+   },
+   {
+    "soz": "Kargaya yavrusu şahin görünür."
+   },
+   {
+    "soz": "Kendi gözündeki merteği görmez, elin gözündeki çöpü görür."
+   },
+   {
+    "soz": "Komşu iti komşuya ürümez."
+   },
+   {
+    "soz": "Kötü haber çabuk duyulur."
+   },
+   {
+    "soz": "Nasibinde ne varsa o olur."
+   },
+   {
+    "soz": "Ne verirsen elinle, o gider seninle."
+   },
+   {
+    "soz": "Olmaz olmaz deme, olmaz olmaz."
+   },
+   {
+    "soz": "Oturduğu dalı kesen yere düşer."
+   },
+   {
+    "soz": "Sana dokunmayan yılana dokunma."
+   },
+   {
+    "soz": "Soğuk demir dövülmez."
+   },
+   {
+    "soz": "Söz uçar, yazı kalır."
+   },
+   {
+    "soz": "Tavşan kaç, tazı tut."
+   },
+   {
+    "soz": "Yalancının evi yanmış, kimse inanmamış."
+   },
+   {
+    "soz": "Yaş tahta üstüne basılmaz."
+   },
+   {
+    "soz": "Yol yürümekle, iş işlemekle."
+   },
+   {
+    "soz": "Zaman sana uymazsa sen zamana uy."
+   }
+  ],
+  "baslik": "Günün atasözü"
+ }
 }

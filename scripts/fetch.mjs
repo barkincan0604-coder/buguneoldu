@@ -250,22 +250,34 @@ const RSS = [
   { ad: 'Anadolu Ajansı', url: 'https://www.aa.com.tr/tr/rss/default?cat=guncel' },
 ];
 async function gundem() {
-  let son;
+  // İki ajansın akışından en yeni başlıklar (yalnızca başlık + link; metin kopyalanmaz)
+  const tum = [], hatalar = [];
   for (const k of RSS) {
     try {
       const xml = await get(k.url);
       const items = [...xml.matchAll(/<item\b[\s\S]*?<\/item>/g)].map(x => x[0]).map(it => ({
-        baslik: decode(it.match(/<title>([\s\S]*?)<\/title>/)?.[1] || ''),
-        link: decode(it.match(/<link>([\s\S]*?)<\/link>/)?.[1] || ''),
+        baslik: decode(it.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '').trim(),
+        link: decode(it.match(/<link>([\s\S]*?)<\/link>/)?.[1] || '').trim(),
         zaman: it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]?.trim(),
+        kaynak: k.ad,
       })).filter(x => x.baslik.length > 10 && /^https:\/\//.test(x.link));
-      const it = items[0];
-      if (!it) throw new Error(k.ad + ': başlık bulunamadı');
-      const z = it.zaman ? new Date(it.zaman) : null;
-      return { kaynak: { ad: k.ad, url: k.url }, baslik: it.baslik, link: it.link, zaman: z && !isNaN(z) ? z.toISOString() : null };
-    } catch (e) { son = e; console.error(`  ${k.ad} RSS: ${e.message}`); }
+      if (!items.length) throw new Error('başlık bulunamadı');
+      tum.push(...items);
+    } catch (e) { hatalar.push(`${k.ad}: ${e.message}`); console.error(`  ${k.ad} RSS: ${e.message}`); }
   }
-  throw son;
+  if (!tum.length) throw new Error(hatalar.join('; '));
+  const zt = x => { const t = new Date(x.zaman).getTime(); return isNaN(t) ? 0 : t; };
+  const gun = Date.now() - 24 * 36e5, gor = new Set(), say = {};
+  const anahtar = t => t.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N} ]/gu, '').slice(0, 45);
+  const liste = tum.sort((a, b) => zt(b) - zt(a))
+    .filter(x => zt(x) >= gun || !zt(x))
+    .filter(x => { const k = anahtar(x.baslik); if (gor.has(k)) return false; gor.add(k); return true; })
+    .filter(x => (say[x.kaynak] = (say[x.kaynak] || 0) + 1) <= 4)   // tek kaynak listeyi doldurmasın
+    .slice(0, 7)
+    .map(x => ({ baslik: x.baslik, link: x.link, zaman: zt(x) ? new Date(zt(x)).toISOString() : null, kaynak: x.kaynak }));
+  if (!liste.length) throw new Error('son 24 saatte haber yok');
+  const ilk = liste[0], k = RSS.find(r => r.ad === ilk.kaynak);
+  return { kaynak: { ad: k.ad, url: k.url }, baslik: ilk.baslik, link: ilk.link, zaman: ilk.zaman, liste };
 }
 
 // ---------- Akaryakıt: EPDK (scripts/sources/akaryakit.mjs) ----------
@@ -328,7 +340,8 @@ await section('avrupa', async () => {
   for (const h of hatalar) console.warn('  uyarı avrupa: ' + h);
   return veri;
 });
-if (MODE === 'full' || out.tv?.tarih !== TODAY || yasSaat('tv') >= 3) await section('tv', async () => {
+// Gece yarısından sonra kanallar sayfayı yeni güne geç çevirir: eksik kanal varsa saatte bir yeniden dene
+if (MODE === 'full' || out.tv?.tarih !== TODAY || yasSaat('tv') >= 3 || ((out.tv?.liste?.length || 0) < 6 && yasSaat('tv') >= 1)) await section('tv', async () => {
   const { veri, hatalar } = await tvKaynagi({ bugun: TODAY, userAgent: USER_AGENT });
   for (const h of hatalar) console.warn('  uyarı tv: ' + h);
   return veri;

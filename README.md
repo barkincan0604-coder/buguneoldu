@@ -22,14 +22,14 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 
 | Bölüm | Nasıl güncellenir |
 |---|---|
-| Döviz, altın, bitcoin, hava, namaz vakitleri, gündem, tarihte bugün | Otomatik (GitHub Actions) |
+| Döviz, altın, bitcoin, hava, namaz vakitleri, gündem (TRT Haber + AA, son 24 saatin en yeni 7 başlığı), tarihte bugün | Otomatik (GitHub Actions) |
 | Akaryakıt | Otomatik, EPDK'dan günde 2 kez (05:30 ve ~16:30) |
 | Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
 | Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
 | Spor | Otomatik, her yarım saatte: Süper Lig TFF'den (`scripts/sources/superlig.mjs`), Avrupa kupaları UEFA'dan — ertesi gün: ŞL'de günün bütün maçları (önce FB/GS), AL'de önce Beşiktaş + büyük kulüpler, KL'de yalnızca Trabzonspor (`scripts/sources/avrupa.mjs`) → `data/today.json > superlig, avrupa`. Dünün sonuçları + bugünün Süper Lig maçları/skorları |
 | TV | Otomatik, 3 saatte bir ve gün başında: TRT 1, ATV, Show TV, Star TV, Kanal D, TV8'in kendi yayın akışı sayfalarından ana kuşak (20:00–21:30) yayını → `data/today.json > tv` (`scripts/sources/tv.mjs`). Her kanalda bugünün tarihi sayfadan doğrulanır; doğrulanamayan kanal atlanır. NOW robots.txt ile yasakladığı için yok |
 | Market indirimleri | Otomatik, her gün: BİM Aktüel (son 7 günde başlayan aktüel günleri) ve ŞOK İndirimli Ürünler (eski/indirimli fiyatı yazanlar), önce gıda/temizlik → `data/today.json > market` (`scripts/sources/market.mjs`). A101/Migros/CarrefourSA bot korumalı, Hakmar indirim göstermiyor → yok |
-| Günün sözü | **Elle**, `data/manual.json` |
+| Günün atasözü | `data/manual.json > gunun_sozu` — 273 Türk atasözü, her gün sıradaki (yılın gününe göre). Değiştirmek için listeyi düzenleyin |
 | BIST 100 | Kapalı (yasal ve ücretsiz kaynak yok) |
 
 ## Dosyalar
@@ -41,7 +41,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `data/today.json` | **Otomatik.** Döviz, altın, bitcoin, hava, namaz, gündem, tarihte bugün, akaryakıt. Elle düzenlemeyin. |
 | `data/history.json` | **Otomatik.** Dünle farkı hesaplamak için son 30 TCMB bülteni. |
 | `data/burc.json` | **Otomatik.** Günün burç yorumları (Claude bulut görevi). |
-| `data/manual.json` | **Elle.** Günün sözü (+ otomatik bölümler için yedek alanlar). |
+| `data/manual.json` | **Elle.** Günün atasözü listesi (+ otomatik bölümler için yedek alanlar). |
 | `data/spor.json`, `data/tv.json`, `data/market.json` | **Kullanılmıyor** (eski bulut görevlerinin dosyaları; görevler kapatıldı). Spor, TV ve market artık `data/today.json` içinde, kodla. |
 | `data/iller.json` | 81 il, 973 ilçe ([turkiye-api](https://github.com/ubeydeozdmr/turkiye-api), MIT). |
 | `scripts/fetch.mjs` | Veri toplayıcı (`--full` / `--quick`). |

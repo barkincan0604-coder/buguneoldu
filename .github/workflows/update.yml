@@ -105,6 +105,15 @@ jobs:
       - name: GitHub Pages'e yayınla
         id: deploy
         if: steps.site.outcome == 'success'
+        continue-on-error: true   # GitHub'ın yayın servisi arada bir aksıyor: aşağıda bir kez daha denenir
+        uses: actions/deploy-pages@v5
+
+      - name: Yayın aksadıysa biraz bekle
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+
+      - name: GitHub Pages'e yayınla (ikinci deneme)
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Veri kaynağı hatası varsa işi kırmızı yap
