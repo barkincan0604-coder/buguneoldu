@@ -50,7 +50,8 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `scripts/sources/eczane-oda.mjs` | e-Devlet'te kaydı olmayan iller için eczacı odası sayfaları (sayfada bugünün tarihi yoksa il atlanır; belde → ilçe bağlılıkları sabit listede). |
 | `data/eczane.json` | **Otomatik.** Bugünün ve dünün nöbet listeleri. |
 | `scripts/burc-gorevi.md`, `scripts/burc-dogrula.mjs` | Burç görevinin talimatı ve yayın öncesi denetimi. |
-| `scripts/build.mjs` | Nöbetçi eczane sayfalarını (ilçe, il ve `/nobetci-eczane/` merkez sayfası; Google için schema.org yapısal verisiyle), il başına akaryakıt (`/akaryakit/`, EPDK verisi en çok 1 gün eskiyse) ve namaz vakti (`/namaz-vakitleri/`) sayfalarını, hepsine WhatsApp paylaş düğmesini ve `sitemap.xml`'i üretir. Listesi olmayan il sayfası `noindex`. |
+| `scripts/build.mjs` | Nöbetçi eczane sayfalarını (ilçe, il ve `/nobetci-eczane/` merkez sayfası; Google için schema.org yapısal verisiyle), il başına akaryakıt (`/akaryakit/`, EPDK verisi en çok 1 gün eskiyse) ve namaz vakti (`/namaz-vakitleri/`) sayfalarını, il başına hava durumu (`/hava-durumu/`), `/doviz-altin/` sayfasını, hepsine WhatsApp paylaş düğmesini ve `sitemap.xml`'i üretir. Listesi olmayan il sayfası `noindex`. |
+| `scripts/indexnow.mjs`, `577b0cf2651c9944bf6a36e8e48a075c.txt` | Her sabahki tam güncellemeden sonra site haritasındaki adresleri IndexNow ile Bing ve Yandex'e bildirir. Anahtar dosyası gizli değildir, doğrulama için kökte yayımlanır. |
 | `scripts/sablonlar/eczane.html`, `sayfa.html` | İlçe sayfası şablonu; il/merkez sayfaları için ortak şablon. |
 | `404.html`, `manifest.webmanifest`, `icon-192/512.png` | Siteye özel "sayfa bulunamadı" sayfası ve "ana ekrana ekle" bilgileri. |
 | `scripts/config.mjs` | Altın / BIST kaynağı açma-kapama. |

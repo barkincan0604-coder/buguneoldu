@@ -67,7 +67,7 @@ const tarihYazi = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('tr-TR'
 // ---- eczane sayfaları ----
 const outDir = P('nobetci-eczane/');
 fs.rmSync(outDir, { recursive: true, force: true });
-for (const d of ['akaryakit/', 'namaz-vakitleri/']) fs.rmSync(P(d), { recursive: true, force: true });
+for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/']) fs.rmSync(P(d), { recursive: true, force: true });
 
 // Kaynaklar: data/eczane.json (otomatik, oda siteleri) + data/manual.json > eczaneler (elle).
 // Bir il otomatik listede varsa o il için otomatik liste kullanılır; yoksa elle girilen.
@@ -94,12 +94,21 @@ const AK = isObj(T.akaryakit?.iller) && /^\d{4}-\d\d-\d\d$/.test(str(T.akaryakit
 // Namaz: bugünün 6 vakti olan iller
 const NM = isObj(T.namaz?.iller) ? T.namaz : null;
 const namazVar = slug => { const g = NM?.iller?.[slug]?.[today]; return Array.isArray(g) && g.length === 6 && g.every(x => /^\d\d:\d\d$/.test(x)); };
+// Hava: Open-Meteo, en çok 8 saat eski veriyle sayfalanır (sayfalar 30 dakikada bir yeniden üretilir)
+const HV = isObj(T.hava?.iller) && T.hava.alindi && (Date.now() - new Date(T.hava.alindi)) < 8 * 36e5 ? T.hava : null;
+const havaVar = slug => { const w = HV?.iller?.[slug]; return isObj(w) && typeof w.t === 'number' && Array.isArray(w.gunler) && w.gunler.some(g => g?.tarih === today && typeof g.max === 'number' && typeof g.min === 'number'); };
+const WMO = {0:'Açık',1:'Az bulutlu',2:'Parçalı bulutlu',3:'Kapalı',45:'Sisli',48:'Kırağılı sis',51:'Hafif çisenti',53:'Çisenti',55:'Yoğun çisenti',56:'Dondurucu çisenti',57:'Dondurucu çisenti',
+  61:'Hafif yağmurlu',63:'Yağmurlu',65:'Kuvvetli yağmurlu',66:'Dondurucu yağmur',67:'Dondurucu yağmur',71:'Hafif kar yağışlı',73:'Kar yağışlı',75:'Yoğun kar yağışlı',77:'Kar taneli',
+  80:'Hafif sağanak',81:'Sağanak yağışlı',82:'Şiddetli sağanak',85:'Hafif kar sağanağı',86:'Kar sağanağı',95:'Gök gürültülü fırtına',96:'Dolulu fırtına',99:'Dolulu fırtına'};
+const wmo = (k, gunduz) => k === 0 && gunduz ? 'Güneşli' : (WMO[k] || '');
+const derece = x => `${Math.round(x)}°`;
 const akVar = slug => isObj(AK?.iller?.[slug]) && ['benzin', 'motorin', 'lpg'].some(k => typeof AK.iller[slug][k] === 'number');
 // Aynı ilin diğer sayfalarına bağlantılar
 const ilBaglantilari = (il, haric) => [
   haric !== 'eczane' && ilOzet[il.slug] ? `<a href="/nobetci-eczane/${il.slug}/">${esc(il.ad)} nöbetçi eczaneler</a>` : '',
   haric !== 'akaryakit' && akVar(il.slug) ? `<a href="/akaryakit/${il.slug}/">${esc(il.ad)} akaryakıt fiyatları</a>` : '',
   haric !== 'namaz' && namazVar(il.slug) ? `<a href="/namaz-vakitleri/${il.slug}/">${esc(il.ad)} namaz vakitleri</a>` : '',
+  haric !== 'hava' && havaVar(il.slug) ? `<a href="/hava-durumu/${il.slug}/">${esc(il.ad)} hava durumu</a>` : '',
 ].filter(Boolean).join('');
 const ilBaglantiKarti = (il, haric) => { const l = ilBaglantilari(il, haric); return l ? `<section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} için diğer sayfalar</h2><div class="ilce">${l}</div></section>` : ''; };
 // Paylaş: WhatsApp + (destekleyen telefonlarda) sistem paylaşımı + bağlantıyı kopyala
@@ -333,6 +342,85 @@ ${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const
   });
 }
 
+// ---- hava durumu: /hava-durumu/ ve /hava-durumu/{il}/ ----
+const hvSayfalari = [];
+if (HV) {
+  const kaynakH = `<a href="${esc(HV.kaynak?.url || 'https://open-meteo.com/')}" rel="noopener">${esc(HV.kaynak?.ad || 'Open-Meteo')}</a>`;
+  const saat = new Date(HV.alindi).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+  const gunAdi = t => t === today ? 'Bugün' : new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const bilgiH = 'Tahminler, Open-Meteo hava modeli verisinden il merkezi için alınır ve gün içinde yarım saatte bir yenilenir. Yağış değeri, gün içinde yağış görülme olasılığıdır. İlçelerde ve yüksek kesimlerde değerler farklı olabilir.';
+  const varIller = iller.filter(il => havaVar(il.slug));
+  for (const il of varIller) {
+    const w = HV.iller[il.slug], i = w.gunler.findIndex(g => g?.tarih === today), bu = w.gunler[i];
+    const gunler = w.gunler.slice(i).filter(g => g && /^\d{4}-\d\d-\d\d$/.test(g.tarih) && typeof g.max === 'number' && typeof g.min === 'number');
+    const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true);
+    sayfaYaz(`hava-durumu/${il.slug}/index.html`, {
+      baslik: `${il.ad} Hava Durumu Bugün ve ${gunler.length} Günlük Tahmin · Bugün Ne Oldu`,
+      aciklama: `${il.ad} hava durumu: şu an ${derece(w.t)}${durum ? ', ' + durum.toLocaleLowerCase('tr') : ''}. Bugün en yüksek ${derece(bu.max)}, en düşük ${derece(bu.min)}${typeof bu.yagis === 'number' ? `, yağış ihtimali %${bu.yagis}` : ''}. ${gunler.length} günlük tahmin.`,
+      crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › ${esc(il.ad)}`,
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [il.ad, `${SITE_URL}/hava-durumu/${il.slug}/`]])),
+      script: PAYLAS_BETIK,
+      govde: `<header><h1 class="disp">${esc(il.ad)} hava durumu</h1>
+<div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saat)} itibarıyla</span></div></header>
+<section class="card"><div class="tiles"><div class="tile"><span>Şu an</span><b>${derece(w.t)}</b><small>${esc(durum)}</small></div><div class="tile"><span>Bugün</span><b>${derece(bu.max)} / ${derece(bu.min)}</b><small>en yüksek / en düşük</small></div><div class="tile"><span>Yağış ihtimali</span><b>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</b><small>bugün</small></div></div>
+<div class="src">Kaynak: ${kaynakH} · il merkezi</div></section>
+${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${gunler.length} günlük tahmin</h2><table class="tbl"><thead><tr><th>Gün</th><th>Durum</th><th>En yüksek</th><th>En düşük</th><th>Yağış</th></tr></thead><tbody>
+${gunler.map(g => `<tr><td>${esc(gunAdi(g.tarih))}</td><td style="white-space:normal">${esc(wmo(g.kod, true) || '—')}</td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${typeof g.yagis === 'number' ? '%' + g.yagis : '—'}</td></tr>`).join('\n')}
+</tbody></table></section>` : ''}
+${paylas(`${il.ad} hava durumu bugün:`, `${SITE_URL}/hava-durumu/${il.slug}/`)}
+${ilBaglantiKarti(il, 'hava')}
+<section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
+    });
+    hvSayfalari.push({ yol: `hava-durumu/${il.slug}/`, tarih: today });
+  }
+  const sicak = [...varIller].sort((a, b) => HV.iller[b.slug].t - HV.iller[a.slug].t);
+  sayfaYaz('hava-durumu/index.html', {
+    baslik: 'Hava Durumu Bugün · 81 İl Sıcaklık ve Tahmin · Bugün Ne Oldu',
+    aciklama: `81 ilde bugünün hava durumu (${tarihYazi(today)}): anlık sıcaklık, en yüksek ve en düşük değerler, yağış ihtimali.`,
+    crumb: '<a href="/">Ana sayfa</a> › Hava durumu',
+    ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`]])),
+    govde: `<header><h1 class="disp">Hava durumu</h1><div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saat)} itibarıyla · 81 il merkezi</span></div></header>
+${sicak.length ? `<section class="card"><h2 class="lbl" style="margin:0">Şu an en sıcak ve en soğuk iller</h2><div class="tiles"><div class="tile"><span>En sıcak</span><b>${derece(HV.iller[sicak[0].slug].t)}</b><small><a href="${sicak[0].slug}/">${esc(sicak[0].ad)}</a></small></div><div class="tile"><span>En soğuk</span><b>${derece(HV.iller[sicak.at(-1).slug].t)}</b><small><a href="${sicak.at(-1).slug}/">${esc(sicak.at(-1).ad)}</a></small></div></div></section>` : ''}
+<section class="card"><table class="tbl"><thead><tr><th>İl</th><th>Şu an</th><th>Bugün</th><th>Yağış</th></tr></thead><tbody>
+${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const w = HV.iller[il.slug], bu = w.gunler.find(g => g?.tarih === today); return `<tr><td><a href="${il.slug}/">${esc(il.ad)}</a></td><td>${derece(w.t)}</td><td>${derece(bu.max)} / ${derece(bu.min)}</td><td>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</td></tr>`; }).join('\n')}
+</tbody></table><div class="src">Kaynak: ${kaynakH}</div></section>
+<section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
+  });
+}
+
+// ---- döviz ve altın: /doviz-altin/ ----
+let dovizSayfasi = false;
+{
+  const dv = T.doviz, al = T.altin, btc = T.bitcoin;
+  const kurlar = Array.isArray(dv?.kurlar) && /^\d{4}-\d\d-\d\d$/.test(str(dv?.bulten)) && gunFark(today, dv.bulten) <= 4 ? dv.kurlar.filter(k => typeof k?.deger === 'number' && str(k.ad)) : [];
+  const altin = Array.isArray(al?.satirlar) && al.alindi && (Date.now() - new Date(al.alindi)) < 36 * 36e5 ? al.satirlar.filter(k => typeof k?.deger === 'number' && str(k.ad)) : [];
+  if (kurlar.length) {
+    const dg = x => typeof x !== 'number' ? '' : x === 0 ? 'değişmedi' : `${x > 0 ? '+' : '−'}%${nf2(Math.abs(x))}`;
+    const nf4 = x => Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    const nf0 = x => Number(x).toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+    const usd = kurlar.find(k => k.kod === 'USD'), eur = kurlar.find(k => k.kod === 'EUR');
+    const gram = altin.find(k => k.kod === 'gram-altin');
+    const btcOk = typeof btc?.try === 'number' && btc.alindi && (Date.now() - new Date(btc.alindi)) < 8 * 36e5;
+    sayfaYaz('doviz-altin/index.html', {
+      baslik: 'Dolar, Euro ve Altın Bugün Kaç TL? Güncel Kurlar · Bugün Ne Oldu',
+      aciklama: `Güncel döviz kurları ve altın fiyatları (${tarihYazi(today)}): ${[usd && `dolar ${nf4(usd.deger)} TL`, eur && `euro ${nf4(eur.deger)} TL`, gram && `gram altın ${nf0(gram.deger)} TL`].filter(Boolean).join(', ')}. TCMB ve serbest piyasa verisi.`,
+      crumb: '<a href="/">Ana sayfa</a> › Döviz ve altın',
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Döviz ve altın', `${SITE_URL}/doviz-altin/`]])),
+      script: PAYLAS_BETIK,
+      govde: `<header><h1 class="disp">Döviz ve altın</h1><div class="sub"><span>${esc(tarihYazi(today))}</span></div></header>
+<section class="card"><h2 class="lbl" style="margin:0">Döviz kurları</h2><div class="tiles">${kurlar.map(k => `<div class="tile"><span>${esc(k.ad)}${k.kod ? ` (${esc(k.kod)})` : ''}</span><b>${nf4(k.deger)} ₺</b><small>${esc(dg(k.degisim))}</small></div>`).join('')}</div>
+<div class="src">Kaynak: <a href="https://www.tcmb.gov.tr/" rel="noopener">TCMB</a> döviz satış kuru, ${esc(tarihYazi(dv.bulten))} bülteni (bir önceki bültene göre değişim)</div></section>
+${altin.length ? `<section class="card"><h2 class="lbl" style="margin:0">Altın</h2><div class="tiles">${altin.map(k => `<div class="tile"><span>${esc(k.ad)}</span><b>${nf0(k.deger)} ₺</b><small>${esc(dg(k.degisim))}</small></div>`).join('')}</div>
+<div class="src">Kaynak: <a href="${esc(al.kaynak?.url || 'https://finans.truncgil.com/')}" rel="noopener">${esc(al.kaynak?.ad || 'Truncgil Finans')}</a> (serbest piyasa satış, günlük değişim)</div></section>` : ''}
+${btcOk ? `<section class="card"><h2 class="lbl" style="margin:0">Bitcoin</h2><div class="tiles"><div class="tile"><span>Bitcoin (TL)</span><b>${nf0(btc.try)} ₺</b><small>${esc(dg(btc.degisim))} · 24 saat</small></div>${typeof btc.usd === 'number' ? `<div class="tile"><span>Bitcoin (USD)</span><b>$${nf0(btc.usd)}</b><small>24 saatlik değişim</small></div>` : ''}</div>
+<div class="src">Kaynak: <a href="https://www.coingecko.com/" rel="noopener">CoinGecko</a></div></section>` : ''}
+${paylas('Bugünün döviz ve altın fiyatları:', `${SITE_URL}/doviz-altin/`)}
+<section class="card"><h2 class="lbl" style="margin:0">Bu fiyatlar hakkında</h2><p class="info">Döviz kurları Türkiye Cumhuriyet Merkez Bankası'nın her iş günü yayımladığı gösterge niteliğindeki satış kurlarıdır; hafta sonu ve tatillerde son bülten geçerlidir. Bankalar ve döviz bürolarındaki alış-satış fiyatları farklı olabilir. Altın fiyatları serbest piyasa satış fiyatlarıdır, kuyumcuya göre değişir. Bu sayfa yatırım tavsiyesi değildir.</p></section>`,
+    });
+    dovizSayfasi = true;
+  }
+}
+
 // ---- sitemap.xml ----
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
@@ -342,6 +430,9 @@ const urls = [
   ...(AK ? [{ loc: `${SITE_URL}/akaryakit/`, lastmod: AK.tarih, freq: 'daily', pr: '0.7' }] : []),
   ...akSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
   ...(NM ? [{ loc: `${SITE_URL}/namaz-vakitleri/`, lastmod: today, freq: 'daily', pr: '0.7' }] : []),
+  ...(HV ? [{ loc: `${SITE_URL}/hava-durumu/`, lastmod: today, freq: 'hourly', pr: '0.7' }] : []),
+  ...hvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'hourly', pr: '0.6' })),
+  ...(dovizSayfasi ? [{ loc: `${SITE_URL}/doviz-altin/`, lastmod: today, freq: 'hourly', pr: '0.7' }] : []),
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
@@ -355,4 +446,4 @@ const eski = fs.existsSync(P('sitemap.xml')) ? fs.readFileSync(P('sitemap.xml'),
 if (eski !== xml) fs.writeFileSync(P('sitemap.xml'), xml);
 
 uyari.forEach(u => console.warn('Uyarı: ' + u));
-console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz sayfası üretildi; sitemap'te ${urls.length} adres var.`);
+console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);

@@ -90,9 +90,10 @@ jobs:
           node -e "const fs=require('fs');for(const f of fs.readdirSync('data').filter(f=>f.endsWith('.json')))JSON.parse(fs.readFileSync('data/'+f,'utf8'))" || { echo "::error::Geçersiz JSON, yayın durduruldu."; exit 1; }
           mkdir -p _site
           cp index.html hakkinda.html 404.html manifest.webmanifest robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png og.png _site/
+          cp 577b0cf2651c9944bf6a36e8e48a075c.txt _site/   # IndexNow doğrulama anahtarı
           cp -r data _site/
           if [ -d nobetci-eczane ]; then cp -r nobetci-eczane _site/; fi
-          for d in akaryakit namaz-vakitleri; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
+          for d in akaryakit namaz-vakitleri hava-durumu doviz-altin; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v6
@@ -116,6 +117,12 @@ jobs:
       - name: GitHub Pages'e yayınla (ikinci deneme)
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      - name: Yeni ve güncellenen sayfaları Bing ve Yandex'e bildir (IndexNow)
+        # Günde bir kez, sabahki tam güncellemeden sonra; ayrıca elle başlatılan tam güncellemede
+        if: steps.site.outcome == 'success' && (github.event.schedule == '30 2 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mod == 'full'))
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
 
       - name: Veri kaynağı hatası varsa işi kırmızı yap
         if: steps.fetch.outcome == 'failure'
