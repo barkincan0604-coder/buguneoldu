@@ -1,0 +1,16 @@
+{
+  "name": "Bugün Ne Oldu",
+  "short_name": "Bugün Ne Oldu",
+  "description": "Günün özeti tek sayfada: döviz, hava, namaz vakitleri, nöbetçi eczaneler, gündem.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E1B2C",
+  "theme_color": "#0E1B2C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

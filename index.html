@@ -20,6 +20,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://buguneoldu.com/#site", "name": "Bugün Ne Oldu", "url": "https://buguneoldu.com/", "inLanguage": "tr-TR", "description": "Günün özeti tek sayfada: döviz, hava durumu, namaz vakitleri, nöbetçi eczaneler, gündem ve tarihte bugün."}, {"@type": "Organization", "@id": "https://buguneoldu.com/#org", "name": "Bugün Ne Oldu", "url": "https://buguneoldu.com/", "logo": "https://buguneoldu.com/icon-512.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -145,6 +147,15 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 .ecz .p b{display:block;font-weight:600}
 .ecz .p span{font-size:13px;color:var(--mute)}
 .ecz .tel{font-weight:600;font-size:14px;color:var(--ink2);white-space:nowrap;text-decoration:none}
+.ilgeneli{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;align-self:flex-start}
+.ilgeneli:hover{text-decoration:underline}
+.illist summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.illist summary::-webkit-details-marker{display:none}
+.illist summary::after{content:'+';font-size:22px;color:var(--mute)}
+.illist[open] summary::after{content:'−'}
+.illist .iller{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.illist .iller a{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.illist .iller a:hover{outline:2px solid var(--accent)}
 .more{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 16px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600}
 .more:hover{outline:2px solid var(--accent)}
 .match .t{flex:1 1 0;min-width:0;font-weight:500}
@@ -169,6 +180,7 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 <select class="zsel" id="ilce" aria-label="İlçe seç"></select>
 <div id="ecz"></div>
 <a class="more" id="eczAll" href="#">Tüm nöbetçi eczaneler <span aria-hidden="true">→</span></a>
+<a class="ilgeneli" id="eczIl" href="nobetci-eczane/">İl genelindeki bütün nöbetçi eczaneler</a>
 <div class="src" id="s-ecz"></div>
 </section>
 </div>
@@ -264,7 +276,8 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 footer{font-size:13px;color:var(--mute);text-align:center;padding-top:6px}
 footer a{color:inherit}
 </style>
-<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
+<details class="card illist"><summary>İllere göre nöbetçi eczaneler <span class="lbl" style="margin-left:auto;margin-right:12px">81 il</span></summary><div class="iller"><a href="nobetci-eczane/adana/">Adana</a><a href="nobetci-eczane/adiyaman/">Adıyaman</a><a href="nobetci-eczane/afyonkarahisar/">Afyonkarahisar</a><a href="nobetci-eczane/agri/">Ağrı</a><a href="nobetci-eczane/aksaray/">Aksaray</a><a href="nobetci-eczane/amasya/">Amasya</a><a href="nobetci-eczane/ankara/">Ankara</a><a href="nobetci-eczane/antalya/">Antalya</a><a href="nobetci-eczane/ardahan/">Ardahan</a><a href="nobetci-eczane/artvin/">Artvin</a><a href="nobetci-eczane/aydin/">Aydın</a><a href="nobetci-eczane/balikesir/">Balıkesir</a><a href="nobetci-eczane/bartin/">Bartın</a><a href="nobetci-eczane/batman/">Batman</a><a href="nobetci-eczane/bayburt/">Bayburt</a><a href="nobetci-eczane/bilecik/">Bilecik</a><a href="nobetci-eczane/bingol/">Bingöl</a><a href="nobetci-eczane/bitlis/">Bitlis</a><a href="nobetci-eczane/bolu/">Bolu</a><a href="nobetci-eczane/burdur/">Burdur</a><a href="nobetci-eczane/bursa/">Bursa</a><a href="nobetci-eczane/canakkale/">Çanakkale</a><a href="nobetci-eczane/cankiri/">Çankırı</a><a href="nobetci-eczane/corum/">Çorum</a><a href="nobetci-eczane/denizli/">Denizli</a><a href="nobetci-eczane/diyarbakir/">Diyarbakır</a><a href="nobetci-eczane/duzce/">Düzce</a><a href="nobetci-eczane/edirne/">Edirne</a><a href="nobetci-eczane/elazig/">Elazığ</a><a href="nobetci-eczane/erzincan/">Erzincan</a><a href="nobetci-eczane/erzurum/">Erzurum</a><a href="nobetci-eczane/eskisehir/">Eskişehir</a><a href="nobetci-eczane/gaziantep/">Gaziantep</a><a href="nobetci-eczane/giresun/">Giresun</a><a href="nobetci-eczane/gumushane/">Gümüşhane</a><a href="nobetci-eczane/hakkari/">Hakkari</a><a href="nobetci-eczane/hatay/">Hatay</a><a href="nobetci-eczane/igdir/">Iğdır</a><a href="nobetci-eczane/isparta/">Isparta</a><a href="nobetci-eczane/istanbul/">İstanbul</a><a href="nobetci-eczane/izmir/">İzmir</a><a href="nobetci-eczane/kahramanmaras/">Kahramanmaraş</a><a href="nobetci-eczane/karabuk/">Karabük</a><a href="nobetci-eczane/karaman/">Karaman</a><a href="nobetci-eczane/kars/">Kars</a><a href="nobetci-eczane/kastamonu/">Kastamonu</a><a href="nobetci-eczane/kayseri/">Kayseri</a><a href="nobetci-eczane/kirikkale/">Kırıkkale</a><a href="nobetci-eczane/kirklareli/">Kırklareli</a><a href="nobetci-eczane/kirsehir/">Kırşehir</a><a href="nobetci-eczane/kilis/">Kilis</a><a href="nobetci-eczane/kocaeli/">Kocaeli</a><a href="nobetci-eczane/konya/">Konya</a><a href="nobetci-eczane/kutahya/">Kütahya</a><a href="nobetci-eczane/malatya/">Malatya</a><a href="nobetci-eczane/manisa/">Manisa</a><a href="nobetci-eczane/mardin/">Mardin</a><a href="nobetci-eczane/mersin/">Mersin</a><a href="nobetci-eczane/mugla/">Muğla</a><a href="nobetci-eczane/mus/">Muş</a><a href="nobetci-eczane/nevsehir/">Nevşehir</a><a href="nobetci-eczane/nigde/">Niğde</a><a href="nobetci-eczane/ordu/">Ordu</a><a href="nobetci-eczane/osmaniye/">Osmaniye</a><a href="nobetci-eczane/rize/">Rize</a><a href="nobetci-eczane/sakarya/">Sakarya</a><a href="nobetci-eczane/samsun/">Samsun</a><a href="nobetci-eczane/siirt/">Siirt</a><a href="nobetci-eczane/sinop/">Sinop</a><a href="nobetci-eczane/sivas/">Sivas</a><a href="nobetci-eczane/sanliurfa/">Şanlıurfa</a><a href="nobetci-eczane/sirnak/">Şırnak</a><a href="nobetci-eczane/tekirdag/">Tekirdağ</a><a href="nobetci-eczane/tokat/">Tokat</a><a href="nobetci-eczane/trabzon/">Trabzon</a><a href="nobetci-eczane/tunceli/">Tunceli</a><a href="nobetci-eczane/usak/">Uşak</a><a href="nobetci-eczane/van/">Van</a><a href="nobetci-eczane/yalova/">Yalova</a><a href="nobetci-eczane/yozgat/">Yozgat</a><a href="nobetci-eczane/zonguldak/">Zonguldak</a></div></details>
+<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
 
 </div>
 <script>
@@ -604,6 +617,7 @@ function renderCity(slug) {
         return `<div class="row ecz"><div class="p"><b>${esc(p.ad)}</b><span>${str(p.adres) ? esc(p.adres) : esc(ilce.ad)}${str(p.not) ? ' · ' + esc(p.not) : ''}</span></div>${tel ? `<a class="tel num" href="tel:${esc(tdig)}">${esc(tel)}</a>` : ''}</div>`;
       }).join('');
       $('eczAll').href = `nobetci-eczane/${encodeURIComponent(slug)}/${encodeURIComponent(ilce.slug)}.html`;
+      $('eczIl').href = `nobetci-eczane/${encodeURIComponent(slug)}/`; $('eczIl').textContent = `${il.ad} genelindeki bütün nöbetçi eczaneler`;
       $('eczAll').firstChild.textContent = l.length > 3 ? `Tüm nöbetçi eczaneler (${l.length}) ` : 'Tüm nöbetçi eczaneler ';
       try { localStorage.setItem('bno-ilce-' + slug, ilce.slug); } catch (er) {}
     };

@@ -89,7 +89,7 @@ jobs:
           if grep -rlE '^(<<<<<<<|>>>>>>>|=======$)' data index.html hakkinda.html; then echo "::error::Çakışma işareti bulundu, yayın durduruldu."; exit 1; fi
           node -e "const fs=require('fs');for(const f of fs.readdirSync('data').filter(f=>f.endsWith('.json')))JSON.parse(fs.readFileSync('data/'+f,'utf8'))" || { echo "::error::Geçersiz JSON, yayın durduruldu."; exit 1; }
           mkdir -p _site
-          cp index.html hakkinda.html robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png og.png _site/
+          cp index.html hakkinda.html 404.html manifest.webmanifest robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png og.png _site/
           cp -r data _site/
           if [ -d nobetci-eczane ]; then cp -r nobetci-eczane _site/; fi
           touch _site/.nojekyll

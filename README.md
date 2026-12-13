@@ -50,7 +50,9 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `scripts/sources/eczane-oda.mjs` | e-Devlet'te kaydı olmayan iller için eczacı odası sayfaları (sayfada bugünün tarihi yoksa il atlanır; belde → ilçe bağlılıkları sabit listede). |
 | `data/eczane.json` | **Otomatik.** Bugünün ve dünün nöbet listeleri. |
 | `scripts/burc-gorevi.md`, `scripts/burc-dogrula.mjs` | Burç görevinin talimatı ve yayın öncesi denetimi. |
-| `scripts/build.mjs` | Nöbetçi eczane sayfalarını ve `sitemap.xml`'i üretir. |
+| `scripts/build.mjs` | Nöbetçi eczane sayfalarını (ilçe, il ve `/nobetci-eczane/` merkez sayfası; Google için schema.org yapısal verisiyle) ve `sitemap.xml`'i üretir. Listesi olmayan il sayfası `noindex`. |
+| `scripts/sablonlar/eczane.html`, `sayfa.html` | İlçe sayfası şablonu; il/merkez sayfaları için ortak şablon. |
+| `404.html`, `manifest.webmanifest`, `icon-192/512.png` | Siteye özel "sayfa bulunamadı" sayfası ve "ana ekrana ekle" bilgileri. |
 | `scripts/config.mjs` | Altın / BIST kaynağı açma-kapama. |
 | `nobetci-eczane/` | **Otomatik üretilir**, elle düzenlemeyin. Yalnızca verisi olan ilçelere sayfa açılır. |
 
