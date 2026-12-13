@@ -67,6 +67,7 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 .tile b{display:block;font-weight:700;font-size:clamp(20px,5vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tile small{display:block;font-size:12px;color:var(--mute)}
 .tile.on{outline:2px solid var(--accent)}
+@media (max-width:420px){.tile{padding:10px 10px}.tile b{font-size:clamp(16px,4.6vw,20px)}}
 .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{text-align:right;padding:8px 6px;border-top:1px solid var(--soft);font-size:15px}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
@@ -94,9 +95,9 @@ footer a{color:inherit}
 <div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Yarın (14 Aralık Pazartesi)</h2><table class="tbl"><thead><tr><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody><tr><td>06:18</td><td>07:46</td><td>12:43</td><td>15:11</td><td>17:31</td><td>18:54</td></tr></tbody></table></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=Aksaray%20namaz%20vakitleri%20bug%C3%BCn%3A%20https%3A%2F%2Fbuguneoldu.com%2Fnamaz-vakitleri%2Faksaray%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/namaz-vakitleri/aksaray/" data-metin="Aksaray namaz vakitleri bugün:" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/namaz-vakitleri/aksaray/">Bağlantıyı kopyala</button></div>
-<section class="card"><h2 class="lbl" style="margin:0">Aksaray için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/aksaray/">Aksaray nöbetçi eczaneler</a><a href="/akaryakit/aksaray/">Aksaray akaryakıt fiyatları</a></div></section>
+<section class="card"><h2 class="lbl" style="margin:0">Aksaray için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/aksaray/">Aksaray nöbetçi eczaneler</a><a href="/akaryakit/aksaray/">Aksaray akaryakıt fiyatları</a><a href="/hava-durumu/aksaray/">Aksaray hava durumu</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">Vakitler, Aladhan servisinde Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle il merkezi için hesaplanır. Diyanet'in yayımladığı takvimle arada küçük farklar olabilir; ilçelerde birkaç dakika fark görülebilir.</p></section>
-<footer>buguneoldu.com · Her gün güncellenir · <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="/akaryakit/">Akaryakıt fiyatları</a> · <a href="/namaz-vakitleri/">Namaz vakitleri</a> · <a href="/hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer>buguneoldu.com · Her gün güncellenir · <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="/akaryakit/">Akaryakıt fiyatları</a> · <a href="/namaz-vakitleri/">Namaz vakitleri</a> · <a href="/hava-durumu/">Hava durumu</a> · <a href="/doviz-altin/">Döviz ve altın</a> · <a href="/hakkinda.html">Hakkında ve gizlilik</a></footer>
 </div>
 <script>
 document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) { b.hidden = false; b.onclick = () => navigator.share({ title: document.title, text: b.dataset.metin, url: b.dataset.paylas }).catch(() => {}); } });
