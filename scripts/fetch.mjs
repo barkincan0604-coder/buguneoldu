@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import { ALTIN_KAYNAGI, BIST_KAYNAGI, USER_AGENT } from './config.mjs';
 import { akaryakit as akaryakitKaynagi } from './sources/akaryakit.mjs';
 import { eczane as eczaneKaynagi } from './sources/eczane.mjs';
+import { eczaneOda, ODA_ILLERI } from './sources/eczane-oda.mjs';
 import { avrupa as avrupaKaynagi } from './sources/avrupa.mjs';
 import { superlig as superligKaynagi } from './sources/superlig.mjs';
 import { tv as tvKaynagi } from './sources/tv.mjs';
@@ -308,6 +309,15 @@ async function eczaneBolumu() {
     const { veri, hatalar, uyarilar } = await eczaneKaynagi({ iller, gun: TODAY, userAgent: USER_AGENT });
     uyarilar.forEach(u => console.warn('  ' + u));
     hatalar.forEach(h => errors.push('eczane: ' + h));
+    // e-Devlet'te kaydı olmayan iller: il eczacı odalarının kendi nöbet sayfaları (e-Devlet varsa o önceliklidir)
+    const odaIller = ODA_ILLERI.filter(s => !veri[s]);
+    if (odaIller.length) {
+      const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: odaIller });
+      oda.uyarilar.forEach(u => console.warn('  ' + u));
+      oda.hatalar.forEach(h => errors.push('eczane: ' + h));
+      Object.assign(veri, oda.veri);
+      if (Object.keys(oda.veri).length) console.log(`  eczacı odalarından: ${Object.keys(oda.veri).join(', ')}`);
+    }
     // Bugünün listesi: yeni okunan iller + (okunamayan iller için) bugün daha önce okunmuş liste
     eczOut.gunler = { [YESTERDAY_]: eczPrev.gunler?.[YESTERDAY_], [TODAY]: { ...(eczPrev.gunler?.[TODAY] || {}), ...veri } };
     if (!eczOut.gunler[YESTERDAY_]) delete eczOut.gunler[YESTERDAY_];

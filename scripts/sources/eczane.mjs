@@ -16,17 +16,17 @@ const BEKLE_MS = 1200;
 const ES_AD = { 'ankara/kazan': 'kahramankazan' };
 
 const uyku = ms => new Promise(r => setTimeout(r, ms));
-const temiz = s => String(s ?? '')
+export const temiz = s => String(s ?? '')
   .replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
   .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n))
   .replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
-const telBicim = t => {
+export const telBicim = t => {
   const d = String(t).replace(/\D/g, '').replace(/^90(?=\d{10}$)/, '');
   const n = d.length === 10 ? '0' + d : d;
   return /^0[2-5]\d{9}$/.test(n) ? `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7, 9)} ${n.slice(9)}` : '';
 };
-const adBicim = s => s.toLocaleLowerCase('tr').replace(/(^|[\s\-(/.])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr'));
+export const adBicim = s => s.toLocaleLowerCase('tr').replace(/(^|[\s\-(/.])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase('tr'));
 const ggaa = gun => gun.split('-').reverse().join('/');          // 2026-12-10 → 10/12/2026
 
 // Çerezleri (oturum) taşıyan, yönlendirmeleri izleyen küçük istemci

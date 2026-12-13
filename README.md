@@ -25,7 +25,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | Döviz, altın, bitcoin, hava, namaz vakitleri, gündem (TRT Haber + AA, son 24 saatin en yeni 7 başlığı), tarihte bugün | Otomatik (GitHub Actions) |
 | Akaryakıt | Otomatik, EPDK'dan günde 2 kez (05:30 ve ~16:30) |
 | Burç | Otomatik, her sabah 05:30'da Claude (Sonnet) yazar → `data/burc.json`. O gün yazılmazsa `manual.json`'daki `burclar` gösterilir. Kurallar: `scripts/burc-gorevi.md` |
-| Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan iller gizli kalır (ya da `manual.json > eczaneler` ile elle girilebilir) |
+| Nöbetçi eczane | Otomatik, e-Devlet "TİTCK Nöbetçi Eczane Sorgulama" hizmetinden (05:30, 08:30, 18:30) → `data/eczane.json`. 81 il sorgulanır; e-Devlet'te kaydı olmayan 10 il (Artvin, Aydın, Burdur, Edirne, Eskişehir, Hakkari, Kayseri, Kilis, Malatya, Muş) bağlı oldukları eczacı odasının kendi nöbet sayfasından okunur. Konya'nın oda sitesi adres/telefonu yalnızca tarayıcıya veriyor; Konya gizli kalır |
 | Spor | Otomatik, her yarım saatte: Süper Lig TFF'den (`scripts/sources/superlig.mjs`), Avrupa kupaları UEFA'dan — ertesi gün: ŞL'de günün bütün maçları (önce FB/GS), AL'de önce Beşiktaş + büyük kulüpler, KL'de yalnızca Trabzonspor (`scripts/sources/avrupa.mjs`) → `data/today.json > superlig, avrupa`. Dünün sonuçları + bugünün Süper Lig maçları/skorları |
 | TV | Otomatik, 3 saatte bir ve gün başında: TRT 1, ATV, Show TV, Star TV, Kanal D, TV8'in kendi yayın akışı sayfalarından ana kuşak (20:00–21:30) yayını → `data/today.json > tv` (`scripts/sources/tv.mjs`). Her kanalda bugünün tarihi sayfadan doğrulanır; doğrulanamayan kanal atlanır. NOW robots.txt ile yasakladığı için yok |
 | Market indirimleri | Otomatik, her gün: BİM Aktüel (son 7 günde başlayan aktüel günleri) ve ŞOK İndirimli Ürünler (eski/indirimli fiyatı yazanlar), önce gıda/temizlik → `data/today.json > market` (`scripts/sources/market.mjs`). A101/Migros/CarrefourSA bot korumalı, Hakmar indirim göstermiyor → yok |
@@ -47,6 +47,7 @@ Bilgisayara bir şey kurmanız gerekmez; GitHub'ın web sayfası yeterli. **Kayd
 | `scripts/fetch.mjs` | Veri toplayıcı (`--full` / `--quick`). |
 | `scripts/sources/akaryakit.mjs` | EPDK akaryakıt kaynağı. |
 | `scripts/sources/eczane.mjs` | e-Devlet TİTCK nöbetçi eczane okuyucusu (iller sırayla, aralarda bekleme; onaylanmamış ya da ilçesi eşleşmeyen kayıt atılır). |
+| `scripts/sources/eczane-oda.mjs` | e-Devlet'te kaydı olmayan iller için eczacı odası sayfaları (sayfada bugünün tarihi yoksa il atlanır; belde → ilçe bağlılıkları sabit listede). |
 | `data/eczane.json` | **Otomatik.** Bugünün ve dünün nöbet listeleri. |
 | `scripts/burc-gorevi.md`, `scripts/burc-dogrula.mjs` | Burç görevinin talimatı ve yayın öncesi denetimi. |
 | `scripts/build.mjs` | Nöbetçi eczane sayfalarını ve `sitemap.xml`'i üretir. |
