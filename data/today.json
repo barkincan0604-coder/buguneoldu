@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T13:31:10.660Z",
+ "updatedAt": "2026-12-14T13:44:50.197Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.23
    }
   ],
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46877,
-  "try": 2401459,
-  "degisim": -1.84,
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "usd": 46920,
+  "try": 2403775,
+  "degisim": -2.17,
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,35 @@
     ]
    }
   },
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Hindistan, Hürmüz Boğazı'nda saldırıya uğrayan gemideki 2 vatandaşının kayıp olduğunu bildirdi",
-  "link": "https://www.aa.com.tr/tr/dunya/hindistan-hurmuz-bogazinda-saldiriya-ugrayan-gemideki-2-vatandasinin-kayip-oldugunu-bildirdi/4158429",
-  "zaman": "2026-12-14T13:24:41.000Z",
+  "baslik": "Rusya, Noel ve yılbaşı dolayısıyla Ukrayna'da belirli tarihlerde ateşkes ilan etti",
+  "link": "https://www.aa.com.tr/tr/dunya/rusya-noel-ve-yilbasi-dolayisiyla-ukraynada-belirli-tarihlerde-ateskes-ilan-etti/4158452",
+  "zaman": "2026-12-14T13:38:41.000Z",
   "liste": [
+   {
+    "baslik": "Rusya, Noel ve yılbaşı dolayısıyla Ukrayna'da belirli tarihlerde ateşkes ilan etti",
+    "link": "https://www.aa.com.tr/tr/dunya/rusya-noel-ve-yilbasi-dolayisiyla-ukraynada-belirli-tarihlerde-ateskes-ilan-etti/4158452",
+    "zaman": "2026-12-14T13:38:41.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İsrail'de yeni hükümet, Netanyahu döneminde düştüğü uluslararası yalnızlığı \"olumlu mesajlarla\" kırma peşinde",
+    "link": "https://www.aa.com.tr/tr/dunya/israilde-yeni-hukumet-netanyahu-doneminde-dustugu-uluslararasi-yalnizligi-olumlu-mesajlarla-kirma-pesinde/4158447",
+    "zaman": "2026-12-14T13:37:41.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "AB Komisyonu Başkanı von der Leyen, G20'de Putin'in konuşması sırasında odadan ayrılmayacak",
+    "link": "https://www.aa.com.tr/tr/dunya/ab-komisyonu-baskani-von-der-leyen-g20de-putinin-konusmasi-sirasinda-odadan-ayrilmayacak/4158437",
+    "zaman": "2026-12-14T13:29:46.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Hindistan, Hürmüz Boğazı'nda saldırıya uğrayan gemideki 2 vatandaşının kayıp olduğunu bildirdi",
     "link": "https://www.aa.com.tr/tr/dunya/hindistan-hurmuz-bogazinda-saldiriya-ugrayan-gemideki-2-vatandasinin-kayip-oldugunu-bildirdi/4158429",
@@ -2415,28 +2433,10 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Gazze'de son 24 saatte İsrail saldırılarında 10 Filistinli hayatını kaybetti, 22 kişi yaralandı",
-    "link": "https://www.aa.com.tr/tr/dunya/gazzede-son-24-saatte-israil-saldirilarinda-10-filistinli-hayatini-kaybetti-22-kisi-yaralandi/4158420",
-    "zaman": "2026-12-14T13:17:38.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "Cumhurbaşkanı Erdoğan, G20 Liderler Zirvesi'nde yoğun diplomasi yürütecek",
     "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-g20-liderler-zirvesinde-yogun-diplomasi-yurutecek-966520.html",
     "zaman": "2026-12-14T13:11:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "İngiltere'de iki şirkete daha siber saldırı yapıldı",
-    "link": "https://www.aa.com.tr/tr/ekonomi/ingilterede-iki-sirkete-daha-siber-saldiri-yapildi/4158403",
-    "zaman": "2026-12-14T13:10:30.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Cumhurbaşkanı Yardımcısı Yılmaz, İngiltere'nin Ankara Büyükelçisi Anderson'ı kabul etti",
-    "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-yardimcisi-yilmaz-ingilterenin-ankara-buyukelcisi-andersoni-kabul-etti/4158365",
-    "zaman": "2026-12-14T12:38:55.000Z",
-    "kaynak": "Anadolu Ajansı"
    },
    {
     "baslik": "2026'nın en iyi haber videosunu sen seç",
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": 0.22
    }
   ],
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5459,7 +5459,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "superlig": {
   "kaynak": {
@@ -5511,7 +5511,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317910"
    }
   ],
-  "alindi": "2026-12-14T13:31:10.660Z"
+  "alindi": "2026-12-14T13:44:50.197Z"
  },
  "tv": {
   "kaynak": {
