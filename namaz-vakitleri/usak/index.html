@@ -93,7 +93,7 @@ footer a{color:inherit}
 <div class="sub"><span id="gun">14 Aralık Pazartesi</span><span class="badge" id="sonraki"></span></div></header>
 <section class="card"><div class="tiles" id="vakit"><div class="tile"><span>İmsak</span><b>06:37</b></div><div class="tile"><span>Güneş</span><b>08:05</b></div><div class="tile"><span>Öğle</span><b>13:02</b></div><div class="tile"><span>İkindi</span><b>15:28</b></div><div class="tile"><span>Akşam</span><b>17:49</b></div><div class="tile"><span>Yatsı</span><b>19:12</b></div></div>
 <div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a></div></section>
-
+<section class="card"><h2 class="lbl" style="margin:0">Yarın (15 Aralık Salı)</h2><table class="tbl"><thead><tr><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody><tr><td>06:37</td><td>08:06</td><td>13:02</td><td>15:28</td><td>17:49</td><td>19:12</td></tr></tbody></table></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=U%C5%9Fak%20namaz%20vakitleri%20bug%C3%BCn%3A%20https%3A%2F%2Fbuguneoldu.com%2Fnamaz-vakitleri%2Fusak%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/namaz-vakitleri/usak/" data-metin="Uşak namaz vakitleri bugün:" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/namaz-vakitleri/usak/">Bağlantıyı kopyala</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">Uşak için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/usak/">Uşak nöbetçi eczaneler</a><a href="/akaryakit/usak/">Uşak akaryakıt fiyatları</a><a href="/hava-durumu/usak/">Uşak hava durumu</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">Vakitler, Aladhan servisinde Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle il merkezi için hesaplanır. Diyanet'in yayımladığı takvimle arada küçük farklar olabilir; ilçelerde birkaç dakika fark görülebilir.</p></section>
@@ -105,7 +105,7 @@ document.querySelectorAll('[data-kopyala]').forEach(b => b.onclick = () => navig
 </script><script>
 // Sayfa 2026-12-14 için üretildi; gece yarısından sonra (yeni sayfa gelene kadar) yarının vakitlerine geçer ve sıradaki vakti işaretler.
 (function () {
-  const V = {"2026-12-14":["06:37","08:05","13:02","15:28","17:49","19:12"]}, AD = ["İmsak","Güneş","Öğle","İkindi","Akşam","Yatsı"];
+  const V = {"2026-12-14":["06:37","08:05","13:02","15:28","17:49","19:12"],"2026-12-15":["06:37","08:06","13:02","15:28","17:49","19:12"]}, AD = ["İmsak","Güneş","Öğle","İkindi","Akşam","Yatsı"];
   const ciz = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
     const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
