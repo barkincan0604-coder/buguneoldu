@@ -67,7 +67,7 @@ const tarihYazi = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('tr-TR'
 // ---- eczane sayfaları ----
 const outDir = P('nobetci-eczane/');
 fs.rmSync(outDir, { recursive: true, force: true });
-for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/']) fs.rmSync(P(d), { recursive: true, force: true });
+for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/', 'yemek-tarifleri/']) fs.rmSync(P(d), { recursive: true, force: true });
 
 // Kaynaklar: data/eczane.json (otomatik, oda siteleri) + data/manual.json > eczaneler (elle).
 // Bir il otomatik listede varsa o il için otomatik liste kullanılır; yoksa elle girilen.
@@ -421,6 +421,61 @@ ${paylas('Bugünün döviz ve altın fiyatları:', `${SITE_URL}/doviz-altin/`)}
   }
 }
 
+// ---- yemek tarifleri: /yemek-tarifleri/{slug}/ ----
+const trSayfalari = [];
+{
+  const MEVSIM = { k: 'Kış', i: 'İlkbahar', y: 'Yaz', s: 'Sonbahar' };
+  const mevsimYazi = m => [...String(m || '')].map(c => MEVSIM[c]).filter(Boolean).join(', ');
+  const tarifler = (readJSON('data/tarifler.json', { tarifler: [] }).tarifler || [])
+    .filter(t => isObj(t) && /^[a-z0-9-]+$/.test(str(t.slug)) && str(t.ad) && Array.isArray(t.kisimlar) && t.kisimlar.length);
+  const ay = +today.slice(5, 7), ses = ay === 12 || ay <= 2 ? 'k' : ay <= 5 ? 'i' : ay <= 8 ? 'y' : 's';
+  const etiket = t => [t.sure && `${t.sure} dk`, str(t.zorluk), t.kisi && `${t.kisi} kişilik`].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/"><b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
+  const STIL = `<style>.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags span{background:var(--chip,#EEF1F6);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.trf h3{font-size:17px;margin:14px 0 4px}.trf ul,.trf ol{margin:6px 0 0;padding-left:22px;line-height:1.6}.trf li{margin:4px 0}.trf ol li::marker{font-weight:700}
+.ipucu{background:var(--chip,#EEF1F6);border-radius:12px;padding:12px 14px;margin:0}
+.tarifler{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.tarif{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#DDE2EA);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
+.tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
+  for (const t of tarifler) {
+    const url = `${SITE_URL}/yemek-tarifleri/${t.slug}/`;
+    const cok = t.kisimlar.length > 1;
+    const malz = t.kisimlar.flatMap(k => (k.malzeme || []).map(str).filter(Boolean));
+    const adim = t.kisimlar.flatMap(k => (k.yapilis || []).map(str).filter(Boolean));
+    const sira = tarifler.filter(x => str(x.mevsim).includes(ses)), bi = sira.indexOf(t);
+    const benzer = [...sira.slice(bi + 1), ...sira.slice(0, Math.max(bi, 0))].filter(x => x !== t).slice(0, 6);
+    sayfaYaz(`yemek-tarifleri/${t.slug}/index.html`, {
+      baslik: `${t.ad} Tarifi: Malzemeler ve Yapılışı · Bugün Ne Oldu`,
+      aciklama: `${t.ad} nasıl yapılır? ${str(t.ozet)} ${[t.sure && t.sure + ' dakika', t.kisi && t.kisi + ' kişilik'].filter(Boolean).join(', ')}; malzemeler ve adım adım yapılışı.`,
+      crumb: '<a href="/">Ana sayfa</a> › <a href="/yemek-tarifleri/">Yemek tarifleri</a> › ' + esc(t.ad),
+      ld: jsonld({ '@graph': [kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`], [t.ad, url]]), {
+        '@type': 'Recipe', name: t.ad, description: str(t.ozet), recipeCuisine: 'Türk mutfağı', recipeCategory: 'Ana yemek',
+        ...(t.sure ? { totalTime: `PT${t.sure}M` } : {}), ...(t.kisi ? { recipeYield: `${t.kisi} kişilik` } : {}),
+        author: { '@type': 'Organization', name: 'Bugün Ne Oldu' }, image: `${SITE_URL}/og.png`,
+        recipeIngredient: malz, recipeInstructions: adim.map(x => ({ '@type': 'HowToStep', text: x })) }] }),
+      script: PAYLAS_BETIK,
+      govde: `${STIL}<header><h1 class="disp">${esc(t.ad)}</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}</div></header>
+${t.kisimlar.map(k => `<section class="card trf">${cok && str(k.ad) ? `<h2 class="lbl" style="margin:0">${esc(k.ad)}</h2>` : ''}<h3>Malzemeler</h3><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Yapılışı</h3><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
+${str(t.ipucu) ? `<section class="card"><p class="ipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p></section>` : ''}
+${paylas(`${t.ad} tarifi:`, url)}
+${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim başka ne pişirilir?</h2><div class="tarifler">${benzer.map(kart).join('')}</div><a href="/yemek-tarifleri/" style="font-weight:600;text-decoration:none;display:inline-block;margin-top:12px">Tüm tarifler →</a></section>` : ''}`,
+    });
+    trSayfalari.push({ yol: `yemek-tarifleri/${t.slug}/` });
+  }
+  if (tarifler.length) {
+    const simdi = tarifler.filter(t => str(t.mevsim).includes(ses)), diger = tarifler.filter(t => !str(t.mevsim).includes(ses));
+    sayfaYaz('yemek-tarifleri/index.html', {
+      baslik: 'Bugün Ne Pişirsem? Mevsim Yemekleri ve Ev Tarifleri · Bugün Ne Oldu',
+      aciklama: `${tarifler.length} ev yemeği tarifi: malzemeler, adım adım yapılış, pişirme süresi ve zorluk. Bu mevsim için önerilen yemekler.`,
+      crumb: '<a href="/">Ana sayfa</a> › Yemek tarifleri',
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`]])),
+      govde: `${STIL}<header><h1 class="disp">Yemek tarifleri</h1><div class="sub"><span>Bugün ne pişirsem? Mevsimine göre ev yemekleri, malzemeleri ve yapılışıyla.</span></div></header>
+<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim (${esc(MEVSIM[ses])})</h2><div class="tarifler">${simdi.map(kart).join('')}</div></section>
+${diger.length ? `<section class="card"><h2 class="lbl" style="margin:0">Diğer mevsimler</h2><div class="tarifler">${diger.map(kart).join('')}</div></section>` : ''}`,
+    });
+  }
+}
+
 // ---- sitemap.xml ----
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
@@ -433,6 +488,8 @@ const urls = [
   ...(HV ? [{ loc: `${SITE_URL}/hava-durumu/`, lastmod: today, freq: 'hourly', pr: '0.7' }] : []),
   ...hvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'hourly', pr: '0.6' })),
   ...(dovizSayfasi ? [{ loc: `${SITE_URL}/doviz-altin/`, lastmod: today, freq: 'hourly', pr: '0.7' }] : []),
+  ...(trSayfalari.length ? [{ loc: `${SITE_URL}/yemek-tarifleri/`, lastmod: null, freq: 'monthly', pr: '0.6' }] : []),
+  ...trSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'monthly', pr: '0.5' })),
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
@@ -446,4 +503,4 @@ const eski = fs.existsSync(P('sitemap.xml')) ? fs.readFileSync(P('sitemap.xml'),
 if (eski !== xml) fs.writeFileSync(P('sitemap.xml'), xml);
 
 uyari.forEach(u => console.warn('Uyarı: ' + u));
-console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);
+console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${trSayfalari.length} tarif sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);

@@ -93,7 +93,7 @@ jobs:
           cp 577b0cf2651c9944bf6a36e8e48a075c.txt _site/   # IndexNow doğrulama anahtarı
           cp -r data _site/
           if [ -d nobetci-eczane ]; then cp -r nobetci-eczane _site/; fi
-          for d in akaryakit namaz-vakitleri hava-durumu doviz-altin; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
+          for d in akaryakit namaz-vakitleri hava-durumu doviz-altin yemek-tarifleri; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v6

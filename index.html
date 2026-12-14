@@ -250,6 +250,15 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 .tags span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
 .btn{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
+.ckdet{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.ckdet summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent)}
+.ckdet h3{font-size:16px;margin:12px 0 4px}
+.ckdet .ckh{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-top:10px}
+.ckdet ul,.ckdet ol{margin:6px 0 0;padding-left:22px;line-height:1.55}
+.ckdet li{margin:3px 0}
+.ckipucu{background:var(--chip);border-radius:10px;padding:10px 12px;margin:12px 0 14px;font-size:14px}
+.ckacts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cklink{font-weight:600;text-decoration:none;color:var(--accent)}
 </style>
 <div class="grid">
 <section class="card" id="c-mk" aria-labelledby="h-mk" hidden>
@@ -270,8 +279,9 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 <div class="head"><h2 class="lbl" id="h-ck" style="margin:0">Bugün ne pişirsem?</h2><small id="ckMeal"></small></div>
 <div class="dish"><b class="disp" id="ckName"></b><p class="body" id="ckDesc" style="margin:0"></p></div>
 <div class="tags" id="ckTags"></div>
-<button type="button" class="btn" id="ckNext">Başka öner</button>
-<div class="src">Kaynak: Bugün Ne Oldu mevsim yemekleri listesi</div>
+<details class="ckdet" id="ckDet"><summary>Malzemeler ve yapılışı</summary><div id="ckBody"></div></details>
+<div class="ckacts"><button type="button" class="btn" id="ckNext">Başka öner</button><a class="cklink" id="ckLink" href="yemek-tarifleri/">Tarif sayfası →</a></div>
+<div class="src">Kaynak: <a href="yemek-tarifleri/">Bugün Ne Oldu ev yemekleri tarifleri</a></div>
 </section>
 </div>
 </div>
@@ -281,7 +291,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding-top:6px}
 footer a{color:inherit}
 </style>
 <details class="card illist"><summary>İllere göre nöbetçi eczaneler <span class="lbl" style="margin-left:auto;margin-right:12px">81 il</span></summary><div class="iller"><a href="nobetci-eczane/adana/">Adana</a><a href="nobetci-eczane/adiyaman/">Adıyaman</a><a href="nobetci-eczane/afyonkarahisar/">Afyonkarahisar</a><a href="nobetci-eczane/agri/">Ağrı</a><a href="nobetci-eczane/aksaray/">Aksaray</a><a href="nobetci-eczane/amasya/">Amasya</a><a href="nobetci-eczane/ankara/">Ankara</a><a href="nobetci-eczane/antalya/">Antalya</a><a href="nobetci-eczane/ardahan/">Ardahan</a><a href="nobetci-eczane/artvin/">Artvin</a><a href="nobetci-eczane/aydin/">Aydın</a><a href="nobetci-eczane/balikesir/">Balıkesir</a><a href="nobetci-eczane/bartin/">Bartın</a><a href="nobetci-eczane/batman/">Batman</a><a href="nobetci-eczane/bayburt/">Bayburt</a><a href="nobetci-eczane/bilecik/">Bilecik</a><a href="nobetci-eczane/bingol/">Bingöl</a><a href="nobetci-eczane/bitlis/">Bitlis</a><a href="nobetci-eczane/bolu/">Bolu</a><a href="nobetci-eczane/burdur/">Burdur</a><a href="nobetci-eczane/bursa/">Bursa</a><a href="nobetci-eczane/canakkale/">Çanakkale</a><a href="nobetci-eczane/cankiri/">Çankırı</a><a href="nobetci-eczane/corum/">Çorum</a><a href="nobetci-eczane/denizli/">Denizli</a><a href="nobetci-eczane/diyarbakir/">Diyarbakır</a><a href="nobetci-eczane/duzce/">Düzce</a><a href="nobetci-eczane/edirne/">Edirne</a><a href="nobetci-eczane/elazig/">Elazığ</a><a href="nobetci-eczane/erzincan/">Erzincan</a><a href="nobetci-eczane/erzurum/">Erzurum</a><a href="nobetci-eczane/eskisehir/">Eskişehir</a><a href="nobetci-eczane/gaziantep/">Gaziantep</a><a href="nobetci-eczane/giresun/">Giresun</a><a href="nobetci-eczane/gumushane/">Gümüşhane</a><a href="nobetci-eczane/hakkari/">Hakkari</a><a href="nobetci-eczane/hatay/">Hatay</a><a href="nobetci-eczane/igdir/">Iğdır</a><a href="nobetci-eczane/isparta/">Isparta</a><a href="nobetci-eczane/istanbul/">İstanbul</a><a href="nobetci-eczane/izmir/">İzmir</a><a href="nobetci-eczane/kahramanmaras/">Kahramanmaraş</a><a href="nobetci-eczane/karabuk/">Karabük</a><a href="nobetci-eczane/karaman/">Karaman</a><a href="nobetci-eczane/kars/">Kars</a><a href="nobetci-eczane/kastamonu/">Kastamonu</a><a href="nobetci-eczane/kayseri/">Kayseri</a><a href="nobetci-eczane/kirikkale/">Kırıkkale</a><a href="nobetci-eczane/kirklareli/">Kırklareli</a><a href="nobetci-eczane/kirsehir/">Kırşehir</a><a href="nobetci-eczane/kilis/">Kilis</a><a href="nobetci-eczane/kocaeli/">Kocaeli</a><a href="nobetci-eczane/konya/">Konya</a><a href="nobetci-eczane/kutahya/">Kütahya</a><a href="nobetci-eczane/malatya/">Malatya</a><a href="nobetci-eczane/manisa/">Manisa</a><a href="nobetci-eczane/mardin/">Mardin</a><a href="nobetci-eczane/mersin/">Mersin</a><a href="nobetci-eczane/mugla/">Muğla</a><a href="nobetci-eczane/mus/">Muş</a><a href="nobetci-eczane/nevsehir/">Nevşehir</a><a href="nobetci-eczane/nigde/">Niğde</a><a href="nobetci-eczane/ordu/">Ordu</a><a href="nobetci-eczane/osmaniye/">Osmaniye</a><a href="nobetci-eczane/rize/">Rize</a><a href="nobetci-eczane/sakarya/">Sakarya</a><a href="nobetci-eczane/samsun/">Samsun</a><a href="nobetci-eczane/siirt/">Siirt</a><a href="nobetci-eczane/sinop/">Sinop</a><a href="nobetci-eczane/sivas/">Sivas</a><a href="nobetci-eczane/sanliurfa/">Şanlıurfa</a><a href="nobetci-eczane/sirnak/">Şırnak</a><a href="nobetci-eczane/tekirdag/">Tekirdağ</a><a href="nobetci-eczane/tokat/">Tokat</a><a href="nobetci-eczane/trabzon/">Trabzon</a><a href="nobetci-eczane/tunceli/">Tunceli</a><a href="nobetci-eczane/usak/">Uşak</a><a href="nobetci-eczane/van/">Van</a><a href="nobetci-eczane/yalova/">Yalova</a><a href="nobetci-eczane/yozgat/">Yozgat</a><a href="nobetci-eczane/zonguldak/">Zonguldak</a></div></details>
-<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="akaryakit/">Akaryakıt fiyatları</a> · <a href="namaz-vakitleri/">Namaz vakitleri</a> · <a href="hava-durumu/">Hava durumu</a> · <a href="doviz-altin/">Döviz ve altın</a> · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="akaryakit/">Akaryakıt fiyatları</a> · <a href="namaz-vakitleri/">Namaz vakitleri</a> · <a href="hava-durumu/">Hava durumu</a> · <a href="doviz-altin/">Döviz ve altın</a> · <a href="yemek-tarifleri/">Yemek tarifleri</a> · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
 
 </div>
 <script>
@@ -353,39 +363,6 @@ const ZOD = [['koc','Koç','♈','21 Mart – 19 Nisan'],['boga','Boğa','♉','
   ['oglak','Oğlak','♑','22 Aralık – 19 Ocak'],['kova','Kova','♒','20 Ocak – 18 Şubat'],['balik','Balık','♓','19 Şubat – 20 Mart']];
 const MARKET_RENK = {'A101':'#E30613','BİM':'#D6001C','BIM':'#D6001C','ŞOK':'#F7A600','SOK':'#F7A600'};
 
-// Bugün ne pişirsem: 30 yemek, mevsime göre süzülür (k: kış, i: ilkbahar, y: yaz, s: sonbahar).
-const DISHES = [
-  ['Mercimek çorbası ve fırında tavuk but','Akşam için sıcak ve doyurucu bir ikili. Çorba 30 dakikada hazır, tavuk o sırada fırında pişer.',['60 dk','Kolay','4 kişilik'],'kis'],
-  ['Kıymalı ıspanak ve yoğurt','Kışın tam mevsiminde, hafif ama doyurucu. Yanına pilav ya da ekmek yeter.',['35 dk','Kolay','4 kişilik'],'ki'],
-  ['Karnıyarık','Patlıcan sevenler için klasik. Biraz uğraştırır ama değer.',['70 dk','Orta','4 kişilik'],'ys'],
-  ['Tavuklu sebzeli makarna','Elde ne varsa: tavuk, biber, mantar. Tek tencerede, bulaşık az.',['30 dk','Kolay','3 kişilik'],'kiys'],
-  ['Kuru fasulye ve pilav','Akşamdan ıslatılmış fasulyeyle Türk mutfağının vazgeçilmezi.',['90 dk','Orta','5 kişilik'],'ks'],
-  ['Zeytinyağlı pırasa','Havuç ve bir avuç pirinçle, limonla servis edilen hafif bir kış yemeği.',['45 dk','Kolay','4 kişilik'],'k'],
-  ['Lahana sarması','Kıymalı iç harçla sarılır, yanına sarımsaklı yoğurt yakışır.',['90 dk','Orta','5 kişilik'],'ks'],
-  ['Etli nohut ve bulgur pilavı','Soğuk günlerin tencere yemeği; nohudu akşamdan ıslatmayı unutmayın.',['80 dk','Kolay','5 kişilik'],'ks'],
-  ['Ezogelin çorbası ve peynirli börek','Kırmızı mercimek, bulgur ve nane ile; börek hazır yufkayla çabucak olur.',['50 dk','Kolay','4 kişilik'],'kis'],
-  ['Zeytinyağlı kereviz','Portakal suyuyla pişen, kışa özgü ferah bir zeytinyağlı.',['50 dk','Kolay','4 kişilik'],'k'],
-  ['Hamsi tava ve roka salatası','Hamsinin en lezzetli olduğu aylar. Mısır ununa bulayıp kızartın.',['25 dk','Kolay','3 kişilik'],'k'],
-  ['Karalahana çorbası','Karadeniz usulü, mısır unu ve fasulyeyle koyu kıvamlı.',['60 dk','Orta','5 kişilik'],'k'],
-  ['İzmir köfte','Fırında patates, biber ve domates sosuyla; her mevsim sevilir.',['60 dk','Kolay','4 kişilik'],'kiys'],
-  ['Tarhana çorbası ve gözleme','Ev tarhanasıyla sıcacık bir çorba, yanına peynirli gözleme.',['40 dk','Kolay','4 kişilik'],'k'],
-  ['Fırında levrek ve mevsim salatası','Limon ve defne yaprağıyla fırında; yanına roka ya da göbek salata.',['35 dk','Kolay','2 kişilik'],'ks'],
-  ['Kabak mücver','Rendelenmiş kabak, beyaz peynir ve dereotuyla; yoğurtla servis edilir.',['30 dk','Kolay','4 kişilik'],'iy'],
-  ['Zeytinyağlı taze fasulye','Yazın en sevilen zeytinyağlısı, soğuk servis edilir.',['50 dk','Kolay','4 kişilik'],'y'],
-  ['Etli bamya','Limonla ekşitilmiş, kuşbaşı etli geleneksel bir yaz yemeği.',['60 dk','Orta','4 kişilik'],'y'],
-  ['Biber dolması','Pirinçli iç harçla doldurulur; zeytinyağlı ya da kıymalı yapılabilir.',['70 dk','Orta','5 kişilik'],'ys'],
-  ['İmam bayıldı','Bol soğanlı, zeytinyağlı patlıcan; bir gün önceden yapılırsa daha güzel olur.',['70 dk','Orta','4 kişilik'],'y'],
-  ['Zeytinyağlı enginar','Bezelye ve havuçla, dereotu bol; baharın habercisi.',['50 dk','Orta','4 kişilik'],'i'],
-  ['Zeytinyağlı bakla','Taze bakla kabuğuyla pişer, sarımsaklı yoğurtla servis edilir.',['50 dk','Kolay','4 kişilik'],'i'],
-  ['Etli bezelye','Taze bezelye, havuç ve patatesle hafif sulu bir tencere yemeği.',['45 dk','Kolay','4 kişilik'],'i'],
-  ['Tavuk sote ve bulgur pilavı','Biber ve domatesle hızlı bir sote; bulgur pilavı yanında.',['40 dk','Kolay','4 kişilik'],'kiys'],
-  ['Mantı','Hazır mantıyla bile sarımsaklı yoğurt ve tereyağlı sosla bayram gibi bir akşam.',['30 dk','Kolay','4 kişilik'],'ks'],
-  ['Hünkâr beğendi','Közlenmiş patlıcanlı beğendi üzerine sulu et; özel günlerin yemeği.',['100 dk','Zor','4 kişilik'],'ks'],
-  ['Türlü','Patlıcan, kabak, biber, fasulye: mevsimin bütün sebzeleri bir arada.',['70 dk','Kolay','5 kişilik'],'ys'],
-  ['Yayla çorbası ve kıymalı pide','Yoğurtlu, naneli çorba ve evde açılan kıymalı pide.',['60 dk','Orta','4 kişilik'],'kis'],
-  ['Fırında patatesli köfte','Tepsiye diz, fırına ver: kalabalık sofralar için pratik.',['55 dk','Kolay','5 kişilik'],'kiys'],
-  ['Zeytinyağlı barbunya','Taze barbunyayla, soğuk servis edilen bir yaz-sonbahar klasiği.',['70 dk','Kolay','4 kişilik'],'ys']
-];
 
 let D = {}, MAN = {}, ECZ = {}, ILLER = [];
 const TODAY = isoTR(), TOMORROW = addDays(TODAY, 1), YESTERDAY = addDays(TODAY, -1);
@@ -398,18 +375,23 @@ $('date').textContent = now.toLocaleDateString('tr-TR', {day: 'numeric', month: 
 try { $('hijri').textContent = now.toLocaleDateString('tr-TR-u-ca-islamic', {day: 'numeric', month: 'long', timeZone: TZ}); } catch (e) {}
 $('dm').textContent   = fmtDate(TODAY);
 
-// ---- Bugün ne pişirsem (sabit liste) ----
-{
+// ---- Bugün ne pişirsem: data/tarifler.json, mevsime göre süzülür ----
+load('data/tarifler.json').then(j => {
+  const hepsi = Array.isArray(j?.tarifler) ? j.tarifler.filter(t => t && t.ad && t.slug) : [];
   const m = +TODAY.slice(5, 7), ses = m === 12 || m <= 2 ? 'k' : m <= 5 ? 'i' : m <= 8 ? 'y' : 's';
-  const list = DISHES.filter(d => d[3].includes(ses));
+  const list = hepsi.filter(t => String(t.mevsim || '').includes(ses));
+  if (!list.length) { show('c-ck', false); return; }
   let ckI = DOY % list.length;
-  const renderDish = () => { const [n, d, t] = list[ckI];
-    $('ckName').textContent = n; $('ckDesc').textContent = d;
-    $('ckTags').innerHTML = t.map(x => `<span>${esc(x)}</span>`).join(''); };
+  const renderDish = () => { const t = list[ckI], cok = (t.kisimlar || []).length > 1;
+    $('ckName').textContent = t.ad; $('ckDesc').textContent = t.ozet || '';
+    $('ckTags').innerHTML = [t.sure && t.sure + ' dk', t.zorluk, t.kisi && t.kisi + ' kişilik'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+    $('ckBody').innerHTML = (t.kisimlar || []).map(k => `${cok && k.ad ? `<h3>${esc(k.ad)}</h3>` : ''}<b class="ckh">Malzemeler</b><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><b class="ckh">Yapılışı</b><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>`).join('')
+      + (t.ipucu ? `<p class="ckipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p>` : '');
+    $('ckLink').href = 'yemek-tarifleri/' + encodeURIComponent(t.slug) + '/'; };
   $('ckMeal').textContent = nowTR().h < 15 ? 'Öğle ve akşam' : 'Akşam yemeği';
-  $('ckNext').addEventListener('click', () => { ckI = (ckI + 1) % list.length; renderDish(); });
+  $('ckNext').addEventListener('click', () => { ckI = (ckI + 1) % list.length; $('ckDet').open = false; renderDish(); });
   renderDish();
-}
+});
 
 function renderGlobal() {
   // "Güncellendi": sayfanın açıldığı saat değil, today.json'daki updatedAt
