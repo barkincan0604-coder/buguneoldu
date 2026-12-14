@@ -4,3 +4,6 @@ node_modules/
 Thumbs.db
 desktop.ini
 app/www/
+# İlçe namaz/hava sayfaları her çalışmada data/ilce-*.json dosyalarından yeniden üretilir; depoyu şişirmesin diye kaydedilmez
+namaz-vakitleri/*/*/
+hava-durumu/*/*/

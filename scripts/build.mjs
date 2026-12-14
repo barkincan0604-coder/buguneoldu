@@ -284,6 +284,38 @@ ${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const
   });
 }
 
+// ---- ilçe verileri (data/ilce-namaz.json, data/ilce-hava.json; fetch.mjs yazar) ----
+const ILN = readJSON('data/ilce-namaz.json', {}).iller || {};
+const ILH_ = readJSON('data/ilce-hava.json', {});
+const ILH = ILH_.alindi && (Date.now() - new Date(ILH_.alindi)) < 14 * 36e5 ? ILH_ : null; // 14 saatten eskiyse ilçe hava sayfası üretilmez
+const vakitOk = v => Array.isArray(v) && v.length === 6 && v.every(x => /^\d\d:\d\d$/.test(x));
+const ilceNamazVar = (il, ilce) => vakitOk(ILN[il]?.[ilce]?.[today]);
+const ilceHavaVar = (il, ilce) => { const w = ILH?.iller?.[il]?.[ilce]; return isObj(w) && typeof w.t === 'number' && Array.isArray(w.gunler) && w.gunler.some(g => g?.tarih === today && typeof g.max === 'number'); };
+const ilceKarti = (il, tur, haric) => {
+  const k = il.ilceler.filter(x => x.slug !== haric && (tur === 'namaz' ? ilceNamazVar(il.slug, x.slug) : ilceHavaVar(il.slug, x.slug)));
+  if (!k.length) return '';
+  const kok = tur === 'namaz' ? 'namaz-vakitleri' : 'hava-durumu';
+  return `<section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} ilçeleri: ${tur === 'namaz' ? 'namaz vakitleri' : 'hava durumu'}</h2><div class="ilce">${k.map(x => `<a href="/${kok}/${il.slug}/${x.slug}/">${esc(x.ad)}</a>`).join('')}</div></section>`;
+};
+// Namaz sayfalarının canlı betiği: sıradaki vakti işaretler, gece yarısından sonra yarına geçer
+const namazBetigi = V => `<script>
+(function () {
+  const V = ${JSON.stringify(V)}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+  const ciz = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
+    const el = document.getElementById('vakit'), sb = document.getElementById('sonraki');
+    if (!t) { sb.textContent = 'Bu sayfadaki vakitler eski; yenisi birazdan eklenecek.'; return; }
+    document.getElementById('gun').textContent = new Date(gun + 'T12:00:00Z').toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC'});
+    const m = t.map(x => +x.slice(0, 2) * 60 + +x.slice(3));
+    const i = m.findIndex(v => v > dk);
+    el.innerHTML = t.map((x, k) => '<div class="tile' + (k === i ? ' on' : '') + '"><span>' + AD[k] + '</span><b>' + x + '</b></div>').join('');
+    if (i >= 0) { const f = m[i] - dk; sb.textContent = AD[i] + ' vaktine ' + (f >= 60 ? Math.floor(f / 60) + ' sa ' : '') + (f % 60) + ' dk kaldı'; } else sb.textContent = 'Bugünün vakitleri tamamlandı.';
+  };
+  ciz(); setInterval(ciz, 30000);
+})();
+</script>`;
+
 // ---- namaz vakitleri: /namaz-vakitleri/ ve /namaz-vakitleri/{il}/ ----
 const nmSayfalari = [];
 if (NM) {
@@ -300,30 +332,14 @@ if (NM) {
       aciklama: `${il.ad} namaz vakitleri (${tarihYazi(today)}): İmsak ${bu[0]}, Güneş ${bu[1]}, Öğle ${bu[2]}, İkindi ${bu[3]}, Akşam ${bu[4]}, Yatsı ${bu[5]}.`,
       crumb: `<a href="/">Ana sayfa</a> › <a href="/namaz-vakitleri/">Namaz vakitleri</a> › ${esc(il.ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Namaz vakitleri', `${SITE_URL}/namaz-vakitleri/`], [il.ad, `${SITE_URL}/namaz-vakitleri/${il.slug}/`]])),
-      script: PAYLAS_BETIK + `<script>
-// Sayfa ${today} için üretildi; gece yarısından sonra (yeni sayfa gelene kadar) yarının vakitlerine geçer ve sıradaki vakti işaretler.
-(function () {
-  const V = ${JSON.stringify({ [today]: bu, ...(ya ? { [YARIN]: ya } : {}) })}, AD = ${JSON.stringify(AD)};
-  const ciz = () => {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
-    const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
-    const el = document.getElementById('vakit'), sb = document.getElementById('sonraki');
-    if (!t) { sb.textContent = 'Bu sayfadaki vakitler eski; yenisi birazdan eklenecek.'; return; }
-    document.getElementById('gun').textContent = new Date(gun + 'T12:00:00Z').toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC'});
-    const m = t.map(x => +x.slice(0, 2) * 60 + +x.slice(3));
-    const i = m.findIndex(v => v > dk);
-    el.innerHTML = t.map((x, k) => '<div class="tile' + (k === i ? ' on' : '') + '"><span>' + AD[k] + '</span><b>' + x + '</b></div>').join('');
-    if (i >= 0) { const f = m[i] - dk; sb.textContent = AD[i] + ' vaktine ' + (f >= 60 ? Math.floor(f / 60) + ' sa ' : '') + (f % 60) + ' dk kaldı'; } else sb.textContent = 'Bugünün vakitleri tamamlandı.';
-  };
-  ciz(); setInterval(ciz, 30000);
-})();
-</script>`,
+      script: PAYLAS_BETIK + namazBetigi({ [today]: bu, ...(ya ? { [YARIN]: ya } : {}) }),
       govde: `<header><h1 class="disp">${esc(il.ad)} namaz vakitleri</h1>
 <div class="sub"><span id="gun">${esc(tarihYazi(today))}</span><span class="badge" id="sonraki"></span></div></header>
 <section class="card"><div class="tiles" id="vakit">${bu.map((x, k) => `<div class="tile"><span>${AD[k]}</span><b>${x}</b></div>`).join('')}</div>
 <div class="src">Kaynak: ${kaynakN}</div></section>
 ${ya ? `<section class="card"><h2 class="lbl" style="margin:0">Yarın (${esc(tarihYazi(YARIN))})</h2><table class="tbl"><thead><tr>${AD.map(a => `<th>${a}</th>`).join('')}</tr></thead><tbody><tr>${ya.map(x => `<td>${x}</td>`).join('')}</tr></tbody></table></section>` : ''}
 ${paylas(`${il.ad} namaz vakitleri bugün:`, `${SITE_URL}/namaz-vakitleri/${il.slug}/`)}
+${ilceKarti(il, 'namaz')}
 ${ilBaglantiKarti(il, 'namaz')}
 <section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">${bilgiN}</p></section>`,
     });
@@ -368,6 +384,7 @@ ${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${
 ${gunler.map(g => `<tr><td>${esc(gunAdi(g.tarih))}</td><td style="white-space:normal">${esc(wmo(g.kod, true) || '—')}</td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${typeof g.yagis === 'number' ? '%' + g.yagis : '—'}</td></tr>`).join('\n')}
 </tbody></table></section>` : ''}
 ${paylas(`${il.ad} hava durumu bugün:`, `${SITE_URL}/hava-durumu/${il.slug}/`)}
+${ilceKarti(il, 'hava')}
 ${ilBaglantiKarti(il, 'hava')}
 <section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
     });
@@ -386,6 +403,78 @@ ${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const
 </tbody></table><div class="src">Kaynak: ${kaynakH}</div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
   });
+}
+
+// ---- ilçe sayfaları: /namaz-vakitleri/{il}/{ilce}/ ve /hava-durumu/{il}/{ilce}/ ----
+const ilceNmSayfalari = [], ilceHvSayfalari = [];
+{
+  const AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+  const yarin = new Date(today + 'T12:00:00Z'); yarin.setUTCDate(yarin.getUTCDate() + 1);
+  const YARIN = yarin.toISOString().slice(0, 10);
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const ayAdi = `${AYLAR[+today.slice(5, 7) - 1]} ${today.slice(0, 4)}`;
+  const kisaGun = t => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' });
+  const kaynakN = '<a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a>';
+  const kaynakH = '<a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>';
+  const saatH = ILH ? new Date(ILH.alindi).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) : '';
+  const gunAdi = t => t === today ? 'Bugün' : new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  for (const il of iller) for (const ilce of il.ilceler) {
+    const ad = `${ilce.ad}`, tam = `${ilce.ad} (${il.ad})`;
+    const digerLink = (tur) => `<section class="card"><h2 class="lbl" style="margin:0">${esc(ilce.ad)} için diğer sayfalar</h2><div class="ilce">${[
+      tur !== 'namaz' && ilceNamazVar(il.slug, ilce.slug) ? `<a href="/namaz-vakitleri/${il.slug}/${ilce.slug}/">${esc(ad)} namaz vakitleri</a>` : '',
+      tur !== 'hava' && ilceHavaVar(il.slug, ilce.slug) ? `<a href="/hava-durumu/${il.slug}/${ilce.slug}/">${esc(ad)} hava durumu</a>` : '',
+      `<a href="/${tur === 'namaz' ? 'namaz-vakitleri' : 'hava-durumu'}/${il.slug}/">${esc(il.ad)} geneli</a>`,
+    ].filter(Boolean).join('')}</div></section>`;
+    if (ilceNamazVar(il.slug, ilce.slug)) {
+      const g = ILN[il.slug][ilce.slug], bu = g[today], ya = vakitOk(g[YARIN]) ? g[YARIN] : null;
+      const ay = Object.keys(g).filter(t => t >= today && t.slice(0, 7) === today.slice(0, 7) && vakitOk(g[t])).sort();
+      const yol = `namaz-vakitleri/${il.slug}/${ilce.slug}/`;
+      sayfaYaz(yol + 'index.html', {
+        baslik: `${ad} Namaz Vakitleri Bugün (${il.ad}): İmsak, Öğle, Akşam · Bugün Ne Oldu`,
+        aciklama: `${tam} namaz vakitleri (${tarihYazi(today)}): İmsak ${bu[0]}, Güneş ${bu[1]}, Öğle ${bu[2]}, İkindi ${bu[3]}, Akşam ${bu[4]}, Yatsı ${bu[5]}. ${ayAdi} aylık vakitler.`,
+        crumb: `<a href="/">Ana sayfa</a> › <a href="/namaz-vakitleri/">Namaz vakitleri</a> › <a href="/namaz-vakitleri/${il.slug}/">${esc(il.ad)}</a> › ${esc(ad)}`,
+        ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Namaz vakitleri', `${SITE_URL}/namaz-vakitleri/`], [il.ad, `${SITE_URL}/namaz-vakitleri/${il.slug}/`], [ad, `${SITE_URL}/${yol}`]])),
+        script: PAYLAS_BETIK + namazBetigi({ [today]: bu, ...(ya ? { [YARIN]: ya } : {}) }),
+        govde: `<header><h1 class="disp">${esc(ad)} namaz vakitleri</h1>
+<div class="sub"><span id="gun">${esc(tarihYazi(today))}</span><span>${esc(il.ad)}</span><span class="badge" id="sonraki"></span></div></header>
+<section class="card"><div class="tiles" id="vakit">${bu.map((x, k) => `<div class="tile"><span>${AD[k]}</span><b>${x}</b></div>`).join('')}</div>
+<div class="src">Kaynak: ${kaynakN} · ${esc(ad)} ilçe merkezi</div></section>
+${ay.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${esc(ad)} ${esc(ayAdi)} namaz vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th>${AD.map(a => `<th>${a}</th>`).join('')}</tr></thead><tbody>
+${ay.map(t => `<tr><td>${esc(kisaGun(t))}</td>${g[t].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></section>` : ''}
+${paylas(`${ad} namaz vakitleri bugün:`, `${SITE_URL}/${yol}`)}
+${digerLink('namaz')}
+${ilceKarti(il, 'namaz', ilce.slug)}
+<section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">Vakitler, Aladhan servisinde Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle ${esc(ad)} ilçe merkezinin konumu için hesaplanır. Diyanet'in yayımladığı takvimle arada bir iki dakikalık farklar olabilir.</p></section>`,
+      });
+      ilceNmSayfalari.push({ yol, tarih: today });
+    }
+    if (ilceHavaVar(il.slug, ilce.slug)) {
+      const w = ILH.iller[il.slug][ilce.slug], i = w.gunler.findIndex(g => g?.tarih === today), bu = w.gunler[i];
+      const gunler = w.gunler.slice(i).filter(g => g && /^\d{4}-\d\d-\d\d$/.test(g.tarih) && typeof g.max === 'number' && typeof g.min === 'number');
+      const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true);
+      const yol = `hava-durumu/${il.slug}/${ilce.slug}/`;
+      sayfaYaz(yol + 'index.html', {
+        baslik: `${ad} Hava Durumu Bugün (${il.ad}) ve ${gunler.length} Günlük Tahmin · Bugün Ne Oldu`,
+        aciklama: `${tam} hava durumu: ${derece(w.t)}${durum ? ', ' + durum.toLocaleLowerCase('tr') : ''}. Bugün en yüksek ${derece(bu.max)}, en düşük ${derece(bu.min)}${typeof bu.yagis === 'number' ? `, yağış ihtimali %${bu.yagis}` : ''}. ${gunler.length} günlük tahmin.`,
+        crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › <a href="/hava-durumu/${il.slug}/">${esc(il.ad)}</a> › ${esc(ad)}`,
+        ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [il.ad, `${SITE_URL}/hava-durumu/${il.slug}/`], [ad, `${SITE_URL}/${yol}`]])),
+        script: PAYLAS_BETIK,
+        govde: `<header><h1 class="disp">${esc(ad)} hava durumu</h1>
+<div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saatH)} itibarıyla</span><span>${esc(il.ad)}</span></div></header>
+<section class="card"><div class="tiles"><div class="tile"><span>Şu an</span><b>${derece(w.t)}</b><small>${esc(durum)}</small></div><div class="tile"><span>Bugün</span><b>${derece(bu.max)} / ${derece(bu.min)}</b><small>en yüksek / en düşük</small></div><div class="tile"><span>Yağış ihtimali</span><b>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</b><small>bugün</small></div></div>
+<div class="src">Kaynak: ${kaynakH} · ${esc(ad)} ilçe merkezi</div></section>
+${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${gunler.length} günlük tahmin</h2><table class="tbl"><thead><tr><th>Gün</th><th>Durum</th><th>En yüksek</th><th>En düşük</th><th>Yağış</th></tr></thead><tbody>
+${gunler.map(g => `<tr><td>${esc(gunAdi(g.tarih))}</td><td style="white-space:normal">${esc(wmo(g.kod, true) || '—')}</td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${typeof g.yagis === 'number' ? '%' + g.yagis : '—'}</td></tr>`).join('\n')}
+</tbody></table></section>` : ''}
+${paylas(`${ad} hava durumu bugün:`, `${SITE_URL}/${yol}`)}
+${digerLink('hava')}
+${ilceKarti(il, 'hava', ilce.slug)}
+<section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">Tahminler, Open-Meteo hava modeli verisinden ${esc(ad)} ilçe merkezinin konumu için alınır ve günde dört kez yenilenir. Yağış değeri, gün içinde yağış görülme olasılığıdır. Yüksek kesimlerde ve köylerde değerler farklı olabilir.</p></section>`,
+      });
+      ilceHvSayfalari.push({ yol, tarih: today });
+    }
+  }
 }
 
 // ---- döviz ve altın: /doviz-altin/ ----
@@ -491,6 +580,8 @@ const urls = [
   ...(trSayfalari.length ? [{ loc: `${SITE_URL}/yemek-tarifleri/`, lastmod: null, freq: 'monthly', pr: '0.6' }] : []),
   ...trSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'monthly', pr: '0.5' })),
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
+  ...ilceNmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
+  ...ilceHvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -503,4 +594,4 @@ const eski = fs.existsSync(P('sitemap.xml')) ? fs.readFileSync(P('sitemap.xml'),
 if (eski !== xml) fs.writeFileSync(P('sitemap.xml'), xml);
 
 uyari.forEach(u => console.warn('Uyarı: ' + u));
-console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${trSayfalari.length} tarif sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);
+console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${ilceNmSayfalari.length} ilçe namaz, ${ilceHvSayfalari.length} ilçe hava, ${trSayfalari.length} tarif sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);

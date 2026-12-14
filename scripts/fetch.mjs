@@ -363,6 +363,75 @@ if (MODE === 'full' || out.market?.tarih !== TODAY) await section('market', asyn
 });
 if (eczaneZamani()) await eczaneBolumu();
 
+// ---------- İlçe hava durumu ve namaz vakitleri → data/ilce-hava.json, data/ilce-namaz.json ----------
+// Koordinatlar data/ilce-konum.json'dan (scripts/make-ilce-konum.mjs). Ana sayfa bu dosyaları yüklemez; yalnızca ilçe sayfaları için.
+// Hava: Open-Meteo dakikada 600 konum sınırı yüzünden 100'lük gruplar arasında bekler; 6 saatte bir yenilenir.
+// Namaz: Aladhan aylık takvimi (Diyanet yöntemi), ilçe başına ayda bir istek; ay sonuna doğru gelecek ay da alınır.
+const konum = readJSON('data/ilce-konum.json', { iller: {} }).iller;
+const ilceListe = iller.flatMap(il => il.ilceler.filter(x => konum[il.slug]?.[x.slug]).map(x => ({ il: il.slug, ilce: x.slug, k: konum[il.slug][x.slug] })));
+const ilceHavaPrev = readJSON('data/ilce-hava.json', {});
+const ilceNamazPrev = readJSON('data/ilce-namaz.json', {});
+let ilceHavaOut = ilceHavaPrev, ilceNamazOut = ilceNamazPrev;
+
+async function ilceHava() {
+  const byIl = {};
+  for (let i = 0; i < ilceListe.length; i += 100) {
+    if (i) await new Promise(r => setTimeout(r, 15000));
+    const grp = ilceListe.slice(i, i + 100);
+    const j = await get('https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
+      latitude: grp.map(x => x.k[0]).join(','), longitude: grp.map(x => x.k[1]).join(','),
+      current: 'temperature_2m,weather_code,is_day',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+      timezone: 'Europe/Istanbul', forecast_days: '3',
+    }), { type: 'json', retries: 3, timeout: 40000 });
+    const arr = Array.isArray(j) ? j : [j];
+    if (arr.length !== grp.length) throw new Error('Open-Meteo ilçe: eksik yanıt');
+    arr.forEach((w, n) => {
+      const c = w.current, d = w.daily;
+      if (typeof c?.temperature_2m !== 'number') return;
+      (byIl[grp[n].il] ??= {})[grp[n].ilce] = {
+        t: Math.round(c.temperature_2m), kod: c.weather_code, gunduz: c.is_day === 1,
+        gunler: d.time.map((t, m) => ({ tarih: t, kod: d.weather_code[m], max: Math.round(d.temperature_2m_max[m]), min: Math.round(d.temperature_2m_min[m]), yagis: d.precipitation_probability_max[m] ?? null })),
+      };
+    });
+  }
+  return { kaynak: { ad: 'Open-Meteo', url: 'https://open-meteo.com/' }, alindi: now.toISOString(), iller: byIl };
+}
+
+async function ilceNamaz() {
+  const ay = TODAY.slice(0, 7), sonraki = addDays(TODAY.slice(0, 8) + '28', 7).slice(0, 7);
+  const aylar = [ay, ...(+TODAY.slice(8) >= 24 ? [sonraki] : [])];
+  const eski = ilceNamazPrev.iller || {}, yeni = {};
+  // Yalnızca bu ay ve (ay sonuysa) gelecek ay tutulur; geçmiş aylar atılır
+  for (const [il, ic] of Object.entries(eski)) for (const [ilce, gunler] of Object.entries(ic))
+    for (const [g, v] of Object.entries(gunler)) if (aylar.includes(g.slice(0, 7))) ((yeni[il] ??= {})[ilce] ??= {})[g] = v;
+  const isler = ilceListe.flatMap(x => aylar.filter(a => !yeni[x.il]?.[x.ilce]?.[a + '-01']).map(a => ({ ...x, a }))).slice(0, 400);
+  const sonuc = await pool(isler, 3, async ({ k, a }) => {
+    const [y, m] = a.split('-');
+    const j = await get(`https://api.aladhan.com/v1/calendar/${y}/${+m}?latitude=${k[0]}&longitude=${k[1]}&method=13&timezonestring=Europe/Istanbul`, { type: 'json', retries: 3 });
+    const gunler = {};
+    for (const d of j?.data || []) {
+      const [dd, mm, yy] = String(d?.date?.gregorian?.date || '').split('-');
+      const v = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map(x => String(d?.timings?.[x] || '').slice(0, 5));
+      if (`${yy}-${mm}` === a && v.every(x => /^\d\d:\d\d$/.test(x))) gunler[`${yy}-${mm}-${dd}`] = v;
+    }
+    if (!gunler[a + '-01']) throw new Error('Aladhan ilçe: ' + a + ' biçim hatası');
+    return gunler;
+  });
+  let hata = 0;
+  isler.forEach((x, i) => { if (sonuc[i].ok) Object.assign(((yeni[x.il] ??= {})[x.ilce] ??= {}), sonuc[i].v); else hata++; });
+  if (isler.length && hata === isler.length) throw new Error('Aladhan ilçe: hiçbir istek başarılı olmadı — ' + sonuc[0].e?.message);
+  if (hata) errors.push(`ilçe namaz: ${hata}/${isler.length} istek başarısız (sonraki güncellemede yeniden denenir)`);
+  console.log(`  ilçe namaz: ${isler.length - hata} ilçe-ay alındı`);
+  return { kaynak: { ad: 'Aladhan (Diyanet yöntemi)', url: 'https://aladhan.com/' }, iller: yeni };
+}
+
+if (ilceListe.length) {
+  const havaYas = ilceHavaPrev.alindi ? (now - new Date(ilceHavaPrev.alindi)) / 36e5 : Infinity;
+  if (havaYas >= 5.75) try { ilceHavaOut = await ilceHava(); console.log('✓ ilçe hava'); } catch (e) { errors.push('ilçe hava: ' + e.message); console.error('✗ ilçe hava: ' + e.message); }
+  try { ilceNamazOut = await ilceNamaz(); console.log('✓ ilçe namaz'); } catch (e) { errors.push('ilçe namaz: ' + e.message); console.error('✗ ilçe namaz: ' + e.message); }
+}
+
 // ---------- yaz (yalnızca değiştiyse) ----------
 const strip = o => JSON.stringify(o, (k, v) => (k === 'alindi' || k === 'updatedAt' ? undefined : v));
 let degisti = false;
@@ -381,6 +450,8 @@ if (JSON.stringify(eczOut) !== JSON.stringify(eczPrev)) {
   }, null, 1) + '\n');
   degisti = true;
 }
+for (const [f, yeni, eski] of [['data/ilce-hava.json', ilceHavaOut, ilceHavaPrev], ['data/ilce-namaz.json', ilceNamazOut, ilceNamazPrev]])
+  if (JSON.stringify(yeni) !== JSON.stringify(eski)) { fs.writeFileSync(P(f), JSON.stringify(yeni)); degisti = true; }
 if (JSON.stringify(history) !== JSON.stringify(hist)) {
   fs.writeFileSync(P('data/history.json'), JSON.stringify(history, null, 1) + '\n');
   degisti = true;

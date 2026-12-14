@@ -39,7 +39,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="bekle">
 <div class="wrap">
 
 <style>
@@ -49,13 +49,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 .brand b{font-weight:800;font-size:26px}
 .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .upd{font-size:14px;color:var(--mute)}
+.upd:empty::before{content:"Güncellendi: bugün 00:00";visibility:hidden}
+/* Veri gelene kadar tarif kartı, il listesi ve alt bilgi gizli: kartlar gelince aşağı itilip sayfayı kaydırmasınlar */
+body.bekle #c-ck,body.bekle .illist,body.bekle footer{display:none}
 select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;max-width:100%}
 .nojs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
 </style>
 <header class="top">
 <a class="brand" href="./"><i></i><b class="disp">Bugün Ne Oldu</b></a>
 <div class="tools">
-<span class="upd" id="upd" hidden></span>
+<span class="upd" id="upd"></span>
 <label><span class="lbl" style="position:absolute;left:-9999px">Şehir</span>
 <select id="city" aria-label="Şehir seç"><option value="ankara">Ankara</option></select></label>
 </div>
@@ -672,6 +675,7 @@ function tidy() { // Kartları yerleştir; boş kalan eski ızgaraları ve sütu
 let yerTik;
 addEventListener('resize', () => { clearTimeout(yerTik); yerTik = setTimeout(() => { if ($('duzen')) { const o = duzenGenis; yerlestir(false); if (o !== duzenGenis) tidy(); } }, 150); });
 
+setTimeout(() => document.body.classList.remove('bekle'), 6000); // veri hiç gelmezse de sayfa tamamlansın
 (async function main() {
   const [T, M, IL, BZ, EZ, SP, TV, MK] = await Promise.all([load('data/today.json'), load('data/manual.json'), load('data/iller.json'), load('data/burc.json'), load('data/eczane.json'), load('data/spor.json'), load('data/tv.json'), load('data/market.json')]);
   D = T || {}; MAN = M || {}; ECZ = EZ || {};
@@ -691,6 +695,7 @@ addEventListener('resize', () => { clearTimeout(yerTik); yerTik = setTimeout(() 
   sel.addEventListener('change', () => renderCity(sel.value));
   try { renderGlobal(); } catch (e) { console.warn(e); }
   try { renderCity(sel.value); } catch (e) { console.warn(e); tidy(); }
+  document.body.classList.remove('bekle');
 })();
 </script>
 <!-- Cloudflare Web Analytics: çerezsiz ziyaretçi sayımı --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8b6b9b333c804c3cb1ae85912f7d0073"}'></script>
