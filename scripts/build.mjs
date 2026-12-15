@@ -656,11 +656,11 @@ ${takvimLinkleri('resmi-tatiller')}`,
   document.getElementById('yazdir').onclick = () => window.print();
 })();
 </script>`,
-        govde: `<style>.bugun td{background:var(--okBg);font-weight:700}@media print{body{background:#fff;color:#000}.crumb,.share,.ekran,footer,.badge{display:none!important}.wrap{padding:0;gap:6px}.card{border:0;padding:0}.tbl th,.tbl td{padding:3px 4px;font-size:12px;color:#000}}</style>
+        govde: `<style>@media (max-width:420px){.tbl th,.tbl td{padding:8px 2px;font-size:13px}.tbl th{font-size:10px;letter-spacing:0}}.bugun td{background:var(--okBg);font-weight:700}@media print{body{background:#fff;color:#000}.crumb,.share,.ekran,footer,.badge{display:none!important}.wrap{padding:0;gap:6px}.card{border:0;padding:0}.tbl th,.tbl td{padding:3px 4px;font-size:12px;color:#000}}</style>
 <header><h1 class="disp">${esc(il.ad)} imsakiye ${yil}</h1><div class="sub"><span>${uzun(G[0])} – ${uzun(G.at(-1))}</span><span class="badge" id="sayac"></span></div></header>
 <section class="card ekran"><div class="tiles"><div class="tile"><span>İlk imsak</span><b>${v[0][0]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>İlk iftar</span><b>${v[0][4]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>Son iftar</span><b>${v.at(-1)[4]}</b><small>${uzun(G.at(-1))}</small></div></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} sahur ve iftar vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>İftar</th><th>Yatsı</th></tr></thead><tbody>
-${G.map((g, i) => `<tr data-g="${g}"><td style="white-space:nowrap">${esc(kisa(g)[0])}<br><small>${esc(kisa(g)[1])}${g === R.kadir ? ' · Kadir' : ''}</small></td>${v[i].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
+${G.map((g, i) => `<tr data-g="${g}"><td style="white-space:nowrap">${esc(kisa(g)[0])}<br><small>${esc(kisa(g)[1])}${g === R.kadir ? '<br>Kadir' : ''}</small></td>${v[i].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table><div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a> · buguneoldu.com</div></section>
 <div class="share"><button type="button" id="yazdir">İmsakiyeyi yazdır</button></div>
 ${paylas(`${il.ad} imsakiye ${yil}:`, `${SITE_URL}/${yol}`)}
