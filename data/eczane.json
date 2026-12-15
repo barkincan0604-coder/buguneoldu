@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-15T02:30:55.109Z",
+ "alindi": "2026-12-15T04:00:49.817Z",
  "gunler": {
   "2026-12-14": {
    "adana": {
@@ -12340,68 +12340,68 @@
     "ilceler": {
      "baskil": [
       {
-       "ad": "Şifa Eczanesi",
-       "adres": "Canbeyler Mahallesi, Kıbrıs Şehitler Caddesi, No:159/2",
+       "ad": "Baskil Şafak Eczanesi",
+       "adres": "Canbeyler Mah. Hastane Cad. No:56/2",
        "not": "Nöbet: 18:00 – ertesi gün 08:30",
-       "tel": "0542 491 05 90"
+       "tel": "0424 511 25 13"
       }
      ],
      "karakocan": [
       {
-       "ad": "Nazlı Eczanesi",
-       "adres": "Yeni Mah. Ada:31 Parsel:17 Cumhuriyet Cad. No:5",
+       "ad": "Hayat Eczanesi",
+       "adres": "Yeni Mah. Kalecik Cad. No:9/C",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0545 470 66 10"
+       "tel": "0553 075 16 05"
       }
      ],
      "keban": [
       {
-       "ad": "Taşkın Eczanesi",
-       "adres": "Değirmenbaşı Mahallesi, Elazığ Yolu Caddesi, No:10 Keban/Elazığ",
+       "ad": "Keban Eczanesi",
+       "adres": "Değirmenbaşı Mah. Şehit General Polat Haşimov Cad. No:29",
        "not": "Nöbet: 19:00 – ertesi gün 08:30",
-       "tel": "0424 571 25 25"
+       "tel": "0537 222 13 21"
       }
      ],
      "kovancilar": [
       {
-       "ad": "Yıldırım Eczanesi",
-       "adres": "Çarşıbaşı Mah. İlhami Ertem Cad. No:12",
+       "ad": "Furkan Eczanesi",
+       "adres": "Tuna Mahallesi Sağlık Caddesi No:46/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:30",
-       "tel": "0424 611 20 02"
+       "tel": "0424 611 41 33"
       }
      ],
      "merkez": [
       {
-       "ad": "Fırat Eczanesi",
-       "adres": "Yeni Mah. Yunus Emre Buvarı No:51/B",
+       "ad": "Akçiçek Eczanesi",
+       "adres": "İzzetpaşa Mahallesi İzzetpaşa Caddesi No:11/A-B",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0424 212 40 11"
+       "tel": "0424 237 37 36"
       },
       {
-       "ad": "Karaca Eczanesi",
-       "adres": "Rızaiye Mah. 13005. Sokak No: 4/A",
+       "ad": "Güneykent Eczanesi",
+       "adres": "Güneykent Mah. 19721. Sokak No :33/E",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0535 771 15 56"
+       "tel": "0542 234 44 93"
       },
       {
-       "ad": "Miray Eczanesi",
-       "adres": "Rızaiye Mah. Yunus Emre Bulvarı No:130/D",
+       "ad": "Kilimci Eczanesi",
+       "adres": "Rızaiye Mah. Pertek Cad. 64/B",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0424 233 17 30"
+       "tel": "0531 612 11 59"
       },
       {
-       "ad": "Sena Eczanesi",
-       "adres": "Abdullahpaşa Mah. 250. Sokak No:66/F",
+       "ad": "Nurgül Eczanesi",
+       "adres": "Üniversite Mah. Yunus Emre Bulvarı No:1b",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0424 237 16 16"
+       "tel": "0538 096 03 43"
       }
      ],
      "palu": [
       {
-       "ad": "Eylül Eczanesi",
-       "adres": "Numune Mah. 15 Temmuz Diriliş Cad. No:20/1",
+       "ad": "Onur Eczanesi",
+       "adres": "Numune Mah. Cumhuriyet Bulvarı No:4/5",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
-       "tel": "0531 296 82 15"
+       "tel": "0424 651 23 10"
       }
      ]
     }
@@ -18246,6 +18246,11 @@
     "ilceler": {
      "merkez": [
       {
+       "ad": "Şifa Eczanesi",
+       "adres": "Çavuşbey Mah. Atatürk Bulvarı No:342/8 Edirne Çarşı. Bankalar Durağı",
+       "tel": "0284 225 46 36"
+      },
+      {
        "ad": "Çağlayan Eczanesi",
        "adres": "Sarıcapaşa Mah. Çukur Sok. No:2 Eski Devlet Hastanesi Karşısı",
        "tel": "0284 225 25 04"
@@ -18254,11 +18259,6 @@
        "ad": "Esentepe Eczanesi",
        "adres": "Fatih Mah. Şehit Tamer Küçükuslu Sok. Nitaş Apt. No:3/11",
        "tel": "0284 236 55 05"
-      },
-      {
-       "ad": "Şifa Eczanesi",
-       "adres": "Çavuşbey Mah. Atatürk Bulvarı No:342/8 Edirne Çarşı. Bankalar Durağı",
-       "tel": "0284 225 46 36"
       }
      ],
      "suloglu": [
