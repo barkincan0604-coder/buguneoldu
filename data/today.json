@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T20:31:13.501Z",
+ "updatedAt": "2026-12-15T20:44:09.173Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.41
    }
   ],
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45350,
-  "try": 2324014,
-  "degisim": -2.62,
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "usd": 45451,
+  "try": 2329324,
+  "degisim": -2.42,
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,45 +2397,51 @@
     ]
    }
   },
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Anthropic, OpenAI ve Meta, Rus ağının yapay zeka destekli yabancı asker alımını tespit etti",
-  "link": "https://www.aa.com.tr/tr/dunya/anthropic-openai-ve-meta-rus-aginin-yapay-zeka-destekli-yabanci-asker-alimini-tespit-etti/4160463",
-  "zaman": "2026-12-15T20:09:41.000Z",
+  "baslik": "MHP Genel Başkanı Bahçeli'den AB'nin \"Made in EU\" düzenlemesine ilişkin açıklama",
+  "link": "https://www.aa.com.tr/tr/gundem/mhp-genel-baskani-bahceliden-abnin-made-in-eu-duzenlemesine-iliskin-aciklama/4160500",
+  "zaman": "2026-12-15T20:39:35.000Z",
   "liste": [
    {
+    "baslik": "MHP Genel Başkanı Bahçeli'den AB'nin \"Made in EU\" düzenlemesine ilişkin açıklama",
+    "link": "https://www.aa.com.tr/tr/gundem/mhp-genel-baskani-bahceliden-abnin-made-in-eu-duzenlemesine-iliskin-aciklama/4160500",
+    "zaman": "2026-12-15T20:39:35.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Cumhurbaşkanı Erdoğan, Fransa Cumhurbaşkanı Macron ile görüştü",
+    "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-erdogan-fransa-cumhurbaskani-macron-ile-gorustu/4160491",
+    "zaman": "2026-12-15T20:36:08.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Zaporijya Nükleer Güç Santrali'ne yakıt taşıyan tankerin İHA saldırısında vurulduğu bildirildi",
+    "link": "https://www.aa.com.tr/tr/dunya/zaporijya-nukleer-guc-santraline-yakit-tasiyan-tankerin-iha-saldirisinda-vuruldugu-bildirildi/4160485",
+    "zaman": "2026-12-15T20:28:59.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
     "baslik": "Anthropic, OpenAI ve Meta, Rus ağının yapay zeka destekli yabancı asker alımını tespit etti",
-    "link": "https://www.aa.com.tr/tr/dunya/anthropic-openai-ve-meta-rus-aginin-yapay-zeka-destekli-yabanci-asker-alimini-tespit-etti/4160463",
+    "link": "https://www.aa.com.tr/tr/rusya-ukrayna-savasi/anthropic-openai-ve-meta-rus-aginin-yapay-zeka-destekli-yabanci-asker-alimini-tespit-etti/4160463",
     "zaman": "2026-12-15T20:09:41.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Husiler, Suudi Arabistan'a 6 saldırı düzenlediklerini ileri sürdü",
-    "link": "https://www.aa.com.tr/tr/dunya/husiler-suudi-arabistana-6-saldiri-duzenlediklerini-ileri-surdu/4160460",
-    "zaman": "2026-12-15T20:06:40.000Z",
-    "kaynak": "Anadolu Ajansı"
+    "baslik": "Devlet Bahçeli: Türkiye'nin kalkınma hedeflerini Brükselin takdirine bırakmamız beklenmemeli",
+    "link": "https://www.trthaber.com/haber/gundem/devlet-bahceli-turkiyenin-kalkinma-hedeflerini-brukselin-takdirine-birakmamiz-beklenmemeli-966682.html",
+    "zaman": "2026-12-15T19:45:00.000Z",
+    "kaynak": "TRT Haber"
    },
    {
-    "baslik": "Konya'nın 4 ilçesinde eğitime kar engeli",
-    "link": "https://www.aa.com.tr/tr/gundem/konyanin-4-ilcesinde-egitime-kar-engeli/4160450",
-    "zaman": "2026-12-15T19:58:14.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Anadolu Efes, Sırbistan temsilcisi Partizan'ı 89-76 yendi",
-    "link": "https://www.aa.com.tr/tr/spor/anadolu-efes-sirbistan-temsilcisi-partizani-89-76-yendi/4160446",
-    "zaman": "2026-12-15T19:51:26.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Cumhurbaşkanı Erdoğan: Zengezur Koridoru'na katkı sunmaya hazırız",
-    "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-zengezur-koridoruna-katki-sunmaya-haziriz-966668.html",
-    "zaman": "2026-12-15T14:57:00.000Z",
+    "baslik": "Cumhurbaşkanı Erdoğan: Tüm ülkeleri barışın tesisine yönelik çalışmalara destek sağlamaya davet ediyorum",
+    "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-tum-ulkeleri-barisin-tesisine-yonelik-calismalara-destek-saglamaya-davet-ediyorum-966671.html",
+    "zaman": "2026-12-15T17:11:00.000Z",
     "kaynak": "TRT Haber"
    },
    {
@@ -2443,15 +2449,9 @@
     "link": "https://www.trthaber.com/haber/dunya/trump-f-35ler-ve-f-16lar-gonderime-hazir-966667.html",
     "zaman": "2026-12-15T14:54:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "BİLGE, Uluslararası Medya İzleme Sistemi'ne entegre edildi",
-    "link": "https://www.trthaber.com/haber/gundem/bilge-uluslararasi-medya-izleme-sistemine-entegre-edildi-966662.html",
-    "zaman": "2026-12-15T13:45:00.000Z",
-    "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": 1.23
    }
   ],
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5386,7 +5386,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "superlig": {
   "kaynak": {
@@ -5406,7 +5406,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-15T20:31:13.501Z"
+  "alindi": "2026-12-15T20:44:09.173Z"
  },
  "tv": {
   "kaynak": {
