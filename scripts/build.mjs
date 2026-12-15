@@ -67,7 +67,7 @@ const tarihYazi = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('tr-TR'
 // ---- eczane sayfaları ----
 const outDir = P('nobetci-eczane/');
 fs.rmSync(outDir, { recursive: true, force: true });
-for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/', 'yemek-tarifleri/']) fs.rmSync(P(d), { recursive: true, force: true });
+for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/', 'yemek-tarifleri/', 'ramazan-imsakiyesi/', 'dini-gunler/', 'resmi-tatiller/']) fs.rmSync(P(d), { recursive: true, force: true });
 
 // Kaynaklar: data/eczane.json (otomatik, oda siteleri) + data/manual.json > eczaneler (elle).
 // Bir il otomatik listede varsa o il için otomatik liste kullanılır; yoksa elle girilen.
@@ -109,6 +109,7 @@ const ilBaglantilari = (il, haric) => [
   haric !== 'akaryakit' && akVar(il.slug) ? `<a href="/akaryakit/${il.slug}/">${esc(il.ad)} akaryakıt fiyatları</a>` : '',
   haric !== 'namaz' && namazVar(il.slug) ? `<a href="/namaz-vakitleri/${il.slug}/">${esc(il.ad)} namaz vakitleri</a>` : '',
   haric !== 'hava' && havaVar(il.slug) ? `<a href="/hava-durumu/${il.slug}/">${esc(il.ad)} hava durumu</a>` : '',
+  haric && fs.existsSync(P('data/imsakiye-2027.json')) ? `<a href="/ramazan-imsakiyesi/${il.slug}/">${esc(il.ad)} imsakiye 2027</a>` : '',
 ].filter(Boolean).join('');
 const ilBaglantiKarti = (il, haric) => { const l = ilBaglantilari(il, haric); return l ? `<section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} için diğer sayfalar</h2><div class="ilce">${l}</div></section>` : ''; };
 // Paylaş: WhatsApp + (destekleyen telefonlarda) sistem paylaşımı + bağlantıyı kopyala
@@ -565,6 +566,127 @@ ${diger.length ? `<section class="card"><h2 class="lbl" style="margin:0">Diğer 
   }
 }
 
+// ---- takvim sayfaları: /ramazan-imsakiyesi/, /ramazan-imsakiyesi/{il}/, /dini-gunler/, /resmi-tatiller/ ----
+// Veri: data/takvim-{yıl}.json (Diyanet + 2429 sayılı Kanun) ve data/imsakiye-{yıl}.json (scripts/make-imsakiye.mjs).
+// İçerik güne bağlı değildir; geri sayım ve "bugün" işareti tarayıcıda hesaplanır, böylece sayfalar her gün değişmez.
+const takvimSayfalari = [];
+const TK = readJSON('data/takvim-2027.json', null), IM = readJSON('data/imsakiye-2027.json', null);
+if (TK) {
+  const yil = TK.yil, R = TK.ramazan;
+  const uzun = t => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const gunAd = t => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'long', timeZone: 'UTC' });
+  const kisa = t => [{ day: 'numeric', month: 'short' }, { weekday: 'short' }].map(o => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' }));
+  const gunKisa = t => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'short', timeZone: 'UTC' });
+  const diyanet = `<a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>`;
+  const takvimLinkleri = haric => `<section class="card"><h2 class="lbl" style="margin:0">${yil} takvimi</h2><div class="ilce">${[['ramazan-imsakiyesi', `${yil} Ramazan imsakiyesi`], ['dini-gunler', `${yil} dini günler ve kandiller`], ['resmi-tatiller', `${yil} resmî tatiller`], ['namaz-vakitleri', 'Bugünün namaz vakitleri']].filter(x => x[0] !== haric).map(([y, a]) => `<a href="/${y}/">${a}</a>`).join('')}</div></section>`;
+  // Listeyi bugüne göre işaretler: geçen günler soluk, sıradaki satır rozetli (data-t = başlangıç, data-s = bitiş)
+  const siradakiBetik = `<script>
+(function () {
+  const b = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date()), el = document.getElementById('sayac');
+  let bulundu = false;
+  document.querySelectorAll('[data-t]').forEach(r => {
+    if (r.dataset.s < b) { r.style.opacity = .5; return; }
+    if (bulundu) return; bulundu = true;
+    const g = Math.round((new Date(r.dataset.t) - new Date(b)) / 864e5);
+    el.textContent = r.dataset.ad + (g > 0 ? ': ' + g + ' gün kaldı' : ': bugün');
+  });
+  if (!bulundu) el.hidden = true;
+})();
+</script>`;
+  const basit = (yol, ad, o) => {
+    sayfaYaz(`${yol}/index.html`, { ...o, crumb: `<a href="/">Ana sayfa</a> › ${esc(ad)}`,
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], [ad, `${SITE_URL}/${yol}/`]])), script: PAYLAS_BETIK + (o.script || '') });
+    takvimSayfalari.push({ yol: `${yol}/`, pr: '0.8' });
+  };
+
+  basit('dini-gunler', `${yil} dini günler`, {
+    baslik: `${yil} Dini Günler ve Kandiller Takvimi: Ramazan, Bayram Ne Zaman?`,
+    aciklama: `${yil} dini günler listesi: Ramazan ${uzun(R.bas)} ${gunAd(R.bas)} başlıyor, Ramazan Bayramı ${uzun(R.bayram)}, Kurban Bayramı 16 Mayıs. Kandiller, arefe ve bayram tarihleri.`,
+    script: siradakiBetik,
+    govde: `<header><h1 class="disp">${yil} dini günler ve kandiller</h1><div class="sub"><span class="badge" id="sayac"></span></div></header>
+<section class="card"><table class="tbl"><thead><tr><th>Dini gün</th><th>Tarih</th><th>Gün</th></tr></thead><tbody>
+${TK.dini.map(([t, a]) => `<tr data-t="${t}" data-s="${t}" data-ad="${esc(a)}"><td>${esc(a)}</td><td>${uzun(t)}</td><td>${gunAd(t)}</td></tr>`).join('\n')}
+</tbody></table><div class="src">Kaynak: ${diyanet} ${yil} dini günler listesi</div></section>
+${paylas(`${yil} dini günler ve kandiller:`, `${SITE_URL}/dini-gunler/`)}
+<section class="card"><h2 class="lbl" style="margin:0">Bilmeniz gerekenler</h2><p class="info">Ramazan ${yil} yılında ${uzun(R.bas)} ${gunAd(R.bas)} günü başlar; ilk sahura bir önceki gece kalkılır. Ramazan ayı 29 gün sürer ve bayramın ilk günü ${uzun(R.bayram)} ${gunAd(R.bayram)} günüdür. Kandiller, tabloda yazan günün akşamında idrak edilir. Miraç Kandili hicri takvim kısa olduğu için ${yil} içinde iki kez gelir.</p></section>
+${takvimLinkleri('dini-gunler')}`,
+  });
+
+  basit('resmi-tatiller', `${yil} resmî tatiller`, {
+    baslik: `${yil} Resmî Tatil Günleri: Bayram Tatilleri Hangi Güne Geliyor?`,
+    aciklama: `${yil} resmî tatiller listesi: Ramazan Bayramı 8–11 Mart, Kurban Bayramı 15–19 Mayıs, 23 Nisan Cuma, 30 Ağustos Pazartesi, 29 Ekim Cuma. Hafta sonuna bitişen tatiller.`,
+    script: siradakiBetik,
+    govde: `<header><h1 class="disp">${yil} resmî tatil günleri</h1><div class="sub"><span class="badge" id="sayac"></span></div></header>
+<section class="card"><table class="tbl"><thead><tr><th>Tatil</th><th>Tarih</th><th>Gün</th></tr></thead><tbody>
+${TK.resmi.map(([b, s, a, sure]) => `<tr data-t="${b}" data-s="${s}" data-ad="${esc(a)}"><td>${esc(a)}<br><small style="color:var(--mute)">${esc(sure)}</small></td><td>${b === s ? uzun(b) : b.slice(0, 7) === s.slice(0, 7) ? `${+b.slice(8)}–${uzun(s)}` : `${uzun(b)} – ${uzun(s)}`}</td><td>${b === s ? gunAd(b) : `${gunKisa(b)} – ${gunKisa(s)}`}</td></tr>`).join('\n')}
+</tbody></table><div class="src">Kaynak: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">2429 sayılı Kanun</a> · Bayram tarihleri: ${diyanet}</div></section>
+${paylas(`${yil} resmî tatil günleri:`, `${SITE_URL}/resmi-tatiller/`)}
+<section class="card"><h2 class="lbl" style="margin:0">Hafta sonuyla birleşen tatiller</h2><p class="info">${yil} yılında yılbaşı (1 Ocak), 23 Nisan ve 29 Ekim Cuma gününe, 30 Ağustos ise Pazartesi gününe geliyor; bunlar hafta sonuyla birleşince üç günlük tatil olur. 29 Ekim'de tatil Perşembe öğleden sonra başlar. 1 Mayıs Cumartesi gününe denk gelir. 19 Mayıs, Kurban Bayramı'nın son günüyle çakışır.</p><p class="info">Ramazan Bayramı tatili Pazartesi 13.00'ten Perşembe akşamına kadardır. Aradaki günlerin kamu çalışanları için idari izin sayılıp sayılmayacağı ayrıca açıklanır; kanundaki tatil süreleri tablodaki gibidir.</p></section>
+${takvimLinkleri('resmi-tatiller')}`,
+  });
+
+  if (IM && IM.gunler.length) {
+    const G = IM.gunler, bas = 'ramazan-imsakiyesi', imIller = iller.filter(il => IM.iller[il.slug]?.length === G.length && IM.iller[il.slug].every(vakitOk));
+    const baslar = `${uzun(G[0])} ${gunAd(G[0])}`;
+    const not = `<section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">Vakitler, Aladhan servisinde Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle il merkezi için hesaplanır; Ramazan ve bayram tarihleri ${diyanet} takvimindendir. Resmî imsakiyeyle bir iki dakikalık fark olabilir, ilçelerde fark birkaç dakikayı bulabilir. Oruca başlarken ve iftarda yerel ezanı esas alın.</p></section>`;
+    for (const il of imIller) {
+      const v = IM.iller[il.slug], yol = `${bas}/${il.slug}/`;
+      const sure = t => { const d = x => +x.slice(0, 2) * 60 + +x.slice(3), f = d(t[4]) - d(t[0]); return `${Math.floor(f / 60)} saat ${f % 60} dakika`; };
+      sayfaYaz(yol + 'index.html', {
+        baslik: `${il.ad} İmsakiye ${yil}: Sahur ve İftar Vakitleri`,
+        aciklama: `${il.ad} Ramazan imsakiyesi ${yil}: ilk gün ${uzun(G[0])}, imsak ${v[0][0]}, iftar ${v[0][4]}. ${G.length} günün sahur ve iftar saatleri, iftara kalan süre, yazdırılabilir tablo.`,
+        crumb: `<a href="/">Ana sayfa</a> › <a href="/${bas}/">Ramazan imsakiyesi</a> › ${esc(il.ad)}`,
+        ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Ramazan imsakiyesi', `${SITE_URL}/${bas}/`], [il.ad, `${SITE_URL}/${yol}`]])),
+        script: PAYLAS_BETIK + `<script>
+(function () {
+  const V = ${JSON.stringify(Object.fromEntries(G.map((g, i) => [g, [v[i][0], v[i][4]]])))}, BAS = '${G[0]}', SON = '${G.at(-1)}';
+  const dk = s => +s.slice(0, 2) * 60 + +s.slice(3), yaz = f => (f >= 60 ? Math.floor(f / 60) + ' sa ' : '') + f % 60 + ' dk';
+  const ciz = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const b = p.year + '-' + p.month + '-' + p.day, n = +p.hour * 60 + +p.minute, el = document.getElementById('sayac');
+    document.querySelectorAll('[data-g]').forEach(r => r.classList.toggle('bugun', r.dataset.g === b));
+    const y = new Date(b + 'T12:00:00Z'); y.setUTCDate(y.getUTCDate() + 1); const yarin = V[y.toISOString().slice(0, 10)], t = V[b];
+    if (t && n < dk(t[0])) el.textContent = 'Sahurun bitmesine ' + yaz(dk(t[0]) - n);
+    else if (t && n < dk(t[1])) el.textContent = 'İftara ' + yaz(dk(t[1]) - n) + ' kaldı';
+    else if (yarin) el.textContent = b < BAS ? 'Ramazan yarın başlıyor · imsak ' + yarin[0] : 'Yarın imsak ' + yarin[0];
+    else if (b < BAS) el.textContent = 'Ramazana ' + Math.round((new Date(BAS) - new Date(b)) / 864e5) + ' gün kaldı';
+    else el.textContent = '${yil} Ramazanı tamamlandı';
+  };
+  ciz(); setInterval(ciz, 30000);
+  document.getElementById('yazdir').onclick = () => window.print();
+})();
+</script>`,
+        govde: `<style>.bugun td{background:var(--okBg);font-weight:700}@media print{body{background:#fff;color:#000}.crumb,.share,.ekran,footer,.badge{display:none!important}.wrap{padding:0;gap:6px}.card{border:0;padding:0}.tbl th,.tbl td{padding:3px 4px;font-size:12px;color:#000}}</style>
+<header><h1 class="disp">${esc(il.ad)} imsakiye ${yil}</h1><div class="sub"><span>${uzun(G[0])} – ${uzun(G.at(-1))}</span><span class="badge" id="sayac"></span></div></header>
+<section class="card ekran"><div class="tiles"><div class="tile"><span>İlk imsak</span><b>${v[0][0]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>İlk iftar</span><b>${v[0][4]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>Son iftar</span><b>${v.at(-1)[4]}</b><small>${uzun(G.at(-1))}</small></div></div></section>
+<section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} sahur ve iftar vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>İftar</th><th>Yatsı</th></tr></thead><tbody>
+${G.map((g, i) => `<tr data-g="${g}"><td style="white-space:nowrap">${esc(kisa(g)[0])}<br><small>${esc(kisa(g)[1])}${g === R.kadir ? ' · Kadir' : ''}</small></td>${v[i].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table><div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a> · buguneoldu.com</div></section>
+<div class="share"><button type="button" id="yazdir">İmsakiyeyi yazdır</button></div>
+${paylas(`${il.ad} imsakiye ${yil}:`, `${SITE_URL}/${yol}`)}
+<section class="card ekran"><h2 class="lbl" style="margin:0">${esc(il.ad)} için Ramazan bilgileri</h2><p class="info">${esc(bulunma(il.ad))} Ramazan'ın ilk günü imsak ${v[0][0]}, iftar ${v[0][4]}; oruç ${sure(v[0])} sürer. Son gün imsak ${v.at(-1)[0]}, iftar ${v.at(-1)[4]}; süre ${sure(v.at(-1))} olur. Kadir Gecesi ${uzun(R.kadir)} ${gunAd(R.kadir)} akşamı, Ramazan Bayramı'nın ilk günü ${uzun(R.bayram)} ${gunAd(R.bayram)}.</p></section>
+<div class="ekran">${ilBaglantiKarti(il, '')}</div>
+<div class="ekran">${takvimLinkleri('')}</div>
+<div class="ekran">${not}</div>`,
+      });
+      takvimSayfalari.push({ yol, pr: '0.7' });
+    }
+    const buyuk = ['istanbul', 'ankara', 'izmir', 'bursa', 'antalya', 'konya', 'adana', 'sanliurfa', 'gaziantep', 'kocaeli'].map(s => imIller.find(x => x.slug === s)).filter(Boolean);
+    basit(bas, 'Ramazan imsakiyesi', {
+      baslik: `Ramazan İmsakiyesi ${yil}: 81 İl Sahur ve İftar Saatleri`,
+      aciklama: `${yil} Ramazan ne zaman? ${baslar} günü başlıyor, bayram ${uzun(R.bayram)} ${gunAd(R.bayram)}. 81 ilin imsakiyesi: sahur ve iftar saatleri, yazdırılabilir tablo.`,
+      script: siradakiBetik,
+      govde: `<header><h1 class="disp">Ramazan imsakiyesi ${yil}</h1><div class="sub"><span>${baslar} başlıyor</span><span class="badge" id="sayac"></span></div></header>
+<section class="card"><table class="tbl"><tbody>${[[R.bas, 'Ramazan başlangıcı'], [R.kadir, 'Kadir Gecesi'], [R.son, 'Arefe, son oruç'], [R.bayram, 'Ramazan Bayramı']].map(([t, a]) => `<tr data-t="${t}" data-s="${t}" data-ad="${a}"><td>${a}</td><td>${uzun(t)}</td><td>${gunAd(t)}</td></tr>`).join('')}</tbody></table><div class="src">Kaynak: ${diyanet}</div></section>
+<section class="card"><h2 class="lbl" style="margin:0">Büyük şehirlerde ilk gün</h2><table class="tbl"><thead><tr><th>İl</th><th>İmsak</th><th>İftar</th></tr></thead><tbody>${buyuk.map(il => `<tr><td><a href="${il.slug}/">${esc(il.ad)}</a></td><td>${IM.iller[il.slug][0][0]}</td><td>${IM.iller[il.slug][0][4]}</td></tr>`).join('')}</tbody></table></section>
+<section class="card"><h2 class="lbl" style="margin:0">İl il imsakiye</h2><div class="ilce">${imIller.map(il => `<a href="${il.slug}/">${esc(il.ad)} imsakiye</a>`).join('')}</div></section>
+${paylas(`${yil} Ramazan imsakiyesi:`, `${SITE_URL}/${bas}/`)}
+${takvimLinkleri(bas)}
+${not}`,
+    });
+  }
+}
+
 // ---- sitemap.xml ----
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
@@ -580,6 +702,7 @@ const urls = [
   ...(trSayfalari.length ? [{ loc: `${SITE_URL}/yemek-tarifleri/`, lastmod: null, freq: 'monthly', pr: '0.6' }] : []),
   ...trSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'monthly', pr: '0.5' })),
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
+  ...takvimSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'weekly', pr: s.pr })),
   ...ilceNmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
   ...ilceHvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
@@ -594,4 +717,4 @@ const eski = fs.existsSync(P('sitemap.xml')) ? fs.readFileSync(P('sitemap.xml'),
 if (eski !== xml) fs.writeFileSync(P('sitemap.xml'), xml);
 
 uyari.forEach(u => console.warn('Uyarı: ' + u));
-console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${ilceNmSayfalari.length} ilçe namaz, ${ilceHvSayfalari.length} ilçe hava, ${trSayfalari.length} tarif sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);
+console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${ilceNmSayfalari.length} ilçe namaz, ${ilceHvSayfalari.length} ilçe hava, ${trSayfalari.length} tarif, ${takvimSayfalari.length} takvim/imsakiye sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);
