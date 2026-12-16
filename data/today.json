@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T14:31:14.183Z",
+ "updatedAt": "2026-12-16T14:43:58.476Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.38
    }
   ],
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 43361,
-  "try": 2223370,
-  "degisim": -4.12,
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "usd": 43507,
+  "try": 2231116,
+  "degisim": -3.23,
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Gazze'de diyaliz hastaları İsrail ablukası nedeniyle hayati tehlikeyle karşı karşıya",
-  "link": "https://www.aa.com.tr/tr/dunya/gazzede-diyaliz-hastalari-israil-ablukasi-nedeniyle-hayati-tehlikeyle-karsi-karsiya/4161581",
-  "zaman": "2026-12-16T14:22:26.000Z",
+  "baslik": "Avrupa ülkeleri Ukrayna için ortak Patriot füze rezervi oluşturmayı planlıyor",
+  "link": "https://www.aa.com.tr/tr/dunya/avrupa-ulkeleri-ukrayna-icin-ortak-patriot-fuze-rezervi-olusturmayi-planliyor/4161612",
+  "zaman": "2026-12-16T14:33:40.000Z",
   "liste": [
+   {
+    "baslik": "Avrupa ülkeleri Ukrayna için ortak Patriot füze rezervi oluşturmayı planlıyor",
+    "link": "https://www.aa.com.tr/tr/dunya/avrupa-ulkeleri-ukrayna-icin-ortak-patriot-fuze-rezervi-olusturmayi-planliyor/4161612",
+    "zaman": "2026-12-16T14:33:40.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Polonya, bölgesel gerilimler karşısında sığınak altyapısını güçlendiriyor",
+    "link": "https://www.aa.com.tr/tr/dunya/polonya-bolgesel-gerilimler-karsisinda-siginak-altyapisini-guclendiriyor/4161598",
+    "zaman": "2026-12-16T14:28:38.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Gazze'de diyaliz hastaları İsrail ablukası nedeniyle hayati tehlikeyle karşı karşıya",
     "link": "https://www.aa.com.tr/tr/dunya/gazzede-diyaliz-hastalari-israil-ablukasi-nedeniyle-hayati-tehlikeyle-karsi-karsiya/4161581",
@@ -2421,22 +2433,10 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Türkiye'nin F-35'leri \"hızlı bir şekilde\" alacak olması İsrail'in gündeminde",
-    "link": "https://www.aa.com.tr/tr/dunya/turkiyenin-f-35leri-hizli-bir-sekilde-alacak-olmasi-israilin-gundeminde-/4161543",
-    "zaman": "2026-12-16T14:16:24.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "Cumhurbaşkanı Erdoğan: Türkiye'yi dışlayan hiçbir politika Avrupa'da başarılı olamaz",
     "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-turkiyeyi-dislayan-hicbir-politika-avrupada-basarili-olamaz-966810.html",
     "zaman": "2026-12-16T14:00:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "Cumhurbaşkanı Erdoğan: Türkiye'nin küresel siyasetteki merkezi konumu bir nevi teyit edilmiş oldu",
-    "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-erdogan-turkiyenin-kuresel-siyasetteki-merkezi-konumu-bir-nevi-teyit-edilmis-oldu/4161405",
-    "zaman": "2026-12-16T13:59:52.000Z",
-    "kaynak": "Anadolu Ajansı"
    },
    {
     "baslik": "Malatya'da 4,7 büyüklüğünde deprem",
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.06
    }
   ],
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5313,7 +5313,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "superlig": {
   "kaynak": {
@@ -5324,7 +5324,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-16T14:31:14.183Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "tv": {
   "kaynak": {
@@ -5365,7 +5365,7 @@
    {
     "kanal": "Kanal D",
     "saat": "20:00",
-    "ad": "Uzak Şehir",
+    "ad": "Susuz Yaz",
     "tur": "",
     "kaynak_url": "https://www.kanald.com.tr/yayin-akisi"
    },
@@ -5378,7 +5378,7 @@
     "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-16"
    }
   ],
-  "alindi": "2026-12-16T11:31:16.250Z"
+  "alindi": "2026-12-16T14:43:58.476Z"
  },
  "market": {
   "tarih": "2026-12-16",
