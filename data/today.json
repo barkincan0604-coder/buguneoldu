@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T12:31:22.201Z",
+ "updatedAt": "2026-12-16T12:43:45.772Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.38
    }
   ],
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 44160,
-  "try": 2264428,
-  "degisim": -3,
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "usd": 44188,
+  "try": 2266612,
+  "degisim": -3.55,
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Anadolu insanlığın 2,5 milyon yıllık beslenme tarihine ışık tutuyor",
-  "link": "https://www.aa.com.tr/tr/kultur/anadolu-insanligin-2-5-milyon-yillik-beslenme-tarihine-isik-tutuyor/4161257",
-  "zaman": "2026-12-16T12:17:51.000Z",
+  "baslik": "TCMB Başkanı Karahan, Bankalar Birliği Yönetim Kurulu üyeleriyle bir araya geldi",
+  "link": "https://www.aa.com.tr/tr/ekonomi/tcmb-baskani-karahan-bankalar-birligi-yonetim-kurulu-uyeleriyle-bir-araya-geldi/4161277",
+  "zaman": "2026-12-16T12:36:08.000Z",
   "liste": [
+   {
+    "baslik": "TCMB Başkanı Karahan, Bankalar Birliği Yönetim Kurulu üyeleriyle bir araya geldi",
+    "link": "https://www.aa.com.tr/tr/ekonomi/tcmb-baskani-karahan-bankalar-birligi-yonetim-kurulu-uyeleriyle-bir-araya-geldi/4161277",
+    "zaman": "2026-12-16T12:36:08.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Türkiye'den iki arkeolojik keşif dünyanın en dikkat çekici 10 bulgusu arasında",
+    "link": "https://www.aa.com.tr/tr/kultur/turkiyeden-iki-arkeolojik-kesif-dunyanin-en-dikkat-cekici-10-bulgusu-arasinda/4161262",
+    "zaman": "2026-12-16T12:22:24.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Anadolu insanlığın 2,5 milyon yıllık beslenme tarihine ışık tutuyor",
     "link": "https://www.aa.com.tr/tr/kultur/anadolu-insanligin-2-5-milyon-yillik-beslenme-tarihine-isik-tutuyor/4161257",
@@ -2418,18 +2430,6 @@
     "baslik": "Avrupa Demokrat Partisinden İsrail bağlantılı dinleme skandalı için AB'ye \"harekete geçme\" çağrısı",
     "link": "https://www.aa.com.tr/tr/dunya/avrupa-demokrat-partisinden-israil-baglantili-dinleme-skandali-icin-abye-harekete-gecme-cagrisi/4161255",
     "zaman": "2026-12-16T12:15:33.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Güney Afrika, G20’den dışlanmasını İsrail’e karşı açtığı soykırım davasıyla ilişkilendirdi",
-    "link": "https://www.aa.com.tr/tr/dunya/guney-afrika-g20-den-dislanmasini-israil-e-karsi-actigi-soykirim-davasiyla-iliskilendirdi/4161238",
-    "zaman": "2026-12-16T11:59:56.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İran Cumhurbaşkanı Pezeşkiyan’dan \"ABD görüşmelere hazır\" açıklaması",
-    "link": "https://www.aa.com.tr/tr/dunya/iran-cumhurbaskani-pezeskiyan-dan-abd-gorusmelere-hazir-aciklamasi/4161233",
-    "zaman": "2026-12-16T11:54:54.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.03
    }
   ],
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5313,7 +5313,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "superlig": {
   "kaynak": {
@@ -5324,7 +5324,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-16T12:31:22.201Z"
+  "alindi": "2026-12-16T12:43:45.772Z"
  },
  "tv": {
   "kaynak": {
