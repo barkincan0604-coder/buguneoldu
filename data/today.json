@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:31:14.735Z",
+ "updatedAt": "2026-12-16T10:42:45.638Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.41
    }
   ],
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 43756,
-  "try": 2243321,
-  "degisim": -3.27,
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "usd": 43694,
+  "try": 2240828,
+  "degisim": -3.68,
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Gazze'nin acılarını dünyaya duyuran şehit gazeteci Meryem Ebu Dekka'nın yaşamı roman oldu",
-  "link": "https://www.aa.com.tr/tr/kultur/gazzenin-acilarini-dunyaya-duyuran-sehit-gazeteci-meryem-ebu-dekkanin-yasami-roman-oldu-/4161114",
-  "zaman": "2026-12-16T10:28:02.000Z",
+  "baslik": "Kremlin Sözcüsü Dmitriy Peskov: Avrupa ülkelerinin istihbarat servisleri, Rusya'ya karşı faaliyet yürütüyor",
+  "link": "https://www.aa.com.tr/tr/dunya/kremlin-sozcusu-dmitriy-peskov-avrupa-ulkelerinin-istihbarat-servisleri-rusyaya-karsi-faaliyet-yurutuyor/4161122",
+  "zaman": "2026-12-16T10:32:49.000Z",
   "liste": [
+   {
+    "baslik": "Kremlin Sözcüsü Dmitriy Peskov: Avrupa ülkelerinin istihbarat servisleri, Rusya'ya karşı faaliyet yürütüyor",
+    "link": "https://www.aa.com.tr/tr/dunya/kremlin-sozcusu-dmitriy-peskov-avrupa-ulkelerinin-istihbarat-servisleri-rusyaya-karsi-faaliyet-yurutuyor/4161122",
+    "zaman": "2026-12-16T10:32:49.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Sağlık Bakanlığı 38 bin personel alımı yapacak",
+    "link": "https://www.aa.com.tr/tr/gundem/saglik-bakanligi-38-bin-personel-alimi-yapacak-/4161120",
+    "zaman": "2026-12-16T10:32:17.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Gazze'nin acılarını dünyaya duyuran şehit gazeteci Meryem Ebu Dekka'nın yaşamı roman oldu",
     "link": "https://www.aa.com.tr/tr/kultur/gazzenin-acilarini-dunyaya-duyuran-sehit-gazeteci-meryem-ebu-dekkanin-yasami-roman-oldu-/4161114",
@@ -2421,21 +2433,15 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Sudan'da iç savaş, kuraklık ve yardımların azalması çocukları açlığa sürüklüyor",
-    "link": "https://www.aa.com.tr/tr/dunya/sudanda-ic-savas-kuraklik-ve-yardimlarin-azalmasi-cocuklari-acliga-surukluyor/4161096",
-    "zaman": "2026-12-16T10:16:38.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Avro Bölgesi'nde özel sektör büyümesi aralıkta hız kesti",
-    "link": "https://www.aa.com.tr/tr/ekonomi/avro-bolgesinde-ozel-sektor-buyumesi-aralikta-hiz-kesti/4161087",
-    "zaman": "2026-12-16T10:09:50.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "Sağlık Bakanlığına 38 bin personel alınacak",
     "link": "https://www.trthaber.com/haber/saglik/saglik-bakanligina-38-bin-personel-alinacak-966774.html",
     "zaman": "2026-12-16T10:01:00.000Z",
+    "kaynak": "TRT Haber"
+   },
+   {
+    "baslik": "Mavi Vatana stratejik kalkan: SİPER 1D atışı neden önemli?",
+    "link": "https://www.trthaber.com/haber/gundem/mavi-vatana-stratejik-kalkan-siper-1-d-atisi-neden-onemli-966770.html",
+    "zaman": "2026-12-16T10:00:00.000Z",
     "kaynak": "TRT Haber"
    },
    {
@@ -2443,15 +2449,9 @@
     "link": "https://www.trthaber.com/haber/cevre/istanbulda-hava-kirliligi-azaldi-iste-en-temiz-ve-en-kirli-ilceler-966762.html",
     "zaman": "2026-12-16T08:41:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "Fahiş fiyat ve stokçuluğun cezası 27,7 milyon liraya çıkıyor",
-    "link": "https://www.trthaber.com/haber/gundem/fahis-fiyat-ve-stokculugun-cezasi-277-milyon-liraya-cikiyor-966754.html",
-    "zaman": "2026-12-16T08:17:00.000Z",
-    "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.19
    }
   ],
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5313,7 +5313,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "superlig": {
   "kaynak": {
@@ -5324,7 +5324,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-16T10:31:14.735Z"
+  "alindi": "2026-12-16T10:42:45.638Z"
  },
  "tv": {
   "kaynak": {
