@@ -93,7 +93,7 @@ footer a{color:inherit}
 <div class="sub"><span id="gun">16 Aralık Çarşamba</span><span class="badge" id="sonraki"></span></div></header>
 <section class="card"><div class="tiles" id="vakit"><div class="tile"><span>İmsak</span><b>06:19</b></div><div class="tile"><span>Güneş</span><b>07:47</b></div><div class="tile"><span>Öğle</span><b>12:44</b></div><div class="tile"><span>İkindi</span><b>15:11</b></div><div class="tile"><span>Akşam</span><b>17:32</b></div><div class="tile"><span>Yatsı</span><b>18:54</b></div></div>
 <div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a></div></section>
-
+<section class="card"><h2 class="lbl" style="margin:0">Yarın (17 Aralık Perşembe)</h2><table class="tbl"><thead><tr><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody><tr><td>06:20</td><td>07:48</td><td>12:45</td><td>15:11</td><td>17:32</td><td>18:55</td></tr></tbody></table></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=Aksaray%20namaz%20vakitleri%20bug%C3%BCn%3A%20https%3A%2F%2Fbuguneoldu.com%2Fnamaz-vakitleri%2Faksaray%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/namaz-vakitleri/aksaray/" data-metin="Aksaray namaz vakitleri bugün:" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/namaz-vakitleri/aksaray/">Bağlantıyı kopyala</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">Aksaray ilçeleri: namaz vakitleri</h2><div class="ilce"><a href="/namaz-vakitleri/aksaray/agacoren/">Ağaçören</a><a href="/namaz-vakitleri/aksaray/eskil/">Eskil</a><a href="/namaz-vakitleri/aksaray/gulagac/">Gülağaç</a><a href="/namaz-vakitleri/aksaray/guzelyurt/">Güzelyurt</a><a href="/namaz-vakitleri/aksaray/merkez/">Merkez</a><a href="/namaz-vakitleri/aksaray/ortakoy/">Ortaköy</a><a href="/namaz-vakitleri/aksaray/sariyahsi/">Sarıyahşi</a><a href="/namaz-vakitleri/aksaray/sultanhani/">Sultanhanı</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Aksaray için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/aksaray/">Aksaray nöbetçi eczaneler</a><a href="/akaryakit/aksaray/">Aksaray akaryakıt fiyatları</a><a href="/hava-durumu/aksaray/">Aksaray hava durumu</a><a href="/ramazan-imsakiyesi/aksaray/">Aksaray imsakiye 2027</a></div></section>
@@ -105,7 +105,7 @@ document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) {
 document.querySelectorAll('[data-kopyala]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.dataset.kopyala).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Bağlantıyı kopyala', 2000); }));
 </script><script>
 (function () {
-  const V = {"2026-12-16":["06:19","07:47","12:44","15:11","17:32","18:54"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+  const V = {"2026-12-16":["06:19","07:47","12:44","15:11","17:32","18:54"],"2026-12-17":["06:20","07:48","12:45","15:11","17:32","18:55"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
   const ciz = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
     const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
