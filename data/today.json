@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T14:31:11.490Z",
+ "updatedAt": "2026-12-17T14:41:46.462Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.05
    }
   ],
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45206,
-  "try": 2319207,
-  "degisim": 4.23,
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "usd": 45226,
+  "try": 2320409,
+  "degisim": 4,
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,23 @@
     ]
    }
   },
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "İsrail'de Filistinli annelerin öldürülmesini savunan eski bakan, Savunma Bakanlığı Genel Müdürü olarak atandı",
-  "link": "https://www.aa.com.tr/tr/dunya/israilde-filistinli-annelerin-oldurulmesini-savunan-eski-bakan-savunma-bakanligi-genel-muduru-olarak-atandi/4162911",
-  "zaman": "2026-12-17T14:28:55.000Z",
+  "baslik": "Arnavutköy'de 167 yetim aile için inşa edilecek Kardeş Aile Sosyal Konut Projesi'nin temeli atıldı",
+  "link": "https://www.aa.com.tr/tr/gundem/arnavutkoyde-167-yetim-aile-icin-insa-edilecek-kardes-aile-sosyal-konut-projesinin-temeli-atildi/4162918",
+  "zaman": "2026-12-17T14:32:03.000Z",
   "liste": [
+   {
+    "baslik": "Arnavutköy'de 167 yetim aile için inşa edilecek Kardeş Aile Sosyal Konut Projesi'nin temeli atıldı",
+    "link": "https://www.aa.com.tr/tr/gundem/arnavutkoyde-167-yetim-aile-icin-insa-edilecek-kardes-aile-sosyal-konut-projesinin-temeli-atildi/4162918",
+    "zaman": "2026-12-17T14:32:03.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "İsrail'de Filistinli annelerin öldürülmesini savunan eski bakan, Savunma Bakanlığı Genel Müdürü olarak atandı",
     "link": "https://www.aa.com.tr/tr/dunya/israilde-filistinli-annelerin-oldurulmesini-savunan-eski-bakan-savunma-bakanligi-genel-muduru-olarak-atandi/4162911",
@@ -2424,12 +2430,6 @@
     "baslik": "Cumhurbaşkanı Yardımcısı Yılmaz, ASO Başkanı Ardıç'ı kabul etti",
     "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-yardimcisi-yilmaz-aso-baskani-ardici-kabul-etti/4162881",
     "zaman": "2026-12-17T14:11:46.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Rapor: Fransa'daki gösterilerde polis şiddeti vakalarının neredeyse yarısı lise öğrencileriyle ilgili",
-    "link": "https://www.aa.com.tr/tr/dunya/rapor-fransadaki-gosterilerde-polis-siddeti-vakalarinin-neredeyse-yarisi-lise-ogrencileriyle-ilgili/4162869",
-    "zaman": "2026-12-17T14:04:53.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.07
    }
   ],
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
     "durum": ""
    }
   ],
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "superlig": {
   "kaynak": {
@@ -5292,7 +5292,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-17T14:31:11.490Z"
+  "alindi": "2026-12-17T14:41:46.462Z"
  },
  "tv": {
   "kaynak": {
