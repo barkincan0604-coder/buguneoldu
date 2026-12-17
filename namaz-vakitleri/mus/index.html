@@ -93,7 +93,7 @@ footer a{color:inherit}
 <div class="sub"><span id="gun">17 Aralık Perşembe</span><span class="badge" id="sonraki"></span></div></header>
 <section class="card"><div class="tiles" id="vakit"><div class="tile"><span>İmsak</span><b>05:50</b></div><div class="tile"><span>Güneş</span><b>07:19</b></div><div class="tile"><span>Öğle</span><b>12:15</b></div><div class="tile"><span>İkindi</span><b>14:40</b></div><div class="tile"><span>Akşam</span><b>17:01</b></div><div class="tile"><span>Yatsı</span><b>18:24</b></div></div>
 <div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a></div></section>
-
+<section class="card"><h2 class="lbl" style="margin:0">Yarın (18 Aralık Cuma)</h2><table class="tbl"><thead><tr><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody><tr><td>05:51</td><td>07:20</td><td>12:16</td><td>14:41</td><td>17:01</td><td>18:25</td></tr></tbody></table></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=Mu%C5%9F%20namaz%20vakitleri%20bug%C3%BCn%3A%20https%3A%2F%2Fbuguneoldu.com%2Fnamaz-vakitleri%2Fmus%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/namaz-vakitleri/mus/" data-metin="Muş namaz vakitleri bugün:" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/namaz-vakitleri/mus/">Bağlantıyı kopyala</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">Muş ilçeleri: namaz vakitleri</h2><div class="ilce"><a href="/namaz-vakitleri/mus/bulanik/">Bulanık</a><a href="/namaz-vakitleri/mus/haskoy/">Hasköy</a><a href="/namaz-vakitleri/mus/korkut/">Korkut</a><a href="/namaz-vakitleri/mus/malazgirt/">Malazgirt</a><a href="/namaz-vakitleri/mus/merkez/">Merkez</a><a href="/namaz-vakitleri/mus/varto/">Varto</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Muş için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/mus/">Muş nöbetçi eczaneler</a><a href="/akaryakit/mus/">Muş akaryakıt fiyatları</a><a href="/hava-durumu/mus/">Muş hava durumu</a><a href="/ramazan-imsakiyesi/mus/">Muş imsakiye 2027</a></div></section>
@@ -105,7 +105,7 @@ document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) {
 document.querySelectorAll('[data-kopyala]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.dataset.kopyala).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Bağlantıyı kopyala', 2000); }));
 </script><script>
 (function () {
-  const V = {"2026-12-17":["05:50","07:19","12:15","14:40","17:01","18:24"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+  const V = {"2026-12-17":["05:50","07:19","12:15","14:40","17:01","18:24"],"2026-12-18":["05:51","07:20","12:16","14:41","17:01","18:25"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
   const ciz = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
     const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
