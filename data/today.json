@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T19:01:10.924Z",
+ "updatedAt": "2026-12-17T19:16:11.569Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46174,
-  "try": 2369716,
-  "degisim": 6.52,
-  "alindi": "2026-12-17T19:01:10.924Z"
+  "usd": 46143,
+  "try": 2367197,
+  "degisim": 6,
+  "alindi": "2026-12-17T19:16:11.569Z"
  },
  "hava": {
   "kaynak": {
@@ -2404,10 +2404,22 @@
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Putin, NATO'nun tehdit oluşturduğu bölgelere asker konuşlandıracaklarını söyledi",
-  "link": "https://www.aa.com.tr/tr/dunya/putin-natonun-tehdit-olusturdugu-bolgelere-asker-konuslandiracaklarini-soyledi/4163147",
-  "zaman": "2026-12-17T18:55:26.000Z",
+  "baslik": "ABD Ticaret Bakanı Lutnick, Nvidia çiplerinin Çin'e yönlendirilmesiyle ilgili Senatoda ifade verdi",
+  "link": "https://www.aa.com.tr/tr/ekonomi/abd-ticaret-bakani-lutnick-nvidia-ciplerinin-cine-yonlendirilmesiyle-ilgili-senatoda-ifade-verdi/4163157",
+  "zaman": "2026-12-17T19:10:18.000Z",
   "liste": [
+   {
+    "baslik": "ABD Ticaret Bakanı Lutnick, Nvidia çiplerinin Çin'e yönlendirilmesiyle ilgili Senatoda ifade verdi",
+    "link": "https://www.aa.com.tr/tr/ekonomi/abd-ticaret-bakani-lutnick-nvidia-ciplerinin-cine-yonlendirilmesiyle-ilgili-senatoda-ifade-verdi/4163157",
+    "zaman": "2026-12-17T19:10:18.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "BM'den \"Batı Şeria'da koşulların kötüleştiği, Gazze'de insani acıların devam ettiği\" uyarısı",
+    "link": "https://www.aa.com.tr/tr/dunya/bmden-bati-seriada-kosullarin-kotulestigi-gazzede-insani-acilarin-devam-ettigi-uyarisi/4163150",
+    "zaman": "2026-12-17T18:59:55.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Putin, NATO'nun tehdit oluşturduğu bölgelere asker konuşlandıracaklarını söyledi",
     "link": "https://www.aa.com.tr/tr/dunya/putin-natonun-tehdit-olusturdugu-bolgelere-asker-konuslandiracaklarini-soyledi/4163147",
@@ -2418,18 +2430,6 @@
     "baslik": "İsrail Savunma Bakanı, CENTCOM Komutanı ile İran'a muhtemel ortak saldırıları ele aldı",
     "link": "https://www.aa.com.tr/tr/dunya/israil-savunma-bakani-centcom-komutani-ile-irana-muhtemel-ortak-saldirilari-ele-aldi/4163145",
     "zaman": "2026-12-17T18:51:03.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İran ordusu: Hürmüz Boğazı'nda mayına çarpan bir gemi alev aldı",
-    "link": "https://www.aa.com.tr/tr/dunya/iran-ordusu-hurmuz-bogazinda-mayina-carpan-bir-gemi-alev-aldi/4163125",
-    "zaman": "2026-12-17T18:11:32.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "ABD'nin Birleşmiş Milletler Daimi Temsilci Yardımcısı Tammy Bruce görevinden ayrıldı",
-    "link": "https://www.aa.com.tr/tr/dunya/abdnin-birlesmis-milletler-daimi-temsilci-yardimcisi-tammy-bruce-gorevinden-ayrildi/4163115",
-    "zaman": "2026-12-17T18:00:49.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-17T19:01:10.924Z"
+  "alindi": "2026-12-17T19:16:11.569Z"
  },
  "namaz": {
   "kaynak": {
@@ -3938,22 +3938,22 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-17 22:00:02",
+  "zaman": "2026-12-17 22:15:03",
   "satirlar": [
    {
     "kod": "gram-altin",
     "ad": "Gram altın",
-    "deger": 6118.03,
-    "degisim": 1.44
+    "deger": 6120.36,
+    "degisim": 1.47
    },
    {
     "kod": "ceyrek-altin",
     "ad": "Çeyrek altın",
-    "deger": 10126,
-    "degisim": 1.17
+    "deger": 10130,
+    "degisim": 1.21
    }
   ],
-  "alindi": "2026-12-17T19:01:10.924Z"
+  "alindi": "2026-12-17T19:16:11.569Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
     "durum": ""
    }
   ],
-  "alindi": "2026-12-17T19:01:10.924Z"
+  "alindi": "2026-12-17T19:16:11.569Z"
  },
  "superlig": {
   "kaynak": {
@@ -5292,7 +5292,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-17T19:01:10.924Z"
+  "alindi": "2026-12-17T19:16:11.569Z"
  },
  "tv": {
   "kaynak": {
