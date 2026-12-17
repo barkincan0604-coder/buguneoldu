@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T10:31:15.187Z",
+ "updatedAt": "2026-12-17T10:37:08.527Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.38
    }
   ],
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45227,
-  "try": 2320719,
-  "degisim": 3.46,
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "usd": 45526,
+  "try": 2335618,
+  "degisim": 4.3,
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "\"Dune: Çöl Gezegeni Bölüm Üç\" yarın vizyona giriyor",
-  "link": "https://www.aa.com.tr/tr/kultur/dune-col-gezegeni-bolum-uc-yarin-vizyona-giriyor/4162538",
-  "zaman": "2026-12-17T10:19:50.000Z",
+  "baslik": "İstanbul Havalimanı günlük ortalama 1318 uçuşla Avrupa'nın en yoğun havalimanı",
+  "link": "https://www.aa.com.tr/tr/ekonomi/istanbul-havalimani-gunluk-ortalama-1318-ucusla-avrupanin-en-yogun-havalimani/4162569",
+  "zaman": "2026-12-17T10:34:45.000Z",
   "liste": [
+   {
+    "baslik": "İstanbul Havalimanı günlük ortalama 1318 uçuşla Avrupa'nın en yoğun havalimanı",
+    "link": "https://www.aa.com.tr/tr/ekonomi/istanbul-havalimani-gunluk-ortalama-1318-ucusla-avrupanin-en-yogun-havalimani/4162569",
+    "zaman": "2026-12-17T10:34:45.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Microsoft 365'te erişim ve oturum açma sorunu yaşanıyor",
+    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/microsoft-365te-erisim-ve-oturum-acma-sorunu-yasaniyor/4162566",
+    "zaman": "2026-12-17T10:31:22.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "\"Dune: Çöl Gezegeni Bölüm Üç\" yarın vizyona giriyor",
     "link": "https://www.aa.com.tr/tr/kultur/dune-col-gezegeni-bolum-uc-yarin-vizyona-giriyor/4162538",
@@ -2421,16 +2433,10 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Guardiola, Filistin spor kulübü Lajee Celtic'in formasını giyerek tanıtımına destek verdi",
-    "link": "https://www.aa.com.tr/tr/spor/guardiola-filistin-spor-kulubu-lajee-celticin-formasini-giyerek-tanitimina-destek-verdi/4162513",
-    "zaman": "2026-12-17T10:06:18.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Sarp yamaçtaki zeytinliğe 200 metrelik teleferik hattıyla ulaşıyor",
-    "link": "https://www.aa.com.tr/tr/gundem/sarp-yamactaki-zeytinlige-200-metrelik-teleferik-hattiyla-ulasiyor/4162511",
-    "zaman": "2026-12-17T10:05:35.000Z",
-    "kaynak": "Anadolu Ajansı"
+    "baslik": "Taksilerde yeni dönem: Mali cihaz ve yeni vergi sistemi",
+    "link": "https://www.trthaber.com/haber/turkiye/taksilerde-yeni-donem-mali-cihaz-ve-yeni-vergi-sistemi-966930.html",
+    "zaman": "2026-12-17T09:27:00.000Z",
+    "kaynak": "TRT Haber"
    },
    {
     "baslik": "MSB: F35'lerin teslimat takvimi süreç ve tedarik görüşmeleri neticesinde şekillenecek",
@@ -2439,19 +2445,13 @@
     "kaynak": "TRT Haber"
    },
    {
-    "baslik": "Eşinin kalbi durdu, 112 doktorunun talimatlarıyla hayata döndürdü",
-    "link": "https://www.trthaber.com/haber/saglik/esinin-kalbi-durdu-112-doktorunun-talimatlariyla-hayata-dondurdu-966906.html",
-    "zaman": "2026-12-17T08:09:00.000Z",
-    "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "Türkiye'de çevre korumaya 604 milyar lira harcandı",
-    "link": "https://www.trthaber.com/haber/cevre/turkiyede-cevre-korumaya-604-milyar-lira-harcandi-966894.html",
-    "zaman": "2026-12-17T07:17:00.000Z",
+    "baslik": "Gece en düşük hava sıcaklığı Bolu'da ölçüldü",
+    "link": "https://www.trthaber.com/haber/turkiye/gece-en-dusuk-hava-sicakligi-boluda-olculdu-966924.html",
+    "zaman": "2026-12-17T08:56:00.000Z",
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": 0.16
    }
   ],
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
     "durum": ""
    }
   ],
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "superlig": {
   "kaynak": {
@@ -5292,7 +5292,7 @@
   "hafta": 16,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-17T10:31:15.187Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "tv": {
   "kaynak": {
@@ -5346,7 +5346,7 @@
     "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-17"
    }
   ],
-  "alindi": "2026-12-17T07:31:22.163Z"
+  "alindi": "2026-12-17T10:37:08.527Z"
  },
  "market": {
   "tarih": "2026-12-17",
