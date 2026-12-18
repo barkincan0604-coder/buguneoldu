@@ -456,6 +456,7 @@ ${ilceKarti(il, 'namaz', ilce.slug)}
       const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true);
       const yol = `hava-durumu/${il.slug}/${ilce.slug}/`;
       sayfaYaz(yol + 'index.html', {
+        noindex: true,
         baslik: `${ad} Hava Durumu Bugün (${il.ad}) ve ${gunler.length} Günlük Tahmin · Bugün Ne Oldu`,
         aciklama: `${tam} hava durumu: ${derece(w.t)}${durum ? ', ' + durum.toLocaleLowerCase('tr') : ''}. Bugün en yüksek ${derece(bu.max)}, en düşük ${derece(bu.min)}${typeof bu.yagis === 'number' ? `, yağış ihtimali %${bu.yagis}` : ''}. ${gunler.length} günlük tahmin.`,
         crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › <a href="/hava-durumu/${il.slug}/">${esc(il.ad)}</a> › ${esc(ad)}`,
@@ -687,6 +688,40 @@ ${not}`,
   }
 }
 
+// ---- /bugun-ne-gunu/: "bugün günlerden ne, bugün ayın kaçı" ----
+let bugunSayfasi = false;
+if (TK) {
+  const D = t => new Date(t + 'T12:00:00Z'), bicim = (t, o) => D(t).toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' });
+  const tam = t => bicim(t, { day: 'numeric', month: 'long', year: 'numeric' }), gunAd = t => bicim(t, { weekday: 'long' });
+  const ekle = (t, n) => { const d = D(t); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const hicri = t => new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(D(t)).replace(/ ?\b(Hicri|AH)\b ?/i, '').trim().replace(/^0/, '');
+  const yil = +today.slice(0, 4), gunNo = Math.round((D(today) - D(`${yil}-01-01`)) / 864e5) + 1, toplam = Math.round((D(`${yil + 1}-01-01`) - D(`${yil}-01-01`)) / 864e5);
+  // ISO hafta numarası
+  const per = D(today); per.setUTCDate(per.getUTCDate() + 4 - (per.getUTCDay() || 7)); const hafta = Math.ceil(((per - Date.UTC(per.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+  const gelen = [...TK.dini, ...TK.resmi.filter(x => !/Ramazan|Kurban/.test(x[2])).map(x => [x[0], x[2]])].filter(x => x[0] >= today && !/[234]\. gün/.test(x[1])).sort((a, b) => a[0].localeCompare(b[0])).slice(0, 8);
+  const kalan = t => { const n = Math.round((D(t) - D(today)) / 864e5); return n ? `${n} gün` : 'bugün'; };
+  const th = T.tarihte?.tarih === today ? T.tarihte : null;
+  sayfaYaz('bugun-ne-gunu/index.html', {
+    baslik: `Bugün Günlerden Ne? ${tam(today)} ${gunAd(today)}`,
+    aciklama: `Bugün günlerden ${gunAd(today)}, ayın ${+today.slice(8)}'${{ 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' }[+today.slice(8) % 10] || { 10: 'u', 20: 'si', 30: 'u' }[+today.slice(8)]}. Hicri ${hicri(today)}. Yılın ${gunNo}. günü, ${hafta}. hafta. Sıradaki özel gün: ${gelen[0] ? `${gelen[0][1]}, ${kalan(gelen[0][0])}` : ''}.`,
+    crumb: '<a href="/">Ana sayfa</a> › Bugün günlerden ne?',
+    ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Bugün günlerden ne?', `${SITE_URL}/bugun-ne-gunu/`]])),
+    script: PAYLAS_BETIK + `<script>
+// Gece yarısından sonra yeni sayfa gelene kadar tarih tarayıcıda düzeltilir
+(function () { const o = {timeZone: 'Europe/Istanbul'}, n = new Date(); if (new Intl.DateTimeFormat('en-CA', o).format(n) === '${today}') return;
+  document.getElementById('bg').textContent = 'Bugün ' + n.toLocaleDateString('tr-TR', {...o, weekday: 'long'}); document.getElementById('bt').textContent = n.toLocaleDateString('tr-TR', {...o, day: 'numeric', month: 'long', year: 'numeric'});
+  document.querySelectorAll('.gunluk').forEach(x => x.hidden = true); })();
+</script>`,
+    govde: `<header><h1 class="disp" id="bg">Bugün ${gunAd(today)}</h1><div class="sub"><span id="bt">${tam(today)}</span></div></header>
+<section class="card gunluk"><div class="tiles"><div class="tile"><span>Yılın günü</span><b>${gunNo}</b><small>yıl sonuna ${toplam - gunNo} gün</small></div><div class="tile"><span>Hafta</span><b>${hafta}</b><small>yılın haftası</small></div><div class="tile"><span>Ay</span><b>${+today.slice(5, 7)}</b><small>${bicim(today, { month: 'long' })}</small></div></div><p class="info">Hicri takvime göre bugün <b>${hicri(today)}</b>. Dün ${tam(ekle(today, -1))} ${gunAd(ekle(today, -1))}, yarın ${tam(ekle(today, 1))} ${gunAd(ekle(today, 1))}.</p></section>
+${gelen.length ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Hangi özel güne kaç gün var?</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${gelen.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${bicim(t, { day: 'numeric', month: 'short', weekday: 'short' })}</td><td>${kalan(t)}</td></tr>`).join('')}</tbody></table><div class="src">Dini günler: <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a></div></section>` : ''}
+${th ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Tarihte bugün: ${esc(str(th.yil))}</h2><p class="info">${esc(th.metin)}</p><div class="src">Kaynak: <a href="${esc(th.kaynak.url)}" rel="noopener">${esc(th.kaynak.ad)}</a> (${esc(th.kaynak.not)})</div></section>` : ''}
+${paylas('Bugün günlerden ne?', `${SITE_URL}/bugun-ne-gunu/`)}
+<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a></div></section>`,
+  });
+  bugunSayfasi = true;
+}
+
 // ---- sitemap.xml ----
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
@@ -704,7 +739,8 @@ const urls = [
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
   ...takvimSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'weekly', pr: s.pr })),
   ...ilceNmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
-  ...ilceHvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
+  // İlçe hava sayfaları bilerek yok (noindex): yeni sitede Google'ın tarama payı eczane, namaz ve imsakiyeye kalsın (18.12.2026)
+  ...(bugunSayfasi ? [{ loc: `${SITE_URL}/bugun-ne-gunu/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
