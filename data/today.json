@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T12:01:16.698Z",
+ "updatedAt": "2026-12-18T12:10:10.602Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.05
    }
   ],
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 44478,
-  "try": 2286696,
+  "usd": 44447,
+  "try": 2285051,
   "degisim": -2.69,
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "OYAK Genel Müdürü Yalçıntaş'tan \"Made in Europe\"a karşı \"Made in Türkiye\" çağrısı",
-  "link": "https://www.aa.com.tr/tr/ekonomi/oyak-genel-muduru-yalcintastan-made-in-europea-karsi-made-in-turkiye-cagrisi/4163751",
-  "zaman": "2026-12-18T11:58:39.000Z",
+  "baslik": "Lübnan Cumhurbaşkanı: \"UNIFIL'in misyonu bitmeden Lübnan’da çok uluslu bir güç oluşturulmasını umuyoruz\"",
+  "link": "https://www.aa.com.tr/tr/dunya/lubnan-cumhurbaskani-unifilin-misyonu-bitmeden-lubnan-da-cok-uluslu-bir-guc-olusturulmasini-umuyoruz/4163761",
+  "zaman": "2026-12-18T12:07:03.000Z",
   "liste": [
+   {
+    "baslik": "Lübnan Cumhurbaşkanı: \"UNIFIL'in misyonu bitmeden Lübnan’da çok uluslu bir güç oluşturulmasını umuyoruz\"",
+    "link": "https://www.aa.com.tr/tr/dunya/lubnan-cumhurbaskani-unifilin-misyonu-bitmeden-lubnan-da-cok-uluslu-bir-guc-olusturulmasini-umuyoruz/4163761",
+    "zaman": "2026-12-18T12:07:03.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İsrail Başbakanı Eisenkot, ABD ziyareti öncesi Gazze konusunda ordudan brifing aldı",
+    "link": "https://www.aa.com.tr/tr/dunya/israil-basbakani-eisenkot-abd-ziyareti-oncesi-gazze-konusunda-ordudan-brifing-aldi/4163760",
+    "zaman": "2026-12-18T12:06:16.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "OYAK Genel Müdürü Yalçıntaş'tan \"Made in Europe\"a karşı \"Made in Türkiye\" çağrısı",
     "link": "https://www.aa.com.tr/tr/ekonomi/oyak-genel-muduru-yalcintastan-made-in-europea-karsi-made-in-turkiye-cagrisi/4163751",
@@ -2418,18 +2430,6 @@
     "baslik": "İran, Basra Körfezi'nde gemiden gemiye petrol aktarımı yapan tankerlerin daha sıkı takip edileceğini açıkladı",
     "link": "https://www.aa.com.tr/tr/dunya/iran-basra-korfezinde-gemiden-gemiye-petrol-aktarimi-yapan-tankerlerin-daha-siki-takip-edilecegini-acikladi/4163739",
     "zaman": "2026-12-18T11:48:48.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Soğuk hava nedeniyle Mogan Gölü'nün kıyı kesimleri buz tuttu",
-    "link": "https://www.aa.com.tr/tr/gundem/soguk-hava-nedeniyle-mogan-golunun-kiyi-kesimleri-buz-tuttu/4163736",
-    "zaman": "2026-12-18T11:46:52.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Pasifik Eurasia, MCM'nin Türkiye'deki tek iş ortağı oldu",
-    "link": "https://www.aa.com.tr/tr/ekonomi/pasifik-eurasia-mcmnin-turkiyedeki-tek-is-ortagi-oldu/4163729",
-    "zaman": "2026-12-18T11:41:55.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.45
    }
   ],
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "superlig": {
   "kaynak": {
@@ -5306,7 +5306,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317922"
    }
   ],
-  "alindi": "2026-12-18T12:01:16.698Z"
+  "alindi": "2026-12-18T12:10:10.602Z"
  },
  "tv": {
   "kaynak": {
