@@ -1,34 +1,34 @@
 {
- "updatedAt": "2026-12-18T12:31:20.382Z",
+ "updatedAt": "2026-12-18T12:41:06.383Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
    "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
    "not": "döviz satış kuru"
   },
-  "bulten": "2026-12-17",
-  "onceki_bulten": "2026-12-16",
+  "bulten": "2026-12-18",
+  "onceki_bulten": "2026-12-17",
   "kurlar": [
    {
     "kod": "USD",
     "ad": "Dolar",
-    "deger": 51.3053,
-    "degisim": 0.05
+    "deger": 51.3241,
+    "degisim": 0.04
    },
    {
     "kod": "EUR",
     "ad": "Euro",
-    "deger": 54.8634,
-    "degisim": -0.22
+    "deger": 55.0322,
+    "degisim": 0.31
    },
    {
     "kod": "GBP",
     "ad": "Sterlin",
-    "deger": 65.6642,
-    "degisim": 0.05
+    "deger": 65.7781,
+    "degisim": 0.17
    }
   ],
-  "alindi": "2026-12-18T12:10:10.602Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 44509,
-  "try": 2288558,
-  "degisim": -2.76,
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "usd": 44466,
+  "try": 2285593,
+  "degisim": -2.78,
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,39 +2397,39 @@
     ]
    }
   },
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Antalya'daki Uncalı, Duraliler ve Kocayatak kavşakları 22 Aralık'ta trafiğe açılacak",
-  "link": "https://www.aa.com.tr/tr/ekonomi/antalyadaki-uncali-duraliler-ve-kocayatak-kavsaklari-22-aralikta-trafige-acilacak/4163786",
-  "zaman": "2026-12-18T12:29:44.000Z",
+  "baslik": "İsrail ordusunun Gazze ve Lübnan'daki saldırılarında oyun kumandası kullandığı ortaya çıktı",
+  "link": "https://www.aa.com.tr/tr/dunya/israil-ordusunun-gazze-ve-lubnandaki-saldirilarinda-oyun-kumandasi-kullandigi-ortaya-cikti/4163810",
+  "zaman": "2026-12-18T12:38:51.000Z",
   "liste": [
    {
-    "baslik": "Antalya'daki Uncalı, Duraliler ve Kocayatak kavşakları 22 Aralık'ta trafiğe açılacak",
-    "link": "https://www.aa.com.tr/tr/ekonomi/antalyadaki-uncali-duraliler-ve-kocayatak-kavsaklari-22-aralikta-trafige-acilacak/4163786",
-    "zaman": "2026-12-18T12:29:44.000Z",
+    "baslik": "İsrail ordusunun Gazze ve Lübnan'daki saldırılarında oyun kumandası kullandığı ortaya çıktı",
+    "link": "https://www.aa.com.tr/tr/dunya/israil-ordusunun-gazze-ve-lubnandaki-saldirilarinda-oyun-kumandasi-kullandigi-ortaya-cikti/4163810",
+    "zaman": "2026-12-18T12:38:51.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "FETÖ iltisaklı 3 bin 247 sosyal medya hesabına erişim engeli getirildi",
-    "link": "https://www.aa.com.tr/tr/gundem/feto-iltisakli-3-bin-247-sosyal-medya-hesabina-erisim-engeli-getirildi/4163775",
-    "zaman": "2026-12-18T12:18:31.000Z",
+    "baslik": "Bakan Yumaklı, çiftçilere yaklaşık 3,1 milyar lira tarımsal destek ödemesi yapılacağını bildirdi",
+    "link": "https://www.aa.com.tr/tr/ekonomi/bakan-yumakli-ciftcilere-yaklasik-3-1-milyar-lira-tarimsal-destek-odemesi-yapilacagini-bildirdi/4163798",
+    "zaman": "2026-12-18T12:33:20.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "AB, Ukrayna ve Moldova ile üyelik müzakerelerinde tüm fasıl kümelerini açtı",
-    "link": "https://www.aa.com.tr/tr/dunya/ab-ukrayna-ve-moldova-ile-uyelik-muzakerelerinde-tum-fasil-kumelerini-acti/4163771",
-    "zaman": "2026-12-18T12:17:09.000Z",
+    "baslik": "Yasa dışı bahis operasyonlarının İstanbul ayağında 145 şüpheli tutuklandı",
+    "link": "https://www.aa.com.tr/tr/gundem/yasa-disi-bahis-operasyonlarinin-istanbul-ayaginda-145-supheli-tutuklandi/4163797",
+    "zaman": "2026-12-18T12:33:02.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Dışişleri Bakanı Fidan, Berlin'de R4 Dışişleri Bakanları Toplantısı'na ev sahipliği yaptı",
-    "link": "https://www.aa.com.tr/tr/gundem/disisleri-bakani-fidan-berlinde-r4-disisleri-bakanlari-toplantisina-ev-sahipligi-yapti/4163766",
-    "zaman": "2026-12-18T12:13:44.000Z",
+    "baslik": "İletişim Başkanı Duran'dan cuma hutbesinde dezenformasyonla mücadelenin ele alınmasına ilişkin paylaşım",
+    "link": "https://www.aa.com.tr/tr/gundem/iletisim-baskani-durandan-cuma-hutbesinde-dezenformasyonla-mucadelenin-ele-alinmasina-iliskin-paylasim/4163796",
+    "zaman": "2026-12-18T12:32:55.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.27
    }
   ],
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "superlig": {
   "kaynak": {
@@ -5306,7 +5306,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317922"
    }
   ],
-  "alindi": "2026-12-18T12:31:20.382Z"
+  "alindi": "2026-12-18T12:41:06.383Z"
  },
  "tv": {
   "kaynak": {
