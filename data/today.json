@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T03:01:13.606Z",
+ "updatedAt": "2026-12-18T03:12:30.058Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.05
    }
   ],
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 44482,
-  "try": 2286474,
-  "degisim": -0.53,
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "usd": 44464,
+  "try": 2286337,
+  "degisim": -1,
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,7 +2397,7 @@
     ]
    }
   },
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "gundem": {
   "kaynak": {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "namaz": {
   "kaynak": {
@@ -3918,7 +3918,7 @@
     ]
    }
   },
-  "alindi": "2026-12-18T02:30:51.522Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "tarihte": {
   "kaynak": {
@@ -3930,7 +3930,7 @@
   "yil": 1975,
   "metin": "İlk Türk denizaltısının yapımına Gölcük Tersanesi'nde başlandı.",
   "link": "https://tr.wikipedia.org/wiki/G%C3%B6lc%C3%BCk_Donanma_Tersanesi",
-  "alindi": "2026-12-18T02:30:51.522Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "altin": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.45
    }
   ],
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5260,7 +5260,7 @@
     }
    }
   },
-  "alindi": "2026-12-18T02:30:51.522Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "avrupa": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "superlig": {
   "kaynak": {
@@ -5306,7 +5306,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317922"
    }
   ],
-  "alindi": "2026-12-18T03:01:13.606Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "tv": {
   "kaynak": {
@@ -5330,14 +5330,30 @@
     "kaynak_url": "https://www.atv.com.tr/yayin-akisi"
    },
    {
+    "kanal": "Show TV",
+    "saat": "20:00",
+    "ad": "Kızılcık Şerbeti",
+    "tur": "Dizi",
+    "not": "Yeni bölüm",
+    "kaynak_url": "https://www.showtv.com.tr/yayin-akisi"
+   },
+   {
     "kanal": "Star TV",
     "saat": "20:00",
     "ad": "Hababam Sınıfı",
     "tur": "Film",
     "kaynak_url": "https://www.startv.com.tr/yayin-akisi"
+   },
+   {
+    "kanal": "TV8",
+    "saat": "20:00",
+    "ad": "MasterChef Türkiye",
+    "tur": "Yarışma",
+    "not": "Yeni bölüm",
+    "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-18"
    }
   ],
-  "alindi": "2026-12-18T02:30:51.522Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  },
  "market": {
   "tarih": "2026-12-18",
@@ -5409,6 +5425,6 @@
     "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1"
    }
   ],
-  "alindi": "2026-12-18T02:30:51.522Z"
+  "alindi": "2026-12-18T03:12:30.058Z"
  }
 }

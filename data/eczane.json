@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-18T02:30:51.522Z",
+ "alindi": "2026-12-18T03:12:30.058Z",
  "gunler": {
   "2026-12-17": {
    "adana": {
@@ -11818,18 +11818,18 @@
     "ilceler": {
      "alaca": [
       {
-       "ad": "Yağlılar Eczanesi",
-       "adres": "Ayhan Mah.Çorum Cad.No:17",
+       "ad": "Bayrak Eczanesi",
+       "adres": "Günhan Mah.Zile Cad. No:1",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 411 91 91"
+       "tel": "0364 411 57 89"
       }
      ],
      "bayat": [
       {
-       "ad": "Sevgi Eczanesi",
-       "adres": "Yeni Mahalle Çorum Caddesi No:27/A",
+       "ad": "Yüksel Eczanesi",
+       "adres": "Yeni Mah.Çorum Cad.No:42",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 381 45 07"
+       "tel": "0364 381 47 23"
       }
      ],
      "bogazkale": [
@@ -11850,18 +11850,18 @@
      ],
      "iskilip": [
       {
-       "ad": "Serdaroğlu Eczanesi",
-       "adres": "Bahabey Mah. Zübeyde Hanım Cad. No:4/H",
+       "ad": "Özden Eczanesi",
+       "adres": "Meydan Mah. Hastane Cad. No:1",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 511 55 44"
+       "tel": "0364 511 59 59"
       }
      ],
      "kargi": [
       {
-       "ad": "Umut Eczanesi",
-       "adres": "Orta Mah. Ptt Cad. No:4 Kargı/Çorum",
+       "ad": "Şifa Eczanesi",
+       "adres": "Orta Mah.Atatürk Cad. No:3/C",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 651 20 21"
+       "tel": "0364 651 37 89"
       }
      ],
      "lacin": [
@@ -11882,22 +11882,22 @@
      ],
      "merkez": [
       {
-       "ad": "23 Nisan Eczanesi",
-       "adres": "Ulukavak Mahallesi Eşref Hoca Caddesi No:21/A",
+       "ad": "Albayrak Eczanesi",
+       "adres": "Ulukavak Mah. Tarakçı 8. Sok. No:32/B",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 227 76 78"
+       "tel": "0364 227 77 62"
       },
       {
-       "ad": "Sağlık Eczanesi",
-       "adres": "Yavruturna Mah. Uğur Mumcu Cad. No:145/B",
+       "ad": "Bilge Eczanesi",
+       "adres": "Yavruturna Mah.Bahabey Cad. No:34/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 213 50 71"
+       "tel": "0364 212 05 55"
       },
       {
-       "ad": "Sevinç Eczanesi",
-       "adres": "Bahçelievler Mah.Mehmet Akif Ersoy Cad.No:5/C",
+       "ad": "Sünbülcü Eczanesi",
+       "adres": "Gülabibey Mah. Ata Cad. No:31/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 221 20 00"
+       "tel": "0364 213 15 39"
       }
      ],
      "oguzlar": [
@@ -11918,18 +11918,18 @@
      ],
      "osmancik": [
       {
-       "ad": "Derman Eczanesi",
-       "adres": "Yazı Mahallesi, Alparslan Türkeş Caddesi No:8/A Osmancık/Çorum",
+       "ad": "Demet Eczanesi",
+       "adres": "Koyunbaba Mahallesi Ömer Derindere Bulvarı No:87",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 611 40 59"
+       "tel": "0364 611 73 98"
       }
      ],
      "sungurlu": [
       {
-       "ad": "Çağlar Eczanesi",
-       "adres": "Sunguroğlu Mah.Alparslan Türkeş Cad.No:37/C",
+       "ad": "Derman Eczanesi",
+       "adres": "Sunguroğlu Mahallesi Alparslan Türkeş Caddesi No:43/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0364 311 66 77"
+       "tel": "0364 311 21 22"
       }
      ],
      "ugurludag": [
@@ -18436,6 +18436,11 @@
     "ilceler": {
      "merkez": [
       {
+       "ad": "Sağlam Eczanesi",
+       "adres": "Koca Sınan Mah. Muammer Aksoy Cad. Ersın Nızam Apt. No:1",
+       "tel": "0284 236 55 88"
+      },
+      {
        "ad": "Gölet Eczanesi",
        "adres": "Şükrüpaşa Mah.Bülent Ecevit Bulvarı Uzun Kardeşler Sit.B-Blok No:15/B Suni Gölet Karşısı, Ziraat Bankası Bankamatiği Yanı",
        "tel": "0284 235 20 23"
@@ -18444,11 +18449,6 @@
        "ad": "Denız Eczanesi",
        "adres": "Sarıcapasa Mah.Çukur Sok No:25/11 Aşiyan Yokuşu (Eski Devlet Hastanesi Karşısı)",
        "tel": "0284 213 14 06"
-      },
-      {
-       "ad": "Sağlam Eczanesi",
-       "adres": "Koca Sınan Mah. Muammer Aksoy Cad. Ersın Nızam Apt. No:1",
-       "tel": "0284 236 55 88"
       }
      ],
      "suloglu": [
