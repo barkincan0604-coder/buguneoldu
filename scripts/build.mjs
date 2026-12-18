@@ -147,6 +147,7 @@ const uyari = [];
       const html = sablon
         .replaceAll("{{ILCE}}'de", esc(bulunma(ilce.ad)))
         .replaceAll('{{IL}}', esc(il.ad))
+        .replaceAll('{{ADLAR}}', () => esc(list.slice(0, 3).map(p => str(p.ad)).join(', ') + (list.length > 3 ? ` ve ${list.length - 3} eczane daha` : '')))
         .replaceAll('{{ILCE}}', esc(ilce.ad))
         .replaceAll('{{URL}}', `${SITE_URL}/${yol}`)
         .replaceAll('{{SITE}}', SITE_URL)
@@ -192,8 +193,8 @@ ${list.map(p => { const tel = str(p.tel), dig = tel.replace(/[^\d+]/g, ''); retu
 </section>`).join('\n');
   const verisiz = il.ilceler.filter(x => !ilceler.some(y => y.ilce.slug === x.slug));
   sayfaYaz(yol, {
-    baslik: `${il.ad} Nöbetçi Eczaneler (Bugün) · Bugün Ne Oldu`,
-    aciklama: `${il.ad} ve ilçelerinde bugün nöbetçi eczaneler: ${ilceler.length} ilçede ${toplam} eczane, adres ve telefon. Her gün güncellenir.`,
+    baslik: `${il.ad} Nöbetçi Eczane: ${ty} (${toplam} Eczane)`,
+    aciklama: `${il.ad} nöbetçi eczane listesi, ${ty}: ${ilceler.length} ilçede ${toplam} eczane, adres ve telefon. Her gün güncellenir.`,
     crumb, script: nobetBetigi(tarih, esc(ty)) + PAYLAS_BETIK,
     ld: jsonld({ '@graph': [kirintiLD, { '@type': 'ItemList', name: `${il.ad} nöbetçi eczaneler (${tarih})`,
       itemListElement: ilceler.flatMap(({ ilce, list }) => list.map(p => eczaneLD(p, ilce, il))).map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })) }] }),
@@ -218,7 +219,7 @@ ${ilBaglantiKarti(il, 'eczane')}
   const harfler = {};
   for (const il of [...iller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))) (harfler[il.ad[0].toLocaleUpperCase('tr')] ??= []).push(il);
   sayfaYaz('nobetci-eczane/index.html', {
-    baslik: 'Nöbetçi Eczaneler (Bugün) · 81 İl · Bugün Ne Oldu',
+    baslik: `Nöbetçi Eczane: ${tarihYazi(today)} · 81 İl ve İlçeleri`,
     aciklama: "Türkiye'nin 81 ilinde ve ilçelerinde bugün nöbetçi eczaneler: adres, telefon ve yol tarifi. Resmî listelerden her gün güncellenir.",
     crumb: '<a href="/">Ana sayfa</a> › Nöbetçi eczaneler',
     ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Nöbetçi eczaneler', `${SITE_URL}/nobetci-eczane/`]])),
@@ -248,7 +249,7 @@ if (AK) {
     const bs = sira('benzin'), n = bs.findIndex(x => x.slug === il.slug) + 1;
     const yol = `akaryakit/${il.slug}/index.html`;
     sayfaYaz(yol, {
-      baslik: `${il.ad} Akaryakıt Fiyatları Bugün: Benzin, Motorin, LPG · Bugün Ne Oldu`,
+      baslik: `${il.ad} Akaryakıt Fiyatları: Benzin, Motorin, LPG (${ty})`,
       aciklama: `${il.ad} güncel akaryakıt fiyatları (${ty}): ${yakitlar.map(([k, ad]) => `${ad.replace(/ \(.*/, '')} ${nf2(f[k])} TL`).join(', ')}. EPDK verisi, her gün güncellenir.`,
       crumb: `<a href="/">Ana sayfa</a> › <a href="/akaryakit/">Akaryakıt fiyatları</a> › ${esc(il.ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Akaryakıt fiyatları', `${SITE_URL}/akaryakit/`], [il.ad, `${SITE_URL}/akaryakit/${il.slug}/`]])),
@@ -291,6 +292,16 @@ const ILH_ = readJSON('data/ilce-hava.json', {});
 const ILH = ILH_.alindi && (Date.now() - new Date(ILH_.alindi)) < 14 * 36e5 ? ILH_ : null; // 14 saatten eskiyse ilçe hava sayfası üretilmez
 const vakitOk = v => Array.isArray(v) && v.length === 6 && v.every(x => /^\d\d:\d\d$/.test(x));
 const ilceNamazVar = (il, ilce) => vakitOk(ILN[il]?.[ilce]?.[today]);
+// İlin aylık vakitleri: ILN[il]._il (il merkezi, il sayfasındaki günlük vakitlerle aynı konum)
+const ayTablosu = il => {
+  const g = { ...ILN[il.slug]?._il }; // bugün ve yarın: sayfanın üstündeki günlük vakitlerle birebir aynı olsun
+  for (const [t, v] of Object.entries(NM?.iller?.[il.slug] || {})) if (g[t] && vakitOk(v)) g[t] = v;
+  const ay = Object.keys(g).filter(t => t >= today && vakitOk(g[t])).sort();
+  if (ay.length < 2) return '';
+  return `<section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} aylık namaz vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th>${['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'].map(a => `<th>${a}</th>`).join('')}</tr></thead><tbody>
+${ay.map(t => `<tr><td>${esc(new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' }))}</td>${g[t].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></section>`;
+};
 const ilceHavaVar = (il, ilce) => { const w = ILH?.iller?.[il]?.[ilce]; return isObj(w) && typeof w.t === 'number' && Array.isArray(w.gunler) && w.gunler.some(g => g?.tarih === today && typeof g.max === 'number'); };
 const ilceKarti = (il, tur, haric) => {
   const k = il.ilceler.filter(x => x.slug !== haric && (tur === 'namaz' ? ilceNamazVar(il.slug, x.slug) : ilceHavaVar(il.slug, x.slug)));
@@ -329,7 +340,7 @@ if (NM) {
   for (const il of varIller) {
     const g = NM.iller[il.slug], bu = g[today], ya = Array.isArray(g[YARIN]) && g[YARIN].length === 6 ? g[YARIN] : null;
     sayfaYaz(`namaz-vakitleri/${il.slug}/index.html`, {
-      baslik: `${il.ad} Namaz Vakitleri Bugün: İmsak, Öğle, Akşam · Bugün Ne Oldu`,
+      baslik: `${il.ad} Namaz Vakitleri: ${tarihYazi(today)} ve Aylık Takvim`,
       aciklama: `${il.ad} namaz vakitleri (${tarihYazi(today)}): İmsak ${bu[0]}, Güneş ${bu[1]}, Öğle ${bu[2]}, İkindi ${bu[3]}, Akşam ${bu[4]}, Yatsı ${bu[5]}.`,
       crumb: `<a href="/">Ana sayfa</a> › <a href="/namaz-vakitleri/">Namaz vakitleri</a> › ${esc(il.ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Namaz vakitleri', `${SITE_URL}/namaz-vakitleri/`], [il.ad, `${SITE_URL}/namaz-vakitleri/${il.slug}/`]])),
@@ -340,6 +351,7 @@ if (NM) {
 <div class="src">Kaynak: ${kaynakN}</div></section>
 ${ya ? `<section class="card"><h2 class="lbl" style="margin:0">Yarın (${esc(tarihYazi(YARIN))})</h2><table class="tbl"><thead><tr>${AD.map(a => `<th>${a}</th>`).join('')}</tr></thead><tbody><tr>${ya.map(x => `<td>${x}</td>`).join('')}</tr></tbody></table></section>` : ''}
 ${paylas(`${il.ad} namaz vakitleri bugün:`, `${SITE_URL}/namaz-vakitleri/${il.slug}/`)}
+${ayTablosu(il)}
 ${ilceKarti(il, 'namaz')}
 ${ilBaglantiKarti(il, 'namaz')}
 <section class="card"><h2 class="lbl" style="margin:0">Vakitler nasıl hesaplanıyor?</h2><p class="info">${bilgiN}</p></section>`,
@@ -493,7 +505,7 @@ let dovizSayfasi = false;
     const gram = altin.find(k => k.kod === 'gram-altin');
     const btcOk = typeof btc?.try === 'number' && btc.alindi && (Date.now() - new Date(btc.alindi)) < 8 * 36e5;
     sayfaYaz('doviz-altin/index.html', {
-      baslik: 'Dolar, Euro ve Altın Bugün Kaç TL? Güncel Kurlar · Bugün Ne Oldu',
+      baslik: usd && gram ? `Dolar Kaç TL? ${nf2(usd.deger)} · Gram Altın ${nf0(gram.deger)} TL (${tarihYazi(today)})` : 'Dolar, Euro ve Altın Bugün Kaç TL? Güncel Kurlar',
       aciklama: `Güncel döviz kurları ve altın fiyatları (${tarihYazi(today)}): ${[usd && `dolar ${nf4(usd.deger)} TL`, eur && `euro ${nf4(eur.deger)} TL`, gram && `gram altın ${nf0(gram.deger)} TL`].filter(Boolean).join(', ')}. TCMB ve serbest piyasa verisi.`,
       crumb: '<a href="/">Ana sayfa</a> › Döviz ve altın',
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Döviz ve altın', `${SITE_URL}/doviz-altin/`]])),
@@ -717,12 +729,44 @@ if (TK) {
 ${gelen.length ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Hangi özel güne kaç gün var?</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${gelen.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${bicim(t, { day: 'numeric', month: 'short', weekday: 'short' })}</td><td>${kalan(t)}</td></tr>`).join('')}</tbody></table><div class="src">Dini günler: <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a></div></section>` : ''}
 ${th ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Tarihte bugün: ${esc(str(th.yil))}</h2><p class="info">${esc(th.metin)}</p><div class="src">Kaynak: <a href="${esc(th.kaynak.url)}" rel="noopener">${esc(th.kaynak.ad)}</a> (${esc(th.kaynak.not)})</div></section>` : ''}
 ${paylas('Bugün günlerden ne?', `${SITE_URL}/bugun-ne-gunu/`)}
-<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a></div></section>`,
+<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/kac-gun-kaldi/">Ramazana kaç gün kaldı?</a></div></section>`,
   });
   bugunSayfasi = true;
 }
 
-// ---- sitemap.xml ----
+// ---- /kac-gun-kaldi/: Ramazan, bayram, yılbaşı ve tatillere geri sayım (tek sayfa) ----
+let sayacSayfasi = false;
+if (TK) {
+  const D = t => new Date(t + 'T12:00:00Z'), fark = t => Math.round((D(t) - D(today)) / 864e5);
+  const uzun = t => D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), gunAd = t => D(t).toLocaleDateString('tr-TR', { weekday: 'long', timeZone: 'UTC' });
+  const yb = `${+today.slice(0, 4) + 1}-01-01`;
+  const bul = re => TK.dini.find(x => re.test(x[1]) && x[0] >= today)?.[0];
+  const buyuk = [['Ramazana', 'Ramazan başlangıcı', bul(/^Ramazan başlangıcı/)], ['Ramazan Bayramına', 'Ramazan Bayramı', bul(/^Ramazan Bayramı 1/)], ['Kurban Bayramına', 'Kurban Bayramı', bul(/^Kurban Bayramı 1/)], ['Yılbaşına', 'Yılbaşı', yb]].filter(x => x[2]);
+  const [kime, ad0, t0] = buyuk[0], n0 = fark(t0), yazi = n => n ? `${n} gün` : 'bugün';
+  const hepsi = [...TK.dini.filter(x => !/arefesi|[234]\. gün/.test(x[1])), ...TK.resmi.filter(x => !/Ramazan|Kurban/.test(x[2])).map(x => [/Cumhuriyet/.test(x[2]) ? x[1] : x[0], x[2]]), [yb, 'Yılbaşı']]
+    .filter((x, i, l) => x[0] >= today && l.findIndex(y => y[0] === x[0] && y[1] === x[1]) === i).sort((a, b) => a[0].localeCompare(b[0]));
+  sayfaYaz('kac-gun-kaldi/index.html', {
+    baslik: `${kime} Kaç Gün Kaldı? ${n0 ? `${n0} Gün` : 'Bugün'} (${uzun(t0)})`,
+    aciklama: `${buyuk.map(([k, , t]) => `${k} ${yazi(fark(t))}`).join(', ')}. Kandiller, bayramlar ve resmî tatiller için her gün yenilenen geri sayım.`,
+    crumb: '<a href="/">Ana sayfa</a> › Kaç gün kaldı?',
+    ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Kaç gün kaldı?', `${SITE_URL}/kac-gun-kaldi/`]])),
+    script: PAYLAS_BETIK + `<script>
+// Gece yarısından sonra yeni sayfa gelene kadar sayılar tarayıcıda düzeltilir
+(function () { const b = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date());
+  document.querySelectorAll('[data-kalan]').forEach(e => { const n = Math.round((new Date(e.dataset.kalan) - new Date(b)) / 864e5); e.textContent = n > 0 ? n + ' gün' : n === 0 ? 'bugün' : 'geçti'; }); })();
+</script>`,
+    govde: `<header><h1 class="disp">${kime} kaç gün kaldı?</h1><div class="sub"><span>${esc(ad0)}: ${uzun(t0)} ${gunAd(t0)}</span><span class="badge" data-kalan="${t0}">${yazi(n0)}</span></div></header>
+<section class="card"><div class="tiles">${buyuk.map(([, a, t]) => `<div class="tile"><span>${esc(a)}</span><b data-kalan="${t}">${yazi(fark(t))}</b><small>${uzun(t)}</small></div>`).join('')}</div></section>
+<section class="card"><h2 class="lbl" style="margin:0">Bütün özel günlere geri sayım</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${hepsi.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' })}</td><td data-kalan="${t}">${yazi(fark(t))}</td></tr>`).join('')}</tbody></table>
+<div class="src">Kaynak: dini günler <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>, resmî tatiller 2429 sayılı Kanun</div></section>
+${paylas(`${kime} kaç gün kaldı?`, `${SITE_URL}/kac-gun-kaldi/`)}
+<section class="card"><h2 class="lbl" style="margin:0">İlgili sayfalar</h2><div class="ilce"><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi</a><a href="/dini-gunler/">Dini günler</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a></div></section>`,
+  });
+  sayacSayfasi = true;
+}
+
+// ---- sitemap.xml (dizin) ve sitemap-{bölüm}.xml ----
+// Bölümlere ayrılır: Search Console hangi bölümün dizine alındığını ayrı ayrı gösterir.
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
   { loc: `${SITE_URL}/hakkinda.html`, lastmod: null, freq: 'monthly', pr: '0.3' },
@@ -741,16 +785,30 @@ const urls = [
   ...ilceNmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
   // İlçe hava sayfaları bilerek yok (noindex): yeni sitede Google'ın tarama payı eczane, namaz ve imsakiyeye kalsın (18.12.2026)
   ...(bugunSayfasi ? [{ loc: `${SITE_URL}/bugun-ne-gunu/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
+  ...(sayacSayfasi ? [{ loc: `${SITE_URL}/kac-gun-kaldi/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority></url>`).join('\n')}
-</urlset>
-`;
-const eski = fs.existsSync(P('sitemap.xml')) ? fs.readFileSync(P('sitemap.xml'), 'utf8') : '';
+const bolum = u => {
+  const [a, , c] = u.slice(SITE_URL.length + 1).split('/');
+  if (a === 'nobetci-eczane') return c ? 'eczane-ilce' : 'eczane';
+  if (a === 'namaz-vakitleri') return c ? 'namaz-ilce' : 'namaz';
+  return { akaryakit: 'akaryakit', 'hava-durumu': 'hava', 'yemek-tarifleri': 'tarif', 'ramazan-imsakiyesi': 'imsakiye' }[a] || 'genel';
+};
+const bolumler = {};
+for (const u of urls) (bolumler[bolum(u.loc)] ??= []).push(u);
 // İçerik aynıysa dosyaya dokunma (gereksiz commit olmasın)
-if (eski !== xml) fs.writeFileSync(P('sitemap.xml'), xml);
+const yazFarkliysa = (f, s) => { if (!fs.existsSync(P(f)) || fs.readFileSync(P(f), 'utf8') !== s) fs.writeFileSync(P(f), s); };
+for (const f of fs.readdirSync(ROOT).filter(f => /^sitemap-[a-z-]+\.xml$/.test(f) && !bolumler[f.slice(8, -4)])) fs.rmSync(P(f));
+for (const [b, l] of Object.entries(bolumler)) yazFarkliysa(`sitemap-${b}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${l.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority></url>`).join('\n')}
+</urlset>
+`);
+yazFarkliysa('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.entries(bolumler).map(([b, l]) => { const son = l.map(u => u.lastmod).filter(Boolean).sort().at(-1); return `  <sitemap><loc>${SITE_URL}/sitemap-${b}.xml</loc>${son ? `<lastmod>${son}</lastmod>` : ''}</sitemap>`; }).join('\n')}
+</sitemapindex>
+`);
 
 uyari.forEach(u => console.warn('Uyarı: ' + u));
 console.log(`${sayfalar.length} ilçe + ${ilSayfalari.length} il eczane, ${akSayfalari.length} akaryakıt, ${nmSayfalari.length} namaz, ${hvSayfalari.length} hava, ${ilceNmSayfalari.length} ilçe namaz, ${ilceHvSayfalari.length} ilçe hava, ${trSayfalari.length} tarif, ${takvimSayfalari.length} takvim/imsakiye sayfası${dovizSayfasi ? ' + döviz' : ''} üretildi; sitemap'te ${urls.length} adres var.`);

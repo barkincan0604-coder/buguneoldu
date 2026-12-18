@@ -26,7 +26,7 @@ yer(/(<div class="disp date" id="date">)[^<]*/, `<div class="disp date" id="date
 yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">Bugün ne oldu? ${tarih} ${gun}</h2>
 ${haber.length ? `<ul>${haber.map(x => `<li><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.baslik)}</a></li>`).join('')}</ul>` : ''}
 ${para ? `<p>Bugün ${para}.</p>` : ''}${mac.length ? `<p>Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}.</p>` : ''}${th ? `<p>Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}</p>` : ''}
-<p><a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a></p>
+<p><a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="kac-gun-kaldi/">Ramazana kaç gün kaldı?</a></p>
 <div class="src">Haber başlıkları: ${esc(T.gundem?.kaynak?.ad)}</div></section>`, 'özet yeri');
 fs.writeFileSync(dosya, h);
 console.log(`Ana sayfa özeti yazıldı: ${tarih}, ${haber.length} haber, ${mac.length} maç.`);

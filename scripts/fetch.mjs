@@ -368,6 +368,7 @@ if (eczaneZamani()) await eczaneBolumu();
 // Hava: Open-Meteo dakikada 600 konum sınırı yüzünden 100'lük gruplar arasında bekler; 6 saatte bir yenilenir.
 // Namaz: Aladhan aylık takvimi (Diyanet yöntemi), ilçe başına ayda bir istek; ay sonuna doğru gelecek ay da alınır.
 const konum = readJSON('data/ilce-konum.json', { iller: {} }).iller;
+// `_il`: il merkezinin aylık takvimi (il sayfalarındaki aylık tablo için)
 const ilceListe = iller.flatMap(il => il.ilceler.filter(x => konum[il.slug]?.[x.slug]).map(x => ({ il: il.slug, ilce: x.slug, k: konum[il.slug][x.slug] })));
 const ilceHavaPrev = readJSON('data/ilce-hava.json', {});
 const ilceNamazPrev = readJSON('data/ilce-namaz.json', {});
@@ -405,7 +406,8 @@ async function ilceNamaz() {
   // Yalnızca bu ay ve (ay sonuysa) gelecek ay tutulur; geçmiş aylar atılır
   for (const [il, ic] of Object.entries(eski)) for (const [ilce, gunler] of Object.entries(ic))
     for (const [g, v] of Object.entries(gunler)) if (aylar.includes(g.slice(0, 7))) ((yeni[il] ??= {})[ilce] ??= {})[g] = v;
-  const isler = ilceListe.flatMap(x => aylar.filter(a => !yeni[x.il]?.[x.ilce]?.[a + '-01']).map(a => ({ ...x, a }))).slice(0, 400);
+  const ilMerkez = iller.map(il => ({ il: il.slug, ilce: '_il', k: [il.lat, il.lon] }));
+  const isler = [...ilMerkez, ...ilceListe].flatMap(x => aylar.filter(a => !yeni[x.il]?.[x.ilce]?.[a + '-01']).map(a => ({ ...x, a }))).slice(0, 400);
   const sonuc = await pool(isler, 3, async ({ k, a }) => {
     const [y, m] = a.split('-');
     const j = await get(`https://api.aladhan.com/v1/calendar/${y}/${+m}?latitude=${k[0]}&longitude=${k[1]}&method=13&timezonestring=Europe/Istanbul`, { type: 'json', retries: 3 });

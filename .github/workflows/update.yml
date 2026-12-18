@@ -89,11 +89,11 @@ jobs:
           if grep -rlE '^(<<<<<<<|>>>>>>>|=======$)' data index.html hakkinda.html; then echo "::error::Çakışma işareti bulundu, yayın durduruldu."; exit 1; fi
           node -e "const fs=require('fs');for(const f of fs.readdirSync('data').filter(f=>f.endsWith('.json')))JSON.parse(fs.readFileSync('data/'+f,'utf8'))" || { echo "::error::Geçersiz JSON, yayın durduruldu."; exit 1; }
           mkdir -p _site
-          cp index.html hakkinda.html 404.html manifest.webmanifest robots.txt sitemap.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png og.png _site/
+          cp index.html hakkinda.html 404.html manifest.webmanifest robots.txt sitemap.xml sitemap-*.xml CNAME favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png og.png _site/
           cp 577b0cf2651c9944bf6a36e8e48a075c.txt _site/   # IndexNow doğrulama anahtarı
           cp -r data _site/
           if [ -d nobetci-eczane ]; then cp -r nobetci-eczane _site/; fi
-          for d in akaryakit namaz-vakitleri hava-durumu doviz-altin yemek-tarifleri ramazan-imsakiyesi dini-gunler resmi-tatiller bugun-ne-gunu; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
+          for d in akaryakit namaz-vakitleri hava-durumu doviz-altin yemek-tarifleri ramazan-imsakiyesi dini-gunler resmi-tatiller bugun-ne-gunu kac-gun-kaldi; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           node scripts/anasayfa.mjs _site/index.html || echo "::warning::Ana sayfa özeti yazılamadı, sayfa özetsiz yayınlanıyor."
           touch _site/.nojekyll
 

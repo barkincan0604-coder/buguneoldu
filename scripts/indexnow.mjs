@@ -6,7 +6,8 @@ import fs from 'node:fs';
 const ANAHTAR = '577b0cf2651c9944bf6a36e8e48a075c';
 const HOST = 'buguneoldu.com';
 
-const xml = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+const KOK = new URL('../', import.meta.url); // sitemap.xml yalnızca dizindir; adresler sitemap-{bölüm}.xml dosyalarında
+const xml = fs.readdirSync(KOK).filter(f => /^sitemap-[a-z-]+\.xml$/.test(f)).map(f => fs.readFileSync(new URL(f, KOK), 'utf8')).join('\n');
 const urller = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/&amp;/g, '&')).filter(u => u.startsWith(`https://${HOST}/`));
 if (!urller.length) { console.log('Site haritasında adres yok, bildirim atlandı.'); process.exit(0); }
 
