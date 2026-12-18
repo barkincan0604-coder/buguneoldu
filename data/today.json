@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T19:31:13.699Z",
+ "updatedAt": "2026-12-18T19:38:39.323Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.17
    }
   ],
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45724,
-  "try": 2351011,
-  "degisim": -0.42,
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "usd": 45688,
+  "try": 2348847,
+  "degisim": -0.53,
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,39 +2397,39 @@
     ]
    }
   },
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Amed Sportif Faaliyetler, sahasında Göztepe'yi mağlup etti",
-  "link": "https://www.aa.com.tr/tr/spor/amed-sportif-faaliyetler-sahasinda-goztepeyi-maglup-etti/4164215",
-  "zaman": "2026-12-18T19:04:14.000Z",
+  "baslik": "Lübnan'da Hizbullah destekçilerinin gösterilerinin 18. gününde de olaylar çıktı",
+  "link": "https://www.aa.com.tr/tr/dunya/lubnanda-hizbullah-destekcilerinin-gosterilerinin-18-gununde-de-olaylar-cikti/4164226",
+  "zaman": "2026-12-18T19:32:37.000Z",
   "liste": [
+   {
+    "baslik": "Lübnan'da Hizbullah destekçilerinin gösterilerinin 18. gününde de olaylar çıktı",
+    "link": "https://www.aa.com.tr/tr/dunya/lubnanda-hizbullah-destekcilerinin-gosterilerinin-18-gununde-de-olaylar-cikti/4164226",
+    "zaman": "2026-12-18T19:32:37.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Microsoft, kuantum sonrası kriptografiye geçiş sürecini hızlandırıyor",
+    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/microsoft-kuantum-sonrasi-kriptografiye-gecis-surecini-hizlandiriyor/4164225",
+    "zaman": "2026-12-18T19:31:24.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Almanya Dışişleri Bakanı Wadephul'dan Gazze'deki insani durumun iyileştirilmesi için somut adım çağrısı",
+    "link": "https://www.aa.com.tr/tr/dunya/almanya-disisleri-bakani-wadephuldan-gazzedeki-insani-durumun-iyilestirilmesi-icin-somut-adim-cagrisi/4164222",
+    "zaman": "2026-12-18T19:29:30.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Amed Sportif Faaliyetler, sahasında Göztepe'yi mağlup etti",
     "link": "https://www.aa.com.tr/tr/spor/amed-sportif-faaliyetler-sahasinda-goztepeyi-maglup-etti/4164215",
     "zaman": "2026-12-18T19:04:14.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Fenerbahçe, Kasımpaşa'ya 2 puan bıraktı",
-    "link": "https://www.aa.com.tr/tr/spor/fenerbahce-kasimpasaya-2-puan-birakti/4164203",
-    "zaman": "2026-12-18T18:57:13.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Arap Koalisyonu: Husiler, Suudi Arabistan'ın Cazan bölgesindeki elektrik dağıtım istasyonunu hedef aldı",
-    "link": "https://www.aa.com.tr/tr/dunya/arap-koalisyonu-husiler-suudi-arabistanin-cazan-bolgesindeki-elektrik-dagitim-istasyonunu-hedef-aldi/4164199",
-    "zaman": "2026-12-18T18:50:54.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Trabzonspor, sahasında Galatasaray MCT Technic'i mağlup etti",
-    "link": "https://www.aa.com.tr/tr/spor/trabzonspor-sahasinda-galatasaray-mct-technici-maglup-etti/4164189",
-    "zaman": "2026-12-18T18:42:25.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.92
    }
   ],
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "superlig": {
   "kaynak": {
@@ -5308,7 +5308,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317922"
    }
   ],
-  "alindi": "2026-12-18T19:31:13.699Z"
+  "alindi": "2026-12-18T19:38:39.323Z"
  },
  "tv": {
   "kaynak": {
