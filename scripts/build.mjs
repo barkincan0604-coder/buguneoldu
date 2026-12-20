@@ -552,7 +552,7 @@ const trSayfalari = [];
   const STIL = `<style>.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags span{background:var(--chip,#EEF1F6);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .trf h3{font-size:17px;margin:14px 0 4px}.trf ul,.trf ol{margin:6px 0 0;padding-left:22px;line-height:1.6}.trf li{margin:4px 0}.trf ol li::marker{font-weight:700}
 .ipucu{background:var(--chip,#EEF1F6);border-radius:12px;padding:12px 14px;margin:0}
-.tarifler{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.tarifler{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 5px)),1fr));gap:10px;margin-top:10px}
 .tarif{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#DDE2EA);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
 .tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 .tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
