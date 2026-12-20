@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T18:31:13.241Z",
+ "updatedAt": "2026-12-20T18:40:56.061Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.17
    }
   ],
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46740,
-  "try": 2402155,
-  "degisim": 0.05,
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "usd": 46748,
+  "try": 2402574,
+  "degisim": -0.05,
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "hava": {
   "kaynak": {
@@ -2404,10 +2404,16 @@
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Beşiktaş zirve yolunda fırsatı kaçırmadı",
-  "link": "https://www.aa.com.tr/tr/spor/besiktas-zirve-yolunda-firsati-kacirmadi-/4165360",
-  "zaman": "2026-12-20T18:09:12.000Z",
+  "baslik": "KKTC Cumhurbaşkanı Erhürman yeni sınır kapıları için çalışmalara başlayacaklarını duyurdu",
+  "link": "https://www.aa.com.tr/tr/dunya/kktc-cumhurbaskani-erhurman-yeni-sinir-kapilari-icin-calismalara-baslayacaklarini-duyurdu/4165375",
+  "zaman": "2026-12-20T18:37:34.000Z",
   "liste": [
+   {
+    "baslik": "KKTC Cumhurbaşkanı Erhürman yeni sınır kapıları için çalışmalara başlayacaklarını duyurdu",
+    "link": "https://www.aa.com.tr/tr/dunya/kktc-cumhurbaskani-erhurman-yeni-sinir-kapilari-icin-calismalara-baslayacaklarini-duyurdu/4165375",
+    "zaman": "2026-12-20T18:37:34.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Beşiktaş zirve yolunda fırsatı kaçırmadı",
     "link": "https://www.aa.com.tr/tr/spor/besiktas-zirve-yolunda-firsati-kacirmadi-/4165360",
@@ -2427,10 +2433,10 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Avrupa'daki bazı teşkilatların, Rusya'yla paylaşabileceği endişesiyle ABD'den istihbarat gizlediği iddiası",
-    "link": "https://www.aa.com.tr/tr/dunya/avrupadaki-bazi-teskilatlarin-rusyayla-paylasabilecegi-endisesiyle-abdden-istihbarat-gizledigi-iddiasi/4165349",
-    "zaman": "2026-12-20T17:33:54.000Z",
-    "kaynak": "Anadolu Ajansı"
+    "baslik": "Malatya'da 4,2 büyüklüğünde deprem",
+    "link": "https://www.trthaber.com/haber/turkiye/malatyada-42-buyuklugunde-deprem-967241.html",
+    "zaman": "2026-12-20T13:16:00.000Z",
+    "kaynak": "TRT Haber"
    },
    {
     "baslik": "Asgari ücrette gözler 3. toplantıda",
@@ -2443,15 +2449,9 @@
     "link": "https://www.trthaber.com/haber/turkiye/64-ilde-dondurucu-gece-golede-sicaklik-eksi-31-dereceye-indi-967222.html",
     "zaman": "2026-12-20T08:56:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "Dünyanın ilk hibrit itkili füze sistemi F1",
-    "link": "https://www.trthaber.com/haber/savunma/dunyanin-ilk-hibrit-itkili-fuze-sistemi-f1-967218.html",
-    "zaman": "2026-12-20T08:26:00.000Z",
-    "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.01
    }
   ],
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "superlig": {
   "kaynak": {
@@ -5341,7 +5341,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317926"
    }
   ],
-  "alindi": "2026-12-20T18:31:13.241Z"
+  "alindi": "2026-12-20T18:40:56.061Z"
  },
  "tv": {
   "kaynak": {
