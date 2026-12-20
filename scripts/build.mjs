@@ -45,11 +45,15 @@ const nobetBetigi = (tarih, tarihYazi) => `<script>
   if (NOBET < gecerli) { const st = document.getElementById('stale'); st.textContent = 'Bu liste ${tarihYazi} nöbetine aittir; bugünün listesi henüz eklenmedi. Lütfen eczaneyi arayarak teyit edin.'; st.hidden = false; }
 })();
 </script>`;
-const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', noindex = false }) => {
+// Bağlantı önizleme görseli (WhatsApp, X, Google): sayfaya özel `gorsel` yoksa bölümün kapağı (gorsel/og, scripts/make-gorsel.py)
+const OG_BOLUM = { 'nobetci-eczane': 'eczane', 'namaz-vakitleri': 'namaz', 'hava-durumu': 'hava', 'doviz-altin': 'doviz', akaryakit: 'akaryakit', 'yemek-tarifleri': 'tarif', 'ramazan-imsakiyesi': 'imsakiye', 'dini-gunler': 'dini', 'resmi-tatiller': 'tatil', 'kac-gun-kaldi': 'kacgun', 'bugun-ne-gunu': 'gun' };
+const ogYol = (yol, gorsel) => [gorsel?.dosya, `gorsel/og/${OG_BOLUM[yol.split('/')[0]] || (/-takvimi\//.test(yol) ? 'takvim' : '')}.jpg`].find(f => f && fs.existsSync(P(f)));
+const ogEtiket = (yol, gorsel) => { const f = ogYol(yol, gorsel), [w, h] = f && f === gorsel?.dosya ? [gorsel.w, gorsel.h] : [1200, 630]; return `<meta property="og:image" content="${SITE_URL}/${f || 'og.png'}">\n<meta property="og:image:width" content="${w}">\n<meta property="og:image:height" content="${h}">`; };
+const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', noindex = false, gorsel }) => {
   const html = sablonSayfa
     .replaceAll('{{BASLIK}}', esc(baslik)).replaceAll('{{ACIKLAMA}}', esc(aciklama))
     .replaceAll('{{URL}}', `${SITE_URL}/${yol.replace(/index\.html$/, '')}`).replaceAll('{{SITE}}', SITE_URL)
-    .replace('{{JSONLD}}', () => (noindex ? '<meta name="robots" content="noindex">\n' : '') + ld)
+    .replace('{{JSONLD}}', () => (noindex ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" content="max-image-preview:large">\n') + ld).replace('{{OGRESIM}}', () => ogEtiket(yol, gorsel))
     .replace('{{CRUMB}}', () => crumb).replace('{{GOVDE}}', () => govde).replace('{{SCRIPT}}', () => script);
   fs.mkdirSync(new URL('.', P(yol)), { recursive: true });
   fs.writeFileSync(P(yol), html);
@@ -118,6 +122,15 @@ const PAYLAS_BETIK = `<script>
 document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) { b.hidden = false; b.onclick = () => navigator.share({ title: document.title, text: b.dataset.metin, url: b.dataset.paylas }).catch(() => {}); } });
 document.querySelectorAll('[data-kopyala]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.dataset.kopyala).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Bağlantıyı kopyala', 2000); }));
 </script>`;
+// Resmi dosya olarak paylaşır (telefonda WhatsApp'a doğrudan resim gider); desteklemeyen tarayıcıda düğme gizli kalır
+const RESIM_BETIK = `<script>
+document.querySelectorAll('[data-resim]').forEach(b => {
+  const ad = b.dataset.resim.split('/').pop();
+  if (!navigator.canShare || !navigator.canShare({ files: [new File([''], ad, { type: 'image/jpeg' })] })) return;
+  b.hidden = false;
+  b.onclick = async () => { try { const r = await fetch(b.dataset.resim); if (!r.ok) throw 0; await navigator.share({ files: [new File([await r.blob()], ad, { type: 'image/jpeg' })], text: b.dataset.metin }); } catch (e) { if (e?.name !== 'AbortError') location.href = b.dataset.resim; } };
+});
+</script>`;
 const uyari = [];
 
 {
@@ -155,6 +168,7 @@ const uyari = [];
         .replaceAll('{{TARIH}}', tarih)
         .replaceAll('{{KAYNAK}}', kaynakHtml)
         .replace('{{JSONLD}}', () => ld)
+        .replace('{{OGRESIM}}', () => ogEtiket(yol))
         .replace('{{BILGI}}', () => kaynakBilgi(kaynak) + BILGI_SON)
         .replace('{{PAYLAS}}', () => paylas(`Bugün ${bulunma(ilce.ad)} nöbetçi eczaneler:`, `${SITE_URL}/${yol}`) + PAYLAS_BETIK)
         .replace('{{LISTE}}', () => kart)
@@ -533,14 +547,19 @@ const trSayfalari = [];
     .filter(t => isObj(t) && /^[a-z0-9-]+$/.test(str(t.slug)) && str(t.ad) && Array.isArray(t.kisimlar) && t.kisimlar.length);
   const ay = +today.slice(5, 7), ses = ay === 12 || ay <= 2 ? 'k' : ay <= 5 ? 'i' : ay <= 8 ? 'y' : 's';
   const etiket = t => [t.sure && `${t.sure} dk`, str(t.zorluk), t.kisi && `${t.kisi} kişilik`].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
-  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/"><b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
+  const KUCUK = Object.fromEntries(Object.entries(fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {}).filter(([, f]) => f.kucuk && fs.existsSync(P(f.kucuk))).map(([s, f]) => [s, f.kucuk]));
+  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/">${KUCUK[t.slug] ? `<img src="/${KUCUK[t.slug]}" alt="" width="400" height="300" loading="lazy">` : ''}<b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
   const STIL = `<style>.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags span{background:var(--chip,#EEF1F6);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .trf h3{font-size:17px;margin:14px 0 4px}.trf ul,.trf ol{margin:6px 0 0;padding-left:22px;line-height:1.6}.trf li{margin:4px 0}.trf ol li::marker{font-weight:700}
 .ipucu{background:var(--chip,#EEF1F6);border-radius:12px;padding:12px 14px;margin:0}
 .tarifler{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
 .tarif{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#DDE2EA);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
+.tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 .tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
+  // Fotoğraflar: Wikimedia Commons, serbest lisanslı; yazar ve lisans sayfada yazar (data/tarif-foto.json)
+  const FOTO = fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {};
   for (const t of tarifler) {
+    const ft = FOTO[t.slug] && fs.existsSync(P(FOTO[t.slug].dosya)) ? FOTO[t.slug] : null;
     const url = `${SITE_URL}/yemek-tarifleri/${t.slug}/`;
     const cok = t.kisimlar.length > 1;
     const malz = t.kisimlar.flatMap(k => (k.malzeme || []).map(str).filter(Boolean));
@@ -548,22 +567,24 @@ const trSayfalari = [];
     const sira = tarifler.filter(x => str(x.mevsim).includes(ses)), bi = sira.indexOf(t);
     const benzer = [...sira.slice(bi + 1), ...sira.slice(0, Math.max(bi, 0))].filter(x => x !== t).slice(0, 6);
     sayfaYaz(`yemek-tarifleri/${t.slug}/index.html`, {
-      baslik: `${t.ad} Tarifi: Malzemeler ve Yapılışı · Bugün Ne Oldu`,
+      gorsel: ft || undefined,
+      baslik: `${t.ad} Tarifi: ${[t.sure && `${t.sure} Dakika`, t.kisi && `${t.kisi} Kişilik`].filter(Boolean).join(', ')}, Adım Adım`,
       aciklama: `${t.ad} nasıl yapılır? ${str(t.ozet)} ${[t.sure && t.sure + ' dakika', t.kisi && t.kisi + ' kişilik'].filter(Boolean).join(', ')}; malzemeler ve adım adım yapılışı.`,
       crumb: '<a href="/">Ana sayfa</a> › <a href="/yemek-tarifleri/">Yemek tarifleri</a> › ' + esc(t.ad),
       ld: jsonld({ '@graph': [kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`], [t.ad, url]]), {
         '@type': 'Recipe', name: t.ad, description: str(t.ozet), recipeCuisine: 'Türk mutfağı', recipeCategory: 'Ana yemek',
         ...(t.sure ? { totalTime: `PT${t.sure}M` } : {}), ...(t.kisi ? { recipeYield: `${t.kisi} kişilik` } : {}),
-        author: { '@type': 'Organization', name: 'Bugün Ne Oldu' }, image: `${SITE_URL}/og.png`,
+        author: { '@type': 'Organization', name: 'Bugün Ne Oldu' }, ...(ft ? { image: [`${SITE_URL}/${ft.dosya}`] } : {}),
         recipeIngredient: malz, recipeInstructions: adim.map(x => ({ '@type': 'HowToStep', text: x })) }] }),
       script: PAYLAS_BETIK,
       govde: `${STIL}<header><h1 class="disp">${esc(t.ad)}</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}</div></header>
+${ft ? `<figure class="foto"><img src="/${ft.dosya}" alt="${esc(ft.alt)}" width="${ft.w}" height="${ft.h}" fetchpriority="high"><figcaption>Fotoğraf: <a href="${esc(ft.sayfa)}" rel="noopener">${esc(ft.yazar)}</a>, Wikimedia Commons, ${ft.lisansUrl ? `<a href="${esc(ft.lisansUrl)}" rel="noopener">${esc(ft.lisans)}</a>` : esc(ft.lisans)} (kırpıldı)${ft.not ? ` · ${esc(ft.not)}` : ''}</figcaption></figure>` : ''}
 ${t.kisimlar.map(k => `<section class="card trf">${cok && str(k.ad) ? `<h2 class="lbl" style="margin:0">${esc(k.ad)}</h2>` : ''}<h3>Malzemeler</h3><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Yapılışı</h3><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
 ${str(t.ipucu) ? `<section class="card"><p class="ipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p></section>` : ''}
 ${paylas(`${t.ad} tarifi:`, url)}
 ${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim başka ne pişirilir?</h2><div class="tarifler">${benzer.map(kart).join('')}</div><a href="/yemek-tarifleri/" style="font-weight:600;text-decoration:none;display:inline-block;margin-top:12px">Tüm tarifler →</a></section>` : ''}`,
     });
-    trSayfalari.push({ yol: `yemek-tarifleri/${t.slug}/` });
+    trSayfalari.push({ yol: `yemek-tarifleri/${t.slug}/`, resim: ft?.dosya });
   }
   if (tarifler.length) {
     const simdi = tarifler.filter(t => str(t.mevsim).includes(ses)), diger = tarifler.filter(t => !str(t.mevsim).includes(ses));
@@ -591,7 +612,7 @@ if (TK) {
   const kisa = t => [{ day: 'numeric', month: 'short' }, { weekday: 'short' }].map(o => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' }));
   const gunKisa = t => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'short', timeZone: 'UTC' });
   const diyanet = `<a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>`;
-  const takvimLinkleri = haric => `<section class="card"><h2 class="lbl" style="margin:0">${yil} takvimi</h2><div class="ilce">${[['ramazan-imsakiyesi', `${yil} Ramazan imsakiyesi`], ['dini-gunler', `${yil} dini günler ve kandiller`], ['resmi-tatiller', `${yil} resmî tatiller`], ['namaz-vakitleri', 'Bugünün namaz vakitleri']].filter(x => x[0] !== haric).map(([y, a]) => `<a href="/${y}/">${a}</a>`).join('')}</div></section>`;
+  const takvimLinkleri = haric => `<section class="card"><h2 class="lbl" style="margin:0">${yil} takvimi</h2><div class="ilce">${[['ramazan-imsakiyesi', `${yil} Ramazan imsakiyesi`], ['dini-gunler', `${yil} dini günler ve kandiller`], ['resmi-tatiller', `${yil} resmî tatiller`], [`${yil}-takvimi`, `${yil} takvimi (PDF)`], ['namaz-vakitleri', 'Bugünün namaz vakitleri']].filter(x => x[0] !== haric).map(([y, a]) => `<a href="/${y}/">${a}</a>`).join('')}</div></section>`;
   // Listeyi bugüne göre işaretler: geçen günler soluk, sıradaki satır rozetli (data-t = başlangıç, data-s = bitiş)
   const siradakiBetik = `<script>
 (function () {
@@ -609,7 +630,7 @@ if (TK) {
   const basit = (yol, ad, o) => {
     sayfaYaz(`${yol}/index.html`, { ...o, crumb: `<a href="/">Ana sayfa</a> › ${esc(ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], [ad, `${SITE_URL}/${yol}/`]])), script: PAYLAS_BETIK + (o.script || '') });
-    takvimSayfalari.push({ yol: `${yol}/`, pr: '0.8' });
+    takvimSayfalari.push({ yol: `${yol}/`, pr: '0.8', resim: [`gorsel/${yol}.jpg`].find(f => fs.existsSync(P(f))) });
   };
 
   basit('dini-gunler', `${yil} dini günler`, {
@@ -638,6 +659,38 @@ ${paylas(`${yil} resmî tatil günleri:`, `${SITE_URL}/resmi-tatiller/`)}
 ${takvimLinkleri('resmi-tatiller')}`,
   });
 
+  // ---- /{yıl}-takvimi/: resmî tatilli yıllık takvim; resim ve yazdırılabilir PDF (scripts/make-gorsel.py) ----
+  {
+    const yol = `${yil}-takvimi`, gg = t => new Date(t + 'T12:00:00Z'), iso = d => d.toISOString().slice(0, 10), tamG = {}, yarim = {};
+    for (const [b, s, a, sure] of TK.resmi) {
+      for (let d = gg(b); iso(d) <= s; d.setUTCDate(d.getUTCDate() + 1)) (tamG[iso(d)] ??= a);
+      if (/itibaren/.test(sure)) { delete tamG[b]; yarim[b] = a; }
+    }
+    const haftaIci = t => ![0, 6].includes(gg(t).getUTCDay());
+    const say = f => (Object.keys(tamG).filter(f).length + Object.keys(yarim).filter(f).length / 2).toLocaleString('tr-TR');
+    const aylar = Array.from({ length: 12 }, (_, m) => {
+      const ilk = gg(`${yil}-${String(m + 1).padStart(2, '0')}-01`), bos = (ilk.getUTCDay() + 6) % 7; let h = '<s></s>'.repeat(bos);
+      for (const d = new Date(ilk); d.getUTCMonth() === m; d.setUTCDate(d.getUTCDate() + 1)) { const t = iso(d), a = tamG[t] || yarim[t]; h += `<span data-g="${t}"${a ? ` title="${esc(a)}"` : ''} class="${tamG[t] ? 'tt' : yarim[t] ? 'ty' : haftaIci(t) ? '' : 'hs'}">${d.getUTCDate()}</span>`; }
+      return `<div><h3>${ilk.toLocaleDateString('tr-TR', { month: 'long', timeZone: 'UTC' })}</h3><div class="tg">${['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(x => `<b>${x}</b>`).join('')}${h}</div></div>`;
+    }).join('');
+    const dosya = `/gorsel/${yil}-takvimi`, varJ = fs.existsSync(P(dosya.slice(1) + '.jpg')), varP = fs.existsSync(P(dosya.slice(1) + '.pdf'));
+    basit(yol, `${yil} takvimi`, {
+      baslik: `${yil} Takvimi: Resmî Tatiller, Bayramlar ve Yazdırılabilir PDF`,
+      aciklama: `${yil} yıllık takvim: 12 ay tek sayfada, resmî tatiller işaretli. Ramazan ${uzun(R.bas)}, Ramazan Bayramı ${uzun(R.bayram)}, Kurban Bayramı 16 Mayıs. Resim ve A4 PDF olarak ücretsiz indirin.`,
+      script: `<script>(function () { const b = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date()); document.querySelector('[data-g="' + b + '"]')?.classList.add('bg'); })();</script>` + RESIM_BETIK,
+      govde: `<style>.yt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 26px}.yt h3{margin:0 0 4px;font-size:17px}.tg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:15px;row-gap:2px;font-variant-numeric:tabular-nums}.tg b{font-size:11px;color:var(--mute)}.tg s{text-decoration:none}.tg span{line-height:28px;border-radius:7px}.tg .hs{color:#D3312B}.tg .tt{background:#D3312B;color:#fff;font-weight:700}.tg .ty{box-shadow:inset 0 0 0 2px #D3312B;font-weight:700}.tg .bg{outline:2px solid var(--accent)}@media (prefers-color-scheme:dark){.tg .hs{color:#FF8A84}}</style>
+<header><h1 class="disp">${yil} takvimi</h1><div class="sub"><span>Resmî tatiller kırmızı, arefe ve yarım günler çerçeveli</span></div></header>
+${varJ || varP ? `<div class="share">${varP ? `<a class="wa" href="${dosya}.pdf" download>PDF indir (A4)</a>` : ''}${varJ ? `<a href="${dosya}.jpg" download>Resim indir</a><button type="button" data-resim="${dosya}.jpg" data-metin="${yil} takvimi: buguneoldu.com" hidden>Resmi paylaş</button>` : ''}</div>` : ''}
+<section class="card"><div class="yt">${aylar}</div></section>
+<section class="card"><h2 class="lbl" style="margin:0">${yil} yılında kaç gün resmî tatil var?</h2><p class="info">${yil} yılında toplam ${say(() => true)} gün resmî tatil var; bunun ${say(haftaIci)} günü hafta içine denk geliyor. Yılbaşı, 23 Nisan, 30 Ağustos ve 29 Ekim hafta sonuyla birleştiği için üç günlük tatil oluyor. Ramazan Bayramı ${uzun(R.bayram)} ${gunAd(R.bayram)}, Kurban Bayramı 16 Mayıs Pazar günü başlıyor.</p>
+<table class="tbl"><thead><tr><th>Tatil</th><th>Tarih</th><th>Gün</th></tr></thead><tbody>${TK.resmi.map(([b, s, a]) => `<tr><td>${esc(a)}</td><td>${b === s ? uzun(b) : b.slice(0, 7) === s.slice(0, 7) ? `${+b.slice(8)}–${uzun(s)}` : `${uzun(b)} – ${uzun(s)}`}</td><td>${b === s ? gunAd(b) : `${gunKisa(b)} – ${gunKisa(s)}`}</td></tr>`).join('')}</tbody></table>
+<div class="src">Kaynak: 2429 sayılı Kanun · Bayram tarihleri: ${diyanet}</div></section>
+${varJ ? `<section class="card"><h2 class="lbl" style="margin:0">Resim olarak ${yil} takvimi</h2><a href="${dosya}.jpg"><img src="${dosya}.jpg" alt="${yil} takvimi: resmî tatiller işaretli 12 aylık takvim" width="1588" height="2244" loading="lazy" style="width:100%;height:auto;border-radius:12px"></a></section>` : ''}
+${paylas(`${yil} takvimi ve resmî tatiller:`, `${SITE_URL}/${yol}/`)}
+${takvimLinkleri(yol)}`,
+    });
+  }
+
   if (IM && IM.gunler.length) {
     const G = IM.gunler, bas = 'ramazan-imsakiyesi', imIller = iller.filter(il => IM.iller[il.slug]?.length === G.length && IM.iller[il.slug].every(vakitOk));
     const baslar = `${uzun(G[0])} ${gunAd(G[0])}`;
@@ -645,12 +698,14 @@ ${takvimLinkleri('resmi-tatiller')}`,
     for (const il of imIller) {
       const v = IM.iller[il.slug], yol = `${bas}/${il.slug}/`;
       const sure = t => { const d = x => +x.slice(0, 2) * 60 + +x.slice(3), f = d(t[4]) - d(t[0]); return `${Math.floor(f / 60)} saat ${f % 60} dakika`; };
+      const resim = `gorsel/imsakiye/${il.slug}.jpg`, resimVar = fs.existsSync(P(resim));
       sayfaYaz(yol + 'index.html', {
+        gorsel: { dosya: `gorsel/og/imsakiye-${il.slug}.jpg`, w: 1200, h: 630 },
         baslik: `${il.ad} İmsakiye ${yil}: Sahur ve İftar Vakitleri`,
-        aciklama: `${il.ad} Ramazan imsakiyesi ${yil}: ilk gün ${uzun(G[0])}, imsak ${v[0][0]}, iftar ${v[0][4]}. ${G.length} günün sahur ve iftar saatleri, iftara kalan süre, yazdırılabilir tablo.`,
+        aciklama: `${il.ad} Ramazan imsakiyesi ${yil}: ilk gün ${uzun(G[0])}, imsak ${v[0][0]}, iftar ${v[0][4]}. ${G.length} günün sahur ve iftar saatleri; resim olarak indir, WhatsApp'ta paylaş veya yazdır.`,
         crumb: `<a href="/">Ana sayfa</a> › <a href="/${bas}/">Ramazan imsakiyesi</a> › ${esc(il.ad)}`,
         ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Ramazan imsakiyesi', `${SITE_URL}/${bas}/`], [il.ad, `${SITE_URL}/${yol}`]])),
-        script: PAYLAS_BETIK + `<script>
+        script: PAYLAS_BETIK + RESIM_BETIK + `<script>
 (function () {
   const V = ${JSON.stringify(Object.fromEntries(G.map((g, i) => [g, [v[i][0], v[i][4]]])))}, BAS = '${G[0]}', SON = '${G.at(-1)}';
   const dk = s => +s.slice(0, 2) * 60 + +s.slice(3), yaz = f => (f >= 60 ? Math.floor(f / 60) + ' sa ' : '') + f % 60 + ' dk';
@@ -672,17 +727,18 @@ ${takvimLinkleri('resmi-tatiller')}`,
         govde: `<style>@media (max-width:420px){.tbl th,.tbl td{padding:8px 2px;font-size:13px}.tbl th{font-size:10px;letter-spacing:0}}.bugun td{background:var(--okBg);font-weight:700}@media print{body{background:#fff;color:#000}.crumb,.share,.ekran,footer,.badge{display:none!important}.wrap{padding:0;gap:6px}.card{border:0;padding:0}.tbl th,.tbl td{padding:3px 4px;font-size:12px;color:#000}}</style>
 <header><h1 class="disp">${esc(il.ad)} imsakiye ${yil}</h1><div class="sub"><span>${uzun(G[0])} – ${uzun(G.at(-1))}</span><span class="badge" id="sayac"></span></div></header>
 <section class="card ekran"><div class="tiles"><div class="tile"><span>İlk imsak</span><b>${v[0][0]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>İlk iftar</span><b>${v[0][4]}</b><small>${uzun(G[0])}</small></div><div class="tile"><span>Son iftar</span><b>${v.at(-1)[4]}</b><small>${uzun(G.at(-1))}</small></div></div></section>
+<div class="share">${resimVar ? `<button type="button" class="wa" data-resim="/${resim}" data-metin="${esc(il.ad)} imsakiye ${yil}: ${SITE_URL}/${yol}" hidden>Resim olarak paylaş</button><a href="/${resim}" download>Resmi indir</a>` : ''}<button type="button" id="yazdir">Yazdır</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">${esc(il.ad)} sahur ve iftar vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>İftar</th><th>Yatsı</th></tr></thead><tbody>
 ${G.map((g, i) => `<tr data-g="${g}"><td style="white-space:nowrap">${esc(kisa(g)[0])}<br><small>${esc(kisa(g)[1])}${g === R.kadir ? '<br>Kadir' : ''}</small></td>${v[i].map(x => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table><div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a> · buguneoldu.com</div></section>
-<div class="share"><button type="button" id="yazdir">İmsakiyeyi yazdır</button></div>
 ${paylas(`${il.ad} imsakiye ${yil}:`, `${SITE_URL}/${yol}`)}
 <section class="card ekran"><h2 class="lbl" style="margin:0">${esc(il.ad)} için Ramazan bilgileri</h2><p class="info">${esc(bulunma(il.ad))} Ramazan'ın ilk günü imsak ${v[0][0]}, iftar ${v[0][4]}; oruç ${sure(v[0])} sürer. Son gün imsak ${v.at(-1)[0]}, iftar ${v.at(-1)[4]}; süre ${sure(v.at(-1))} olur. Kadir Gecesi ${uzun(R.kadir)} ${gunAd(R.kadir)} akşamı, Ramazan Bayramı'nın ilk günü ${uzun(R.bayram)} ${gunAd(R.bayram)}.</p></section>
+${resimVar ? `<section class="card ekran"><h2 class="lbl" style="margin:0">Resim olarak ${esc(il.ad)} imsakiyesi</h2><a href="/${resim}"><img src="/${resim}" alt="${esc(il.ad)} ${yil} Ramazan imsakiyesi: sahur ve iftar vakitleri tablosu" width="1080" height="1620" loading="lazy" style="width:100%;max-width:520px;height:auto;border-radius:12px;display:block;margin:0 auto"></a></section>` : ''}
 <div class="ekran">${ilBaglantiKarti(il, '')}</div>
 <div class="ekran">${takvimLinkleri('')}</div>
 <div class="ekran">${not}</div>`,
       });
-      takvimSayfalari.push({ yol, pr: '0.7' });
+      takvimSayfalari.push({ yol, pr: '0.7', resim: resimVar ? resim : null });
     }
     const buyuk = ['istanbul', 'ankara', 'izmir', 'bursa', 'antalya', 'konya', 'adana', 'sanliurfa', 'gaziantep', 'kocaeli'].map(s => imIller.find(x => x.slug === s)).filter(Boolean);
     basit(bas, 'Ramazan imsakiyesi', {
@@ -729,7 +785,7 @@ if (TK) {
 ${gelen.length ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Hangi özel güne kaç gün var?</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${gelen.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${bicim(t, { day: 'numeric', month: 'short', weekday: 'short' })}</td><td>${kalan(t)}</td></tr>`).join('')}</tbody></table><div class="src">Dini günler: <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a></div></section>` : ''}
 ${th ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Tarihte bugün: ${esc(str(th.yil))}</h2><p class="info">${esc(th.metin)}</p><div class="src">Kaynak: <a href="${esc(th.kaynak.url)}" rel="noopener">${esc(th.kaynak.ad)}</a> (${esc(th.kaynak.not)})</div></section>` : ''}
 ${paylas('Bugün günlerden ne?', `${SITE_URL}/bugun-ne-gunu/`)}
-<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/kac-gun-kaldi/">Ramazana kaç gün kaldı?</a></div></section>`,
+<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/${TK.yil}-takvimi/">${TK.yil} takvimi</a></div></section>`,
   });
   bugunSayfasi = true;
 }
@@ -779,9 +835,9 @@ const urls = [
   ...hvSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'hourly', pr: '0.6' })),
   ...(dovizSayfasi ? [{ loc: `${SITE_URL}/doviz-altin/`, lastmod: today, freq: 'hourly', pr: '0.7' }] : []),
   ...(trSayfalari.length ? [{ loc: `${SITE_URL}/yemek-tarifleri/`, lastmod: null, freq: 'monthly', pr: '0.6' }] : []),
-  ...trSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'monthly', pr: '0.5' })),
+  ...trSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, resim: s.resim, lastmod: null, freq: 'monthly', pr: '0.5' })),
   ...nmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
-  ...takvimSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: null, freq: 'weekly', pr: s.pr })),
+  ...takvimSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, resim: s.resim, lastmod: null, freq: 'weekly', pr: s.pr })),
   ...ilceNmSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.5' })),
   // İlçe hava sayfaları bilerek yok (noindex): yeni sitede Google'ın tarama payı eczane, namaz ve imsakiyeye kalsın (18.12.2026)
   ...(bugunSayfasi ? [{ loc: `${SITE_URL}/bugun-ne-gunu/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
@@ -800,8 +856,8 @@ for (const u of urls) (bolumler[bolum(u.loc)] ??= []).push(u);
 const yazFarkliysa = (f, s) => { if (!fs.existsSync(P(f)) || fs.readFileSync(P(f), 'utf8') !== s) fs.writeFileSync(P(f), s); };
 for (const f of fs.readdirSync(ROOT).filter(f => /^sitemap-[a-z-]+\.xml$/.test(f) && !bolumler[f.slice(8, -4)])) fs.rmSync(P(f));
 for (const [b, l] of Object.entries(bolumler)) yazFarkliysa(`sitemap-${b}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${l.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${l.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority>${u.resim ? `<image:image><image:loc>${SITE_URL}/${u.resim}</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 yazFarkliysa('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
