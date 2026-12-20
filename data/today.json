@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T17:45:22.453Z",
+ "updatedAt": "2026-12-20T18:01:23.554Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.17
    }
   ],
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46809,
-  "try": 2405699,
-  "degisim": -0.04,
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "usd": 46692,
+  "try": 2399705,
+  "degisim": -0.17,
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "hava": {
   "kaynak": {
@@ -2404,10 +2404,16 @@
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Avrupa'daki bazı teşkilatların, Rusya'yla paylaşabileceği endişesiyle ABD'den istihbarat gizlediği iddiası",
-  "link": "https://www.aa.com.tr/tr/dunya/avrupadaki-bazi-teskilatlarin-rusyayla-paylasabilecegi-endisesiyle-abdden-istihbarat-gizledigi-iddiasi/4165349",
-  "zaman": "2026-12-20T17:33:54.000Z",
+  "baslik": "DMM'den \"Türk F-16'ları Somali federal güçlerini yanlışlıkla bombaladı\" iddialarına yalanlama",
+  "link": "https://www.aa.com.tr/tr/gundem/dmmden-turk-f-16lari-somali-federal-guclerini-yanlislikla-bombaladi-iddialarina-yalanlama/4165352",
+  "zaman": "2026-12-20T17:52:17.000Z",
   "liste": [
+   {
+    "baslik": "DMM'den \"Türk F-16'ları Somali federal güçlerini yanlışlıkla bombaladı\" iddialarına yalanlama",
+    "link": "https://www.aa.com.tr/tr/gundem/dmmden-turk-f-16lari-somali-federal-guclerini-yanlislikla-bombaladi-iddialarina-yalanlama/4165352",
+    "zaman": "2026-12-20T17:52:17.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Avrupa'daki bazı teşkilatların, Rusya'yla paylaşabileceği endişesiyle ABD'den istihbarat gizlediği iddiası",
     "link": "https://www.aa.com.tr/tr/dunya/avrupadaki-bazi-teskilatlarin-rusyayla-paylasabilecegi-endisesiyle-abdden-istihbarat-gizledigi-iddiasi/4165349",
@@ -2424,12 +2430,6 @@
     "baslik": "\"43. Uluslararası İstanbul Kitap Fuarı\" sona erdi",
     "link": "https://www.aa.com.tr/tr/kultur/43-uluslararasi-istanbul-kitap-fuari-sona-erdi/4165343",
     "zaman": "2026-12-20T17:24:26.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Nijerya'da 10 ayda kızamık salgını nedeniyle 119 çocuk hayatını kaybetti",
-    "link": "https://www.aa.com.tr/tr/dunya/nijeryada-10-ayda-kizamik-salgini-nedeniyle-119-cocuk-hayatini-kaybetti/4165335",
-    "zaman": "2026-12-20T17:09:26.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "namaz": {
   "kaynak": {
@@ -3938,7 +3938,7 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-20 20:45:02",
+  "zaman": "2026-12-20 21:00:03",
   "satirlar": [
    {
     "kod": "gram-altin",
@@ -3953,7 +3953,7 @@
     "degisim": -1.01
    }
   ],
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "superlig": {
   "kaynak": {
@@ -5337,10 +5337,11 @@
     "saat": "19:00",
     "ev": "Beşiktaş",
     "deplasman": "Rizespor",
+    "skor": "3 – 0",
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317926"
    }
   ],
-  "alindi": "2026-12-20T17:45:22.453Z"
+  "alindi": "2026-12-20T18:01:23.554Z"
  },
  "tv": {
   "kaynak": {
