@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T14:31:16.299Z",
+ "updatedAt": "2026-12-20T14:42:28.676Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.17
    }
   ],
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 46471,
-  "try": 2388303,
-  "degisim": -1.59,
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "usd": 46236,
+  "try": 2376231,
+  "degisim": -2.2,
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,23 @@
     ]
    }
   },
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Kathimerini gazetesi: ABD Başkanı Trump, Türkiye'nin F-35 programına dönüşünün hızlanmasını istiyor",
-  "link": "https://www.aa.com.tr/tr/dunya/kathimerini-gazetesi-abd-baskani-trump-turkiyenin-f-35-programina-donusunun-hizlanmasini-istiyor/4165209",
-  "zaman": "2026-12-20T14:01:10.000Z",
+  "baslik": "İsrail'in yardım girişini kısıtladığı Gazze'de bir bebek daha soğuktan hayatını kaybetti",
+  "link": "https://www.aa.com.tr/tr/dunya/israilin-yardim-girisini-kisitladigi-gazzede-bir-bebek-daha-soguktan-hayatini-kaybetti/4165238",
+  "zaman": "2026-12-20T14:30:43.000Z",
   "liste": [
+   {
+    "baslik": "İsrail'in yardım girişini kısıtladığı Gazze'de bir bebek daha soğuktan hayatını kaybetti",
+    "link": "https://www.aa.com.tr/tr/dunya/israilin-yardim-girisini-kisitladigi-gazzede-bir-bebek-daha-soguktan-hayatini-kaybetti/4165238",
+    "zaman": "2026-12-20T14:30:43.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Kathimerini gazetesi: ABD Başkanı Trump, Türkiye'nin F-35 programına dönüşünün hızlanmasını istiyor",
     "link": "https://www.aa.com.tr/tr/dunya/kathimerini-gazetesi-abd-baskani-trump-turkiyenin-f-35-programina-donusunun-hizlanmasini-istiyor/4165209",
@@ -2424,12 +2430,6 @@
     "baslik": "Malatya İkizce'de deprem konutlarının son etabında teslimler başlıyor",
     "link": "https://www.aa.com.tr/tr/gundem/malatya-ikizcede-deprem-konutlarinin-son-etabinda-teslimler-basliyor/4165186",
     "zaman": "2026-12-20T13:34:03.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İran'da enerji tasarrufu kapsamında tüm kamu kurumları salı günü tatil edildi",
-    "link": "https://www.aa.com.tr/tr/dunya/iranda-enerji-tasarrufu-kapsaminda-tum-kamu-kurumlari-sali-gunu-tatil-edildi/4165182",
-    "zaman": "2026-12-20T13:31:49.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -1.01
    }
   ],
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "superlig": {
   "kaynak": {
@@ -5339,7 +5339,7 @@
     "kaynak_url": "https://www.tff.org/Default.aspx?pageID=29&macId=317926"
    }
   ],
-  "alindi": "2026-12-20T14:31:16.299Z"
+  "alindi": "2026-12-20T14:42:28.676Z"
  },
  "tv": {
   "kaynak": {
