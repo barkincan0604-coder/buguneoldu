@@ -94,7 +94,7 @@ footer a{color:inherit}
 <div class="sub"><span id="gun">22 Aralık Salı</span><span class="badge" id="sonraki"></span></div></header>
 <section class="card"><div class="tiles" id="vakit"><div class="tile"><span>İmsak</span><b>06:56</b></div><div class="tile"><span>Güneş</span><b>08:26</b></div><div class="tile"><span>Öğle</span><b>13:18</b></div><div class="tile"><span>İkindi</span><b>15:39</b></div><div class="tile"><span>Akşam</span><b>17:59</b></div><div class="tile"><span>Yatsı</span><b>19:25</b></div></div>
 <div class="src">Kaynak: <a href="https://aladhan.com/" rel="noopener">Aladhan (Diyanet yöntemi)</a></div></section>
-
+<section class="card"><h2 class="lbl" style="margin:0">Yarın (23 Aralık Çarşamba)</h2><table class="tbl"><thead><tr><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody><tr><td>06:56</td><td>08:27</td><td>13:18</td><td>15:39</td><td>18:00</td><td>19:25</td></tr></tbody></table></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=%C3%87anakkale%20namaz%20vakitleri%20bug%C3%BCn%3A%20https%3A%2F%2Fbuguneoldu.com%2Fnamaz-vakitleri%2Fcanakkale%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/namaz-vakitleri/canakkale/" data-metin="Çanakkale namaz vakitleri bugün:" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/namaz-vakitleri/canakkale/">Bağlantıyı kopyala</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">Çanakkale aylık namaz vakitleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody>
 <tr><td>22 Ara Sal</td><td>06:56</td><td>08:26</td><td>13:18</td><td>15:39</td><td>17:59</td><td>19:25</td></tr>
@@ -118,7 +118,7 @@ document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) {
 document.querySelectorAll('[data-kopyala]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.dataset.kopyala).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Bağlantıyı kopyala', 2000); }));
 </script><script>
 (function () {
-  const V = {"2026-12-22":["06:56","08:26","13:18","15:39","17:59","19:25"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
+  const V = {"2026-12-22":["06:56","08:26","13:18","15:39","17:59","19:25"],"2026-12-23":["06:56","08:27","13:18","15:39","18:00","19:25"]}, AD = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'];
   const ciz = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
     const gun = p.year + '-' + p.month + '-' + p.day, dk = +p.hour * 60 + +p.minute, t = V[gun];
