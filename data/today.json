@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T18:31:15.288Z",
+ "updatedAt": "2026-12-22T18:40:14.933Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.01
    }
   ],
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45129,
-  "try": 2322404,
-  "degisim": 0.77,
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "usd": 45202,
+  "try": 2326492,
+  "degisim": 0.91,
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "İsrail, Suriye'nin Dera ili kırsalında askeri tahkimat yapıyor",
-  "link": "https://www.aa.com.tr/tr/dunya/israil-suriyenin-dera-ili-kirsalinda-askeri-tahkimat-yapiyor/4167746",
-  "zaman": "2026-12-22T18:27:57.000Z",
+  "baslik": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
+  "link": "https://www.aa.com.tr/tr/spor/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti/4167753",
+  "zaman": "2026-12-22T18:36:43.000Z",
   "liste": [
+   {
+    "baslik": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
+    "link": "https://www.aa.com.tr/tr/spor/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti/4167753",
+    "zaman": "2026-12-22T18:36:43.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İsrail, UNRWA'nın Doğu Kudüs'te el konulan genel merkezini askeri tesise dönüştürüyor",
+    "link": "https://www.aa.com.tr/tr/dunya/israil-unrwanin-dogu-kuduste-el-konulan-genel-merkezini-askeri-tesise-donusturuyor/4167747",
+    "zaman": "2026-12-22T18:30:40.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "İsrail, Suriye'nin Dera ili kırsalında askeri tahkimat yapıyor",
     "link": "https://www.aa.com.tr/tr/dunya/israil-suriyenin-dera-ili-kirsalinda-askeri-tahkimat-yapiyor/4167746",
@@ -2418,18 +2430,6 @@
     "baslik": "BM: Hürmüz Boğazı mekanizmasına ilişkin görüşmelerde açık ilerleme kaydedildi",
     "link": "https://www.aa.com.tr/tr/dunya/bm-hurmuz-bogazi-mekanizmasina-iliskin-gorusmelerde-acik-ilerleme-kaydedildi/4167744",
     "zaman": "2026-12-22T18:25:43.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Meddahlık geleneği Rami Kütüphanesi'nde yeni anlatıcılarla yaşatılacak",
-    "link": "https://www.aa.com.tr/tr/kultur/meddahlik-gelenegi-rami-kutuphanesinde-yeni-anlaticilarla-yasatilacak/4167727",
-    "zaman": "2026-12-22T18:20:21.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İsrail'in Gazze'ye düzenlediği saldırıda bir hemşire hayatını kaybetti, 4 sağlık çalışanı yaralandı",
-    "link": "https://www.aa.com.tr/tr/dunya/israilin-gazzeye-duzenledigi-saldirida-bir-hemsire-hayatini-kaybetti-4-saglik-calisani-yaralandi/4167726",
-    "zaman": "2026-12-22T18:19:45.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.33
    }
   ],
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "superlig": {
   "kaynak": {
@@ -5300,7 +5300,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-22T18:31:15.288Z"
+  "alindi": "2026-12-22T18:40:14.933Z"
  },
  "tv": {
   "kaynak": {
