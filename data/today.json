@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T08:52:34.695Z",
+ "updatedAt": "2026-12-22T09:01:14.968Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.11
    }
   ],
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 45436,
-  "try": 2338259,
-  "degisim": -0.25,
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "usd": 45483,
+  "try": 2341075,
+  "degisim": 0.33,
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "hava": {
   "kaynak": {
@@ -2404,10 +2404,16 @@
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Sultan 2. Selim'in mührü Edirne'de ziyaretçilerle buluşuyor",
-  "link": "https://www.aa.com.tr/tr/kultur/sultan-2-selimin-muhru-edirnede-ziyaretcilerle-bulusuyor/4166992",
-  "zaman": "2026-12-22T08:47:46.000Z",
+  "baslik": "Türkiye ile Birleşik Krallık arasındaki STA'da elektrikli araç ve pil kuralları güncellendi",
+  "link": "https://www.aa.com.tr/tr/ekonomi/turkiye-ile-birlesik-krallik-arasindaki-stada-elektrikli-arac-ve-pil-kurallari-guncellendi/4166997",
+  "zaman": "2026-12-22T08:50:31.000Z",
   "liste": [
+   {
+    "baslik": "Türkiye ile Birleşik Krallık arasındaki STA'da elektrikli araç ve pil kuralları güncellendi",
+    "link": "https://www.aa.com.tr/tr/ekonomi/turkiye-ile-birlesik-krallik-arasindaki-stada-elektrikli-arac-ve-pil-kurallari-guncellendi/4166997",
+    "zaman": "2026-12-22T08:50:31.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Sultan 2. Selim'in mührü Edirne'de ziyaretçilerle buluşuyor",
     "link": "https://www.aa.com.tr/tr/kultur/sultan-2-selimin-muhru-edirnede-ziyaretcilerle-bulusuyor/4166992",
@@ -2424,12 +2430,6 @@
     "baslik": "Pegasus 9 ayda 33,4 milyon yolcu taşıyarak gelirini 2,8 milyar avroya çıkardı",
     "link": "https://www.aa.com.tr/tr/ekonomi/pegasus-9-ayda-33-4-milyon-yolcu-tasiyarak-gelirini-2-8-milyar-avroya-cikardi/4166984",
     "zaman": "2026-12-22T08:43:29.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "ABD ordusu, Küba civarında askeri tatbikat yaptı",
-    "link": "https://www.aa.com.tr/tr/dunya/abd-ordusu-kuba-civarinda-askeri-tatbikat-yapti/4166974",
-    "zaman": "2026-12-22T08:36:43.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "namaz": {
   "kaynak": {
@@ -3938,22 +3938,22 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-22 11:45:02",
+  "zaman": "2026-12-22 12:00:03",
   "satirlar": [
    {
     "kod": "gram-altin",
     "ad": "Gram altın",
-    "deger": 5950.23,
-    "degisim": -0.56
+    "deger": 5960.18,
+    "degisim": -0.39
    },
    {
     "kod": "ceyrek-altin",
     "ad": "Çeyrek altın",
-    "deger": 9861,
-    "degisim": -0.56
+    "deger": 9877,
+    "degisim": -0.4
    }
   ],
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5280,7 +5280,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "superlig": {
   "kaynak": {
@@ -5300,7 +5300,7 @@
    }
   ],
   "maclar": [],
-  "alindi": "2026-12-22T08:52:34.695Z"
+  "alindi": "2026-12-22T09:01:14.968Z"
  },
  "tv": {
   "kaynak": {
