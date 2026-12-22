@@ -87,7 +87,11 @@
      ]
     }
    ],
-   "ipucu": "Ispanağı fazla pişirmeyin; rengi koyulaşıp lezzeti ağırlaşır."
+   "ipucu": "Ispanağı fazla pişirmeyin; rengi koyulaşıp lezzeti ağırlaşır.",
+   "benzer": [
+    "ispanak-kavurmasi",
+    "kiymali-semizotu"
+   ]
   },
   {
    "slug": "karniyarik",
@@ -123,7 +127,13 @@
      ]
     }
    ],
-   "ipucu": "Patlıcanları kızartmak yerine fırında közleyip yağsız da yapabilirsiniz."
+   "ipucu": "Patlıcanları kızartmak yerine fırında közleyip yağsız da yapabilirsiniz.",
+   "benzer": [
+    "imam-bayildi",
+    "patlican-musakka",
+    "ali-nazik",
+    "saksuka"
+   ]
   },
   {
    "slug": "tavuklu-sebzeli-makarna",
@@ -1040,7 +1050,12 @@
      ]
     }
    ],
-   "ipucu": "Fırında yapmak isterseniz aynı malzemeyi güveçte 180 °C'de 1 saat pişirin."
+   "ipucu": "Fırında yapmak isterseniz aynı malzemeyi güveçte 180 °C'de 1 saat pişirin.",
+   "benzer": [
+    "kis-turlusu",
+    "patlican-musakka",
+    "sebzeli-tavuk-guvec"
+   ]
   },
   {
    "slug": "yayla-corbasi-ve-kiymali-pide",
@@ -1368,7 +1383,13 @@
      ]
     }
    ],
-   "ipucu": "Yanına yoğurt ve turşu çok yakışır; ertesi gün ısıtıldığında daha da lezzetlenir."
+   "ipucu": "Yanına yoğurt ve turşu çok yakışır; ertesi gün ısıtıldığında daha da lezzetlenir.",
+   "benzer": [
+    "lahana-musakka",
+    "etli-kapuska",
+    "lahana-kavurmasi",
+    "lahana-sarmasi"
+   ]
   },
   {
    "slug": "zeytinyagli-yaprak-sarma",
@@ -1969,7 +1990,11 @@
      ]
     }
    ],
-   "ipucu": "Domatesler mevsiminde değilse şekeri biraz artırın; çorbanın ekşiliğini dengeler."
+   "ipucu": "Domatesler mevsiminde değilse şekeri biraz artırın; çorbanın ekşiliğini dengeler.",
+   "benzer": [
+    "brokoli-corbasi",
+    "domatesli-tost"
+   ]
   },
   {
    "slug": "mercimek-koftesi",
@@ -2219,6 +2244,304 @@
     }
    ],
    "ipucu": "Mercimeği önceden haşlamak gaz yapmasını azaltır ve bulgurla aynı anda pişmesini sağlar."
+  },
+  {
+   "slug": "lahana-musakka",
+   "ad": "Lahana musakka",
+   "ozet": "Haşlanmış beyaz lahananın kıymalı harçla kat kat dizilip fırınlandığı kış yemeği.",
+   "sure": 75,
+   "zorluk": "Orta",
+   "kisi": 5,
+   "mevsim": "ks",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 küçük boy beyaz lahana",
+      "300 g kıyma",
+      "1 adet soğan",
+      "2 diş sarımsak",
+      "1 yemek kaşığı domates salçası",
+      "2 adet domates (kışın 1 su bardağı domates konservesi)",
+      "3 yemek kaşığı sıvı yağ",
+      "1 su bardağı sıcak su",
+      "Tuz, karabiber, pul biber",
+      "Üzeri için 1 su bardağı rendelenmiş kaşar (isteğe bağlı)"
+     ],
+     "yapilis": [
+      "Lahanayı iri parçalara ayırın, tuzlu kaynar suda 5–6 dakika haşlayıp süzün.",
+      "Yağda soğanı kavurun, kıymayı ekleyip suyunu çekene kadar pişirin.",
+      "Sarımsağı, salçayı, domatesi ve baharatları ekleyip 5 dakika daha pişirin.",
+      "Fırın kabına lahananın yarısını dizin, harcın yarısını yayın; kalan lahana ve harçla bir kat daha yapın.",
+      "Sıcak suyu kenarından gezdirin, 190 °C fırında 35 dakika pişirin.",
+      "İsterseniz kaşarı serpip üzeri kızarana kadar 5–10 dakika daha fırında tutun."
+     ]
+    }
+   ],
+   "ipucu": "Haşlanan lahanayı iyice süzün; suyu kalırsa yemek sulu olur.",
+   "benzer": [
+    "kapuska",
+    "lahana-kavurmasi",
+    "patlican-musakka",
+    "lahana-sarmasi"
+   ]
+  },
+  {
+   "slug": "etli-kapuska",
+   "ad": "Etli kapuska",
+   "ozet": "Kuşbaşı etle ağır ağır pişen, kıymalısından daha doyurucu lahana yemeği.",
+   "sure": 90,
+   "zorluk": "Kolay",
+   "kisi": 5,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 küçük boy beyaz lahana",
+      "400 g kuşbaşı dana eti",
+      "1 adet soğan",
+      "1 yemek kaşığı domates salçası",
+      "1 yemek kaşığı biber salçası",
+      "3 yemek kaşığı pirinç",
+      "3 yemek kaşığı sıvı yağ",
+      "3 su bardağı sıcak su",
+      "Tuz, karabiber, pul biber"
+     ],
+     "yapilis": [
+      "Eti yağda, suyunu salıp çekene kadar kavurun.",
+      "Soğanı ekleyip pembeleşene kadar çevirin, salçaları katıp kokusu çıkana kadar kavurun.",
+      "2 su bardağı sıcak suyu ekleyin, kapağı kapalı kısık ateşte et yumuşayana kadar 45–50 dakika pişirin.",
+      "İnce doğranmış lahanayı ekleyin, sönene kadar karıştırın.",
+      "Pirinci, kalan suyu ve baharatları ekleyip kısık ateşte 25–30 dakika pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Lahana kendi suyunu salar; suyu baştan fazla koymayın, gerekirse sonradan sıcak su ekleyin.",
+   "benzer": [
+    "kapuska",
+    "lahana-musakka",
+    "lahana-sarmasi",
+    "tas-kebabi"
+   ]
+  },
+  {
+   "slug": "lahana-kavurmasi",
+   "ad": "Lahana kavurması",
+   "ozet": "Beyaz lahana, soğan ve pul biberle yarım saatte hazırlanan etsiz tava yemeği.",
+   "sure": 30,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "Yarım orta boy beyaz lahana",
+      "1 adet büyük soğan",
+      "1 adet havuç",
+      "3 yemek kaşığı zeytinyağı",
+      "1 tatlı kaşığı domates salçası",
+      "Tuz, karabiber, pul biber",
+      "Yanına yoğurt"
+     ],
+     "yapilis": [
+      "Lahanayı ince şeritler halinde doğrayın, soğanı yarım ay kesin, havucu rendeleyin.",
+      "Geniş tavada soğanı zeytinyağında yumuşayana kadar kavurun.",
+      "Havucu ve salçayı ekleyip 2 dakika çevirin.",
+      "Lahanayı ekleyin, orta ateşte ara ara karıştırarak 15–18 dakika kavurun.",
+      "Tuzunu ve baharatlarını ekleyip ocaktan alın, yoğurtla servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Tuzu en sona bırakın; başta eklerseniz lahana suyunu salar, kavrulmak yerine haşlanır.",
+   "benzer": [
+    "kapuska",
+    "lahana-musakka",
+    "ispanak-kavurmasi",
+    "firinda-karnabahar"
+   ]
+  },
+  {
+   "slug": "ispanak-kavurmasi",
+   "ad": "Ispanak kavurması",
+   "ozet": "Çiğden kavrulan ıspanak, soğan ve isteyene yumurta: 20 dakikalık hafif yemek.",
+   "sure": 20,
+   "zorluk": "Kolay",
+   "kisi": 3,
+   "mevsim": "ki",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "750 g ıspanak",
+      "1 adet büyük soğan",
+      "2 diş sarımsak",
+      "3 yemek kaşığı zeytinyağı",
+      "Tuz, karabiber, pul biber",
+      "2 adet yumurta (isteğe bağlı)",
+      "Yanına yoğurt"
+     ],
+     "yapilis": [
+      "Ispanağı bol suda birkaç kez yıkayın, süzüp iri doğrayın.",
+      "Soğanı zeytinyağında pembeleşene kadar kavurun, sarımsağı ekleyin.",
+      "Ispanağı haşlamadan, avuç avuç tavaya ekleyin; söndükçe kalanını katın.",
+      "Yüksek ateşte suyunu çekene kadar 6–8 dakika kavurun, tuzunu ve baharatını ekleyin.",
+      "İsterseniz ortasını açıp yumurtaları kırın, kapağı kapalı 3 dakika pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Ateşi kısmayın: ıspanak yüksek ateşte suyunu çabuk çeker, rengi canlı kalır.",
+   "benzer": [
+    "kiymali-ispanak",
+    "lahana-kavurmasi",
+    "kiymali-semizotu",
+    "cilbir"
+   ]
+  },
+  {
+   "slug": "kis-turlusu",
+   "ad": "Kış türlüsü",
+   "ozet": "Pırasa, havuç, patates, kereviz ve karnabaharla yapılan kış sebzeleri türlüsü.",
+   "sure": 60,
+   "zorluk": "Kolay",
+   "kisi": 5,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 adet pırasa",
+      "2 adet havuç",
+      "2 adet patates",
+      "1 küçük kereviz",
+      "Yarım küçük karnabahar",
+      "1 adet soğan",
+      "1 yemek kaşığı domates salçası",
+      "4 yemek kaşığı zeytinyağı",
+      "1,5 su bardağı sıcak su",
+      "Yarım limonun suyu",
+      "Tuz, karabiber, kekik"
+     ],
+     "yapilis": [
+      "Kerevizi küp doğrayıp kararmaması için limonlu suda bekletin; diğer sebzeleri iri doğrayın.",
+      "Soğanı zeytinyağında kavurun, salçayı ekleyip kokusu çıkana kadar çevirin.",
+      "Havuç ve kerevizi ekleyip 5 dakika karıştırın.",
+      "Patates ve pırasayı, sıcak suyu, tuzu ve baharatları ekleyin; kapağı kapalı kısık ateşte 20 dakika pişirin.",
+      "Karnabaharı en üste koyun, sebzeler yumuşayana kadar 12–15 dakika daha pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Karnabaharı sona bırakın, erken konursa dağılır. Türlüyü 10 dakika dinlendirip servis edin.",
+   "benzer": [
+    "turlu",
+    "zeytinyagli-kereviz",
+    "zeytinyagli-pirasa",
+    "firinda-karnabahar"
+   ]
+  },
+  {
+   "slug": "pirasa-musakka",
+   "ad": "Pırasa musakka",
+   "ozet": "Pırasayı sevmeyene de yediren, kıymalı ve beşamelli fırın yemeği.",
+   "sure": 70,
+   "zorluk": "Orta",
+   "kisi": 5,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 kg pırasa",
+      "300 g kıyma",
+      "1 adet soğan",
+      "1 yemek kaşığı domates salçası",
+      "3 yemek kaşığı sıvı yağ",
+      "Tuz, karabiber",
+      "Beşamel için 2 yemek kaşığı tereyağı",
+      "Beşamel için 2 yemek kaşığı un",
+      "Beşamel için 2 su bardağı süt",
+      "1 su bardağı rendelenmiş kaşar"
+     ],
+     "yapilis": [
+      "Pırasaları 2 cm doğrayıp yıkayın, tuzlu kaynar suda 6–7 dakika haşlayıp iyice süzün.",
+      "Yağda soğanı ve kıymayı kavurun, salçayı ve baharatları ekleyip 5 dakika pişirin.",
+      "Tereyağında unu 2 dakika kavurun, sütü azar azar ekleyip koyulaşana kadar çırpın, tuzunu verin.",
+      "Fırın kabına pırasanın yarısını, kıymalı harcı ve kalan pırasayı kat kat yayın.",
+      "Beşameli dökün, kaşarı serpin; 190 °C fırında üzeri kızarana kadar 25–30 dakika pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Fırından çıkınca 10 dakika bekletin, dilimler dağılmadan çıkar.",
+   "benzer": [
+    "zeytinyagli-pirasa",
+    "lahana-musakka",
+    "patlican-musakka",
+    "firinda-karnabahar"
+   ]
+  },
+  {
+   "slug": "domatesli-tost",
+   "ad": "Domatesli tost",
+   "ozet": "Kaşar, domates ve biberle 10 dakikada hazırlanan çıtır tost.",
+   "sure": 10,
+   "zorluk": "Kolay",
+   "kisi": 2,
+   "mevsim": "kisy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "4 dilim tost ekmeği",
+      "4 dilim kaşar peyniri",
+      "1 adet domates",
+      "1 adet sivri biber",
+      "1 yemek kaşığı tereyağı",
+      "Kekik, pul biber"
+     ],
+     "yapilis": [
+      "Domatesi ince dilimleyin, kâğıt havlu üzerinde suyunu aldırın; biberi ince doğrayın.",
+      "Ekmeklerin dış yüzüne ince bir kat tereyağı sürün.",
+      "Bir dilime kaşar, domates, biber, kekik ve pul biber koyun; üstüne yine kaşar koyup diğer dilimi kapatın.",
+      "Tost makinesinde ya da kısık ateşte tavada, bastırarak her yüzünü 3–4 dakika kızartın."
+     ]
+    }
+   ],
+   "ipucu": "Domatesi iki kaşar diliminin arasına koyun; ekmek ıslanmaz.",
+   "benzer": [
+    "menemen",
+    "cilbir",
+    "domates-corbasi"
+   ]
+  },
+  {
+   "slug": "brokoli-corbasi",
+   "ad": "Brokoli çorbası",
+   "ozet": "Brokoli, patates ve sütle yapılan kremasız, kıvamlı kış çorbası.",
+   "sure": 35,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "ks",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 orta boy brokoli (yaklaşık 500 g)",
+      "1 adet patates",
+      "1 adet soğan",
+      "2 diş sarımsak",
+      "2 yemek kaşığı tereyağı",
+      "4 su bardağı sıcak su",
+      "1 su bardağı süt",
+      "Tuz, karabiber"
+     ],
+     "yapilis": [
+      "Brokoliyi çiçeklerine ayırın, sapını soyup doğrayın; patatesi ve soğanı küp kesin.",
+      "Tereyağında soğanı ve sarımsağı kavurun, patatesi ekleyip 2 dakika çevirin.",
+      "Sıcak suyu ekleyip patates yumuşayana kadar 10 dakika pişirin.",
+      "Brokoliyi ekleyin, 7–8 dakika daha pişirip blenderdan geçirin.",
+      "Sütü ılıştırarak ekleyin, tuzunu ve karabiberini verip bir taşım kaynatın."
+     ]
+    }
+   ],
+   "ipucu": "Brokoliyi uzun pişirmeyin; rengi solar, kokusu ağırlaşır.",
+   "benzer": [
+    "domates-corbasi",
+    "tarhana-corbasi-ve-gozleme",
+    "yayla-corbasi-ve-kiymali-pide"
+   ]
   }
  ]
 }

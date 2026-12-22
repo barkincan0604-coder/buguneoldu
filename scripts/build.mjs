@@ -263,7 +263,7 @@ if (AK) {
     const bs = sira('benzin'), n = bs.findIndex(x => x.slug === il.slug) + 1;
     const yol = `akaryakit/${il.slug}/index.html`;
     sayfaYaz(yol, {
-      baslik: `${il.ad} Akaryakıt Fiyatları: Benzin, Motorin, LPG (${ty})`,
+      baslik: `${il.ad} Akaryakıt Fiyatları: Benzin, Motorin (Mazot), LPG (${ty})`,
       aciklama: `${il.ad} güncel akaryakıt fiyatları (${ty}): ${yakitlar.map(([k, ad]) => `${ad.replace(/ \(.*/, '')} ${nf2(f[k])} TL`).join(', ')}. EPDK verisi, her gün güncellenir.`,
       crumb: `<a href="/">Ana sayfa</a> › <a href="/akaryakit/">Akaryakıt fiyatları</a> › ${esc(il.ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Akaryakıt fiyatları', `${SITE_URL}/akaryakit/`], [il.ad, `${SITE_URL}/akaryakit/${il.slug}/`]])),
@@ -398,7 +398,7 @@ if (HV) {
     const gunler = w.gunler.slice(i).filter(g => g && /^\d{4}-\d\d-\d\d$/.test(g.tarih) && typeof g.max === 'number' && typeof g.min === 'number');
     const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true);
     sayfaYaz(`hava-durumu/${il.slug}/index.html`, {
-      baslik: `${il.ad} Hava Durumu Bugün ve ${gunler.length} Günlük Tahmin · Bugün Ne Oldu`,
+      baslik: `${il.ad} Hava Durumu: Bugün, Yarın, ${gunler.length > 3 ? '3 ve ' : ''}${gunler.length} Günlük Tahmin`,
       aciklama: `${il.ad} hava durumu: şu an ${derece(w.t)}${durum ? ', ' + durum.toLocaleLowerCase('tr') : ''}. Bugün en yüksek ${derece(bu.max)}, en düşük ${derece(bu.min)}${typeof bu.yagis === 'number' ? `, yağış ihtimali %${bu.yagis}` : ''}. ${gunler.length} günlük tahmin.`,
       crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › ${esc(il.ad)}`,
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [il.ad, `${SITE_URL}/hava-durumu/${il.slug}/`]])),
@@ -566,10 +566,11 @@ const trSayfalari = [];
     const malz = t.kisimlar.flatMap(k => (k.malzeme || []).map(str).filter(Boolean));
     const adim = t.kisimlar.flatMap(k => (k.yapilis || []).map(str).filter(Boolean));
     const sira = tarifler.filter(x => str(x.mevsim).includes(ses)), bi = sira.indexOf(t);
-    const benzer = [...sira.slice(bi + 1), ...sira.slice(0, Math.max(bi, 0))].filter(x => x !== t).slice(0, 6);
+    const yakin = (t.benzer || []).map(s => tarifler.find(x => x.slug === s)).filter(Boolean);
+    const benzer = [...sira.slice(bi + 1), ...sira.slice(0, Math.max(bi, 0))].filter(x => x !== t && !yakin.includes(x)).slice(0, 6);
     sayfaYaz(`yemek-tarifleri/${t.slug}/index.html`, {
       gorsel: ft || undefined,
-      baslik: `${t.ad} Tarifi: ${[t.sure && `${t.sure} Dakika`, t.kisi && `${t.kisi} Kişilik`].filter(Boolean).join(', ')}, Adım Adım`,
+      baslik: `${t.ad.split(' ').map(k => k === 've' ? k : k[0].toLocaleUpperCase('tr') + k.slice(1)).join(' ')} Tarifi, Nasıl Yapılır?${t.sure ? ` ${t.sure} Dakikada` : ''}, Malzemeleri`,
       aciklama: `${t.ad} nasıl yapılır? ${str(t.ozet)} ${[t.sure && t.sure + ' dakika', t.kisi && t.kisi + ' kişilik'].filter(Boolean).join(', ')}; malzemeler ve adım adım yapılışı.`,
       crumb: '<a href="/">Ana sayfa</a> › <a href="/yemek-tarifleri/">Yemek tarifleri</a> › ' + esc(t.ad),
       ld: jsonld({ '@graph': [kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`], [t.ad, url]]), {
@@ -578,12 +579,13 @@ const trSayfalari = [];
         author: { '@type': 'Organization', name: 'Bugün Ne Oldu' }, ...(ft ? { image: [`${SITE_URL}/${ft.dosya}`] } : {}),
         recipeIngredient: malz, recipeInstructions: adim.map(x => ({ '@type': 'HowToStep', text: x })) }] }),
       script: PAYLAS_BETIK,
-      govde: `${STIL}<header><h1 class="disp">${esc(t.ad)}</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}</div></header>
+      govde: `${STIL}<header><h1 class="disp">${esc(t.ad)} tarifi</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}</div></header>
 ${ft ? `<figure class="foto"><img src="/${ft.dosya}" alt="${esc(ft.alt)}" width="${ft.w}" height="${ft.h}" fetchpriority="high"><figcaption>Fotoğraf: <a href="${esc(ft.sayfa)}" rel="noopener">${esc(ft.yazar)}</a>, Wikimedia Commons, ${ft.lisansUrl ? `<a href="${esc(ft.lisansUrl)}" rel="noopener">${esc(ft.lisans)}</a>` : esc(ft.lisans)} (kırpıldı)${ft.not ? ` · ${esc(ft.not)}` : ''}</figcaption></figure>` : ''}
-${t.kisimlar.map(k => `<section class="card trf">${cok && str(k.ad) ? `<h2 class="lbl" style="margin:0">${esc(k.ad)}</h2>` : ''}<h3>Malzemeler</h3><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Yapılışı</h3><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
+${t.kisimlar.map(k => `<section class="card trf"><h2>${esc((cok && str(k.ad)) || t.ad)} malzemeleri</h2><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h2>${esc((cok && str(k.ad)) || t.ad)} nasıl yapılır?</h2><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
 ${str(t.ipucu) ? `<section class="card"><p class="ipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p></section>` : ''}
 ${SSS[t.slug]?.length ? `<section class="card trf"><h2 class="lbl" style="margin:0">${esc(t.ad)} hakkında sorulanlar</h2>${SSS[t.slug].map(([s, c]) => `<h3>${esc(s)}</h3><p style="margin:0;line-height:1.6">${esc(c)}</p>`).join('')}</section>` : ''}
 ${paylas(`${t.ad} tarifi:`, url)}
+${yakin.length ? `<section class="card"><h2 class="lbl" style="margin:0">Benzer tarifler</h2><div class="tarifler">${yakin.map(kart).join('')}</div></section>` : ''}
 ${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim başka ne pişirilir?</h2><div class="tarifler">${benzer.map(kart).join('')}</div><a href="/yemek-tarifleri/" style="font-weight:600;text-decoration:none;display:inline-block;margin-top:12px">Tüm tarifler →</a></section>` : ''}`,
     });
     trSayfalari.push({ yol: `yemek-tarifleri/${t.slug}/`, resim: ft?.dosya });
