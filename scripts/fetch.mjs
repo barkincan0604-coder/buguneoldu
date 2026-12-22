@@ -45,7 +45,7 @@ const TOMORROW = addDays(TODAY, 1);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const round = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
 
-async function get(url, { type = 'text', retries = 2, timeout = 20000 } = {}) {
+async function get(url, { type = 'text', retries = 3, timeout = 20000 } = {}) {
   let last;
   for (let i = 0; i <= retries; i++) {
     try {

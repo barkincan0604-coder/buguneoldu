@@ -557,6 +557,7 @@ const trSayfalari = [];
 .tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 .tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
   // Fotoğraflar: Wikimedia Commons, serbest lisanslı; yazar ve lisans sayfada yazar (data/tarif-foto.json)
+  const SSS = readJSON('data/tarif-sss.json', {}); // tarif sayfasındaki soru-cevaplar: aramada sorulan sorulardan seçildi
   const FOTO = fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {};
   for (const t of tarifler) {
     const ft = FOTO[t.slug] && fs.existsSync(P(FOTO[t.slug].dosya)) ? FOTO[t.slug] : null;
@@ -581,6 +582,7 @@ const trSayfalari = [];
 ${ft ? `<figure class="foto"><img src="/${ft.dosya}" alt="${esc(ft.alt)}" width="${ft.w}" height="${ft.h}" fetchpriority="high"><figcaption>Fotoğraf: <a href="${esc(ft.sayfa)}" rel="noopener">${esc(ft.yazar)}</a>, Wikimedia Commons, ${ft.lisansUrl ? `<a href="${esc(ft.lisansUrl)}" rel="noopener">${esc(ft.lisans)}</a>` : esc(ft.lisans)} (kırpıldı)${ft.not ? ` · ${esc(ft.not)}` : ''}</figcaption></figure>` : ''}
 ${t.kisimlar.map(k => `<section class="card trf">${cok && str(k.ad) ? `<h2 class="lbl" style="margin:0">${esc(k.ad)}</h2>` : ''}<h3>Malzemeler</h3><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Yapılışı</h3><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
 ${str(t.ipucu) ? `<section class="card"><p class="ipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p></section>` : ''}
+${SSS[t.slug]?.length ? `<section class="card trf"><h2 class="lbl" style="margin:0">${esc(t.ad)} hakkında sorulanlar</h2>${SSS[t.slug].map(([s, c]) => `<h3>${esc(s)}</h3><p style="margin:0;line-height:1.6">${esc(c)}</p>`).join('')}</section>` : ''}
 ${paylas(`${t.ad} tarifi:`, url)}
 ${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim başka ne pişirilir?</h2><div class="tarifler">${benzer.map(kart).join('')}</div><a href="/yemek-tarifleri/" style="font-weight:600;text-decoration:none;display:inline-block;margin-top:12px">Tüm tarifler →</a></section>` : ''}`,
     });
@@ -821,6 +823,44 @@ ${paylas(`${kime} kaç gün kaldı?`, `${SITE_URL}/kac-gun-kaldi/`)}
   sayacSayfasi = true;
 }
 
+// ---- kutlama mesajları: /yilbasi-mesajlari/, /kandil-mesajlari/, /cuma-mesajlari/ ----
+// Metinler data/mesajlar.json, resimli kartlar scripts/make-mesaj.py. Yıl ve sıradaki kandil tarihten hesaplanır.
+const mesajSayfalari = [];
+{
+  const MS = readJSON('data/mesajlar.json', {}), D = t => new Date(t + 'T12:00:00Z');
+  const uzun = t => D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'UTC' });
+  // Ocak'ın ilk haftası hâlâ kutlanan yıl, sonrasında gelecek yıl
+  const yil = +today.slice(0, 4) + (today.slice(5) <= '01-07' ? 0 : 1);
+  const kn = TK?.dini.find(x => /Kandili|Kadir Gecesi/.test(x[1]) && x[0] >= today), kandil = kn ? (/Kadir/.test(kn[1]) ? 'Kadir Geceniz' : `${kn[1]}niz`) : 'Kandiliniz';
+  const bilgi = {
+    'yilbasi-mesajlari': { baslik: `${yil} Yılbaşı Mesajları: Kısa, Resimli, Sevgiliye ve Aileye`, h1: `${yil} yılbaşı mesajları`, alt: 'Beğendiğini seç, tek dokunuşla WhatsApp\'tan gönder.', aciklama: `${yil} yeni yıl mesajları: kısa, resimli, komik ve kurumsal kutlamalar. Aileye, sevgiliye, arkadaşa ve iş arkadaşlarına; tek dokunuşla WhatsApp'tan gönder.` },
+    'kandil-mesajlari': { baslik: kn ? `${kn[1]} Mesajları ${kn[0].slice(0, 4)}: Kısa ve Resimli (${uzun(kn[0]).replace(/ \d{4}/, '')})` : 'Kandil Mesajları: Kısa ve Resimli', h1: kn ? `${kn[1]} mesajları` : 'Kandil mesajları', alt: kn ? `${kn[1]}: ${uzun(kn[0])} akşamı` : 'Kısa ve resimli kandil kutlamaları', aciklama: `${kn ? `${kn[1]} ${uzun(kn[0])} akşamı. ` : ''}Kısa, resimli ve anlamlı kandil mesajları: aileye, dostlara ve kurumlar için. Tek dokunuşla WhatsApp'tan gönder.` },
+    'cuma-mesajlari': { baslik: 'Cuma Mesajları: Kısa, Resimli ve Anlamlı Hayırlı Cumalar Sözleri', h1: 'Cuma mesajları', alt: 'Kısa ve resimli "hayırlı cumalar" mesajları', aciklama: 'Kısa, resimli ve anlamlı cuma mesajları: aileye, dostlara ve iş arkadaşlarına. Beğendiğini kopyala ya da tek dokunuşla WhatsApp\'tan gönder.' },
+  };
+  for (const [slug, m] of Object.entries(MS)) {
+    const b = bilgi[slug]; if (!b) continue;
+    const url = `${SITE_URL}/${slug}/`, doldur = s => s.replaceAll('{yil}', yil).replaceAll('{kandil}', kandil);
+    const kartlar = m.kartlar.map((t, i) => ({ f: `gorsel/mesaj/${slug}-${i + 1}.jpg`, t: t.replaceAll('\n', ' ') })).filter(k => fs.existsSync(P(k.f)));
+    sayfaYaz(`${slug}/index.html`, {
+      baslik: b.baslik, aciklama: b.aciklama, crumb: `<a href="/">Ana sayfa</a> › ${esc(m.ad)}`,
+      gorsel: { dosya: `gorsel/og/${slug}.jpg`, w: 1200, h: 630 },
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], [m.ad, url]])),
+      script: PAYLAS_BETIK + RESIM_BETIK + `<script>
+document.querySelectorAll('[data-kop]').forEach(b => b.onclick = () => navigator.clipboard?.writeText(b.closest('.msj').querySelector('p').textContent).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1500); }));
+</script>`,
+      govde: `<style>.krt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,calc(50% - 6px)),1fr));gap:12px;margin-top:12px}.krt div{display:flex;flex-direction:column;gap:8px}.krt img{width:100%;height:auto;border-radius:14px;display:block}
+.krt button,.krt .in,.msj a,.msj button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer}.krt [hidden]{display:none}.krt button,.msj .wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+.msj{padding:14px 0;border-top:1px solid var(--line)}.msj:first-of-type{border-top:0}.msj p{margin:0 0 10px;font-size:17px;line-height:1.5}.msj span{display:flex;gap:8px}</style>
+<header><h1 class="disp">${esc(b.h1)}</h1><div class="sub"><span>${esc(b.alt)}</span></div></header>
+${kartlar.length ? `<section class="card"><h2 class="lbl" style="margin:0">Resimli mesajlar</h2><div class="krt">${kartlar.map((k, i) => `<div><a href="/${k.f}"><img src="/${k.f}" alt="${esc(k.t)}" width="1080" height="1080"${i > 1 ? ' loading="lazy"' : ''}></a><button type="button" data-resim="/${k.f}" data-metin="" hidden>Resmi gönder</button><a class="in" href="/${k.f}" download>İndir</a></div>`).join('')}</div></section>` : ''}
+${m.gruplar.map(([ad, l]) => `<section class="card"><h2 class="lbl" style="margin:0">${esc(ad)}</h2>${l.map(doldur).map(t => `<div class="msj"><p>${esc(t)}</p><span><a class="wa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-kop>Kopyala</button></span></div>`).join('')}</section>`).join('\n')}
+${paylas(`${b.h1}:`, url)}
+<section class="card"><h2 class="lbl" style="margin:0">İlgili sayfalar</h2><div class="ilce">${Object.entries(MS).filter(([s]) => s !== slug && bilgi[s]).map(([s, x]) => `<a href="/${s}/">${esc(x.ad)}</a>`).join('')}<a href="/kac-gun-kaldi/">Kaç gün kaldı?</a>${TK ? `<a href="/${TK.yil}-takvimi/">${TK.yil} takvimi</a>` : ''}<a href="/dini-gunler/">Dini günler</a></div></section>`,
+    });
+    mesajSayfalari.push({ yol: `${slug}/`, resim: kartlar.map(k => k.f) });
+  }
+}
+
 // ---- sitemap.xml (dizin) ve sitemap-{bölüm}.xml ----
 // Bölümlere ayrılır: Search Console hangi bölümün dizine alındığını ayrı ayrı gösterir.
 const urls = [
@@ -842,6 +882,7 @@ const urls = [
   // İlçe hava sayfaları bilerek yok (noindex): yeni sitede Google'ın tarama payı eczane, namaz ve imsakiyeye kalsın (18.12.2026)
   ...(bugunSayfasi ? [{ loc: `${SITE_URL}/bugun-ne-gunu/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
   ...(sayacSayfasi ? [{ loc: `${SITE_URL}/kac-gun-kaldi/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
+  ...mesajSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, resim: s.resim, lastmod: null, freq: 'weekly', pr: '0.8' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];
 const bolum = u => {
@@ -857,7 +898,7 @@ const yazFarkliysa = (f, s) => { if (!fs.existsSync(P(f)) || fs.readFileSync(P(f
 for (const f of fs.readdirSync(ROOT).filter(f => /^sitemap-[a-z-]+\.xml$/.test(f) && !bolumler[f.slice(8, -4)])) fs.rmSync(P(f));
 for (const [b, l] of Object.entries(bolumler)) yazFarkliysa(`sitemap-${b}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${l.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority>${u.resim ? `<image:image><image:loc>${SITE_URL}/${u.resim}</image:loc></image:image>` : ''}</url>`).join('\n')}
+${l.map(u => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.pr}</priority>${[u.resim || []].flat().map(r => `<image:image><image:loc>${SITE_URL}/${r}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
 yazFarkliysa('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

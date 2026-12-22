@@ -17,6 +17,12 @@ const haber = taze(T.gundem) ? (T.gundem.liste || []).filter(x => x?.baslik && u
 const mac = T.superlig?.tarih === bugun ? (T.superlig.maclar || []).filter(m => m.tarih === bugun) : [];
 const th = T.tarihte?.tarih === bugun ? T.tarihte : null;
 
+// Yaklaşan kutlama: yılbaşına 14, kandile 5 gün kala ve her perşembe-cuma mesaj sayfasına bağlantı
+const kalan = t => Math.round((new Date(t) - new Date(bugun)) / 864e5), yb = `${+bugun.slice(0, 4) + 1}-01-01`;
+let dini = []; try { dini = JSON.parse(fs.readFileSync(new URL('../data/takvim-2027.json', import.meta.url), 'utf8')).dini; } catch {}
+const kn = dini.find(x => /Kandili|Kadir Gecesi/.test(x[1]) && kalan(x[0]) >= 0 && kalan(x[0]) <= 5), hg = new Date(bugun + 'T12:00:00Z').getUTCDay();
+const kutlama = [(kalan(yb) <= 14 || bugun.endsWith('-01-01')) && ['yilbasi-mesajlari', `${kalan(yb) <= 14 ? yb.slice(0, 4) : bugun.slice(0, 4)} yılbaşı mesajları`], kn && ['kandil-mesajlari', `${kn[1]} mesajları`], (hg === 4 || hg === 5) && ['cuma-mesajlari', 'Cuma mesajları']].filter(Boolean);
+
 let h = fs.readFileSync(dosya, 'utf8');
 const yer = (re, y, ad) => { if (!re.test(h)) throw new Error('index.html içinde bulunamadı: ' + ad); h = h.replace(re, () => y); };
 yer(/<title>[^<]*<\/title>/, `<title>Bugün Ne Oldu? ${tarih} ${gun} Günün Özeti</title>`, 'başlık');
@@ -26,7 +32,7 @@ yer(/(<div class="disp date" id="date">)[^<]*/, `<div class="disp date" id="date
 yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">Bugün ne oldu? ${tarih} ${gun}</h2>
 ${haber.length ? `<ul>${haber.map(x => `<li><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.baslik)}</a></li>`).join('')}</ul>` : ''}
 ${para ? `<p>Bugün ${para}.</p>` : ''}${mac.length ? `<p>Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}.</p>` : ''}${th ? `<p>Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}</p>` : ''}
-<p><a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="2027-takvimi/">2027 takvimi (PDF)</a></p>
+<p>${kutlama.map(([u, a]) => `<a href="${u}/"><b>${esc(a)}</b></a> · `).join('')}<a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="2027-takvimi/">2027 takvimi (PDF)</a></p>
 <div class="src">Haber başlıkları: ${esc(T.gundem?.kaynak?.ad)}</div></section>`, 'özet yeri');
 fs.writeFileSync(dosya, h);
 console.log(`Ana sayfa özeti yazıldı: ${tarih}, ${haber.length} haber, ${mac.length} maç.`);
