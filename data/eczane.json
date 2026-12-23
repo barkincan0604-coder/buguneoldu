@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-23T02:31:06.975Z",
+ "alindi": "2026-12-23T03:12:52.671Z",
  "gunler": {
   "2026-12-22": {
    "adana": {
@@ -18451,6 +18451,11 @@
     "ilceler": {
      "merkez": [
       {
+       "ad": "Edirne Hayat Eczanesi",
+       "adres": "İstasyon Mah.Gelincik Sok. No:12 Edirne",
+       "tel": "0284 225 31 75"
+      },
+      {
        "ad": "Ömür Eczanesi",
        "adres": "Çılıngırler Çarsısı No:10/A",
        "tel": "0284 225 25 11"
@@ -18459,11 +18464,6 @@
        "ad": "Gürak Eczanesi",
        "adres": "Şükrüpaşa Mah. Mithat Vardar Cad. No:17 D 1 Mevlana Camii Karşısı Şükrüpaşa Mah. Mithat Vardar Cad. Mevlana Camii Karşısı",
        "tel": "0284 236 37 37"
-      },
-      {
-       "ad": "Edirne Hayat Eczanesi",
-       "adres": "İstasyon Mah.Gelincik Sok. No:12 Edirne",
-       "tel": "0284 225 31 75"
       }
      ],
      "suloglu": [
