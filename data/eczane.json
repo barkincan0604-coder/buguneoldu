@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-24T02:30:51.398Z",
+ "alindi": "2026-12-24T03:15:06.377Z",
  "gunler": {
   "2026-12-23": {
    "adana": {
@@ -18568,11 +18568,6 @@
     "ilceler": {
      "merkez": [
       {
-       "ad": "Filiz Eczanesi",
-       "adres": "Sabuni Mah. Kurt Dereli Mehmet Sk. Muhittin Gülen İş Mrkz. No:73 (Ordu Evi Karşısı) Edirne",
-       "tel": "0284 212 48 35"
-      },
-      {
        "ad": "Gürkan Eczanesi",
        "adres": "Kocasınan Mah.Muammer Aksoy Cad.34.Sok.Manolya Kent Apt.Altı",
        "tel": "0284 236 31 11"
@@ -18581,6 +18576,11 @@
        "ad": "Balkan Eczanesi",
        "adres": "Kocasinan Mah.T.Ü.Balkan Yerleşkesi Yaşam Merkezi No:76/13",
        "tel": "0284 235 06 72"
+      },
+      {
+       "ad": "Filiz Eczanesi",
+       "adres": "Sabuni Mah. Kurt Dereli Mehmet Sk. Muhittin Gülen İş Mrkz. No:73 (Ordu Evi Karşısı) Edirne",
+       "tel": "0284 212 48 35"
       }
      ],
      "suloglu": [
