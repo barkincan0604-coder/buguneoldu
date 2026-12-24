@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T14:31:16.842Z",
+ "updatedAt": "2026-12-24T14:42:57.517Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.07
    }
   ],
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 48356,
-  "try": 2496312,
-  "degisim": 3.77,
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "usd": 48386,
+  "try": 2498607,
+  "degisim": 4.16,
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "gundem": {
   "kaynak": {
-   "ad": "TRT Haber",
-   "url": "https://www.trthaber.com/manset_articles.rss"
+   "ad": "Anadolu Ajansı",
+   "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Gök Vatanda milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
-  "link": "https://www.trthaber.com/haber/savunma/gok-vatanda-milli-gurur-kaan-1-ilk-ucusunu-basariyla-gerceklestirdi-967787.html",
-  "zaman": "2026-12-24T14:16:00.000Z",
+  "baslik": "Türkiye'de üniversite öğrencisi sayısı 6 milyon 823 bin 773'e ulaştı",
+  "link": "https://www.aa.com.tr/tr/gundem/turkiyede-universite-ogrencisi-sayisi-6-milyon-823-bin-773e-ulasti/4170155",
+  "zaman": "2026-12-24T14:37:24.000Z",
   "liste": [
+   {
+    "baslik": "Türkiye'de üniversite öğrencisi sayısı 6 milyon 823 bin 773'e ulaştı",
+    "link": "https://www.aa.com.tr/tr/gundem/turkiyede-universite-ogrencisi-sayisi-6-milyon-823-bin-773e-ulasti/4170155",
+    "zaman": "2026-12-24T14:37:24.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Yunanistan'da bankalar arası ödeme sistemine siber saldırı düzenlendi",
+    "link": "https://www.aa.com.tr/tr/ekonomi/yunanistanda-bankalar-arasi-odeme-sistemine-siber-saldiri-duzenlendi/4170146",
+    "zaman": "2026-12-24T14:31:56.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Gök Vatanda milli gurur: KAAN 1 ilk uçuşunu başarıyla gerçekleştirdi",
     "link": "https://www.trthaber.com/haber/savunma/gok-vatanda-milli-gurur-kaan-1-ilk-ucusunu-basariyla-gerceklestirdi-967787.html",
@@ -2427,18 +2439,6 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "AK Parti Genel Başkan Yardımcısı Zorlu, \"Bizim Ailemiz: Türk Dünyası\" programında konuştu",
-    "link": "https://www.aa.com.tr/tr/gundem/ak-parti-genel-baskan-yardimcisi-zorlu-bizim-ailemiz-turk-dunyasi-programinda-konustu/4170109",
-    "zaman": "2026-12-24T14:04:10.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Rusya, AB yaptırımlarına karşı 146 kişiye giriş yasağı getirdi",
-    "link": "https://www.aa.com.tr/tr/dunya/rusya-ab-yaptirimlarina-karsi-146-kisiye-giris-yasagi-getirdi/4170104",
-    "zaman": "2026-12-24T13:57:45.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "Cumhurbaşkanı Erdoğan, Azerbaycan Cumhurbaşkanı Aliyev ile görüştü",
     "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-azerbaycan-cumhurbaskani-aliyev-ile-gorustu-967764.html",
     "zaman": "2026-12-24T10:34:00.000Z",
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.12
    }
   ],
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-24",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-24T14:31:16.842Z"
+  "alindi": "2026-12-24T14:42:57.517Z"
  },
  "tv": {
   "kaynak": {
