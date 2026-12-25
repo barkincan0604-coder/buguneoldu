@@ -59,7 +59,7 @@ async function get(url, { type = 'text', retries = 3, timeout = 20000 } = {}) {
       if (i < retries) await sleep(1500 * (i + 1) * (String(e.message).includes('429') ? 4 : 1));
     }
   }
-  throw new Error(`${url.split('?')[0]} → ${last?.message || last}`);
+  throw new Error(`${url.split('?')[0]} → ${last?.message || last}${last?.cause?.code ? ` (${last.cause.code})` : ''}`);
 }
 
 async function pool(items, n, fn) {
@@ -71,7 +71,11 @@ async function pool(items, n, fn) {
   return res;
 }
 
-async function section(name, fn) {
+// Yarım saatte bir okunan kaynaklar: bu süreden taze veri varken tek seferlik kesinti hata sayılmaz.
+// 7 saat, gece 00:00–05:30 arasındaki güncellemesiz aralığı da kapsar.
+const TOLERANS_SAAT = { doviz: 7, altin: 7, bitcoin: 7, hava: 7 };
+const sonra = []; // ilk denemede okunamayanlar; diğer kaynaklar bittikten sonra bir kez daha denenir
+async function section(name, fn, ikinci = !(name in TOLERANS_SAAT)) {
   try {
     const v = await fn();
     if (v === undefined) return;
@@ -79,6 +83,10 @@ async function section(name, fn) {
     out[name] = { ...v, alindi: now.toISOString() };
     console.log(`✓ ${name}`);
   } catch (e) {
+    if (sonra && !ikinci) { sonra.push([name, fn]); console.warn(`  ${name}: ${e.message} — çalışmanın sonunda yeniden denenecek`); return; }
+    // Sık yenilenen kaynakta kısa kesinti: eldeki veri tazeyse uyarı yeter, eskidiyse iş kırmızı olur.
+    const yas = prev[name]?.alindi ? (now - new Date(prev[name].alindi)) / 36e5 : Infinity;
+    if (yas < (TOLERANS_SAAT[name] ?? 0)) { console.log(`::warning::${name}: ${e.message} — ${yas.toFixed(1)} saatlik veri gösteriliyor`); return; }
     errors.push(`${name}: ${e.message}`);
     console.error(`✗ ${name}: ${e.message} (önceki veri korunuyor)`);
   }
@@ -152,7 +160,14 @@ async function bitcoin() {
 // ---------- Altın (yalnızca onaylanırsa) ----------
 async function altin() {
   if (ALTIN_KAYNAGI !== 'truncgil') return null; // kapalı → bölüm today.json'dan kaldırılır, sitede gizlenir
-  const j = await get('https://finans.truncgil.com/today.json', { type: 'json' });
+  // Kaynak zaman zaman dosyayı yarıda kesiyor. Aranan kayıtlar tam geldiyse (kapanış ayracıyla) yalnızca onlar okunur.
+  const metin = await get('https://finans.truncgil.com/today.json');
+  let j;
+  try { j = JSON.parse(metin); }
+  catch {
+    j = { Update_Date: metin.match(/"Update_Date":"([^"]+)"/)?.[1] };
+    for (const k of ['gram-altin', 'ceyrek-altin']) { const m = metin.match(new RegExp(`"${k}":(\\{[^{}]*\\})`)); if (m) try { j[k] = JSON.parse(m[1]); } catch { /* eksik kayıt: aşağıda hata verir */ } }
+  }
   const satir = (key, ad) => {
     const x = j[key];
     const v = trNum(x?.['Satış']);
@@ -304,6 +319,31 @@ function eczaneZamani() {
   const sp = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(son).map(x => [x.type, x.value]));
   return +sp.hour * 60 + +sp.minute < nokta;
 }
+// Bazı odalar yeni günün listesini sabah geç yayımlıyor (Artvin, Eskişehir): bugünü eksik iller 07:00'den sonra
+// saatte bir, yalnızca o iller için yeniden sorulur.
+const eksikIller = () => iller.map(x => x.slug).filter(s => !eczPrev.gunler?.[TODAY]?.[s]);
+const saatTR = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', hourCycle: 'h23' }).format(now);
+const eksikDene = () => saatTR >= 7 && eksikIller().length > 0
+  && (now - new Date(eczPrev.eksikDeneme || eczPrev.alindi || 0)) / 6e4 >= 55;
+// Yeni liste 10:00'a kadar çıkmayabilir; o saate kadar "bulunamadı" beklenen durumdur.
+const odaHatasi = h => { if (saatTR < 10 && /eczane bulunamadı|bugünün/.test(h)) console.warn(`  ${h} — oda bugünün listesini henüz yayımlamamış olabilir`); else errors.push('eczane: ' + h); };
+async function eksikEczaneler() {
+  const eksik = eksikIller(), yeni = {};
+  const devlet = iller.filter(x => eksik.includes(x.slug) && !ODA_ILLERI.includes(x.slug));
+  if (devlet.length) try {
+    const { veri, hatalar } = await eczaneKaynagi({ iller: devlet, gun: TODAY, userAgent: USER_AGENT });
+    hatalar.forEach(odaHatasi);
+    Object.assign(yeni, veri);
+  } catch (e) { odaHatasi(e.message); }
+  try {
+    const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: ODA_ILLERI.filter(s => eksik.includes(s)) });
+    oda.hatalar.forEach(odaHatasi);
+    Object.assign(yeni, oda.veri);
+  } catch (e) { errors.push('eczane: ' + e.message); }
+  eczOut.gunler[TODAY] = { ...eczOut.gunler[TODAY], ...yeni };
+  eczOut.eksikDeneme = now.toISOString();
+  console.log(`✓ eksik eczane illeri yeniden soruldu: ${eksik.join(', ')} → gelen: ${Object.keys(yeni).join(', ') || 'yok'}`);
+}
 async function eczaneBolumu() {
   try {
     const { veri, hatalar, uyarilar } = await eczaneKaynagi({ iller, gun: TODAY, userAgent: USER_AGENT });
@@ -314,7 +354,7 @@ async function eczaneBolumu() {
     if (odaIller.length) {
       const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: odaIller });
       oda.uyarilar.forEach(u => console.warn('  ' + u));
-      oda.hatalar.forEach(h => errors.push('eczane: ' + h));
+      oda.hatalar.forEach(odaHatasi);
       Object.assign(veri, oda.veri);
       if (Object.keys(oda.veri).length) console.log(`  eczacı odalarından: ${Object.keys(oda.veri).join(', ')}`);
     }
@@ -362,6 +402,7 @@ if (MODE === 'full' || out.market?.tarih !== TODAY) await section('market', asyn
   return veri;
 });
 if (eczaneZamani()) await eczaneBolumu();
+else if (eksikDene()) await eksikEczaneler();
 
 // ---------- İlçe hava durumu ve namaz vakitleri → data/ilce-hava.json, data/ilce-namaz.json ----------
 // Koordinatlar data/ilce-konum.json'dan (scripts/make-ilce-konum.mjs). Ana sayfa bu dosyaları yüklemez; yalnızca ilçe sayfaları için.
@@ -437,6 +478,7 @@ if (ilceListe.length) {
 // ---------- yaz (yalnızca değiştiyse) ----------
 const strip = o => JSON.stringify(o, (k, v) => (k === 'alindi' || k === 'updatedAt' ? undefined : v));
 let degisti = false;
+for (const [ad, fn] of sonra.splice(0)) await section(ad, fn, true);
 if (strip(out) !== strip(prev)) {
   out.updatedAt = now.toISOString();
   const sirali = { updatedAt: out.updatedAt, ...Object.fromEntries(Object.entries(out).filter(([k]) => k !== 'updatedAt')) };
@@ -448,7 +490,7 @@ if (JSON.stringify(eczOut) !== JSON.stringify(eczPrev)) {
   const { gunler = {} } = eczOut;
   fs.writeFileSync(P('data/eczane.json'), JSON.stringify({
     _aciklama: 'OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.',
-    alindi: eczOut.alindi, gunler,
+    alindi: eczOut.alindi, ...(eczOut.eksikDeneme ? { eksikDeneme: eczOut.eksikDeneme } : {}), gunler,
   }, null, 1) + '\n');
   degisti = true;
 }

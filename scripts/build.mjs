@@ -76,6 +76,7 @@ for (const d of ['akaryakit/', 'namaz-vakitleri/', 'hava-durumu/', 'doviz-altin/
 // Kaynaklar: data/eczane.json (otomatik, oda siteleri) + data/manual.json > eczaneler (elle).
 // Bir il otomatik listede varsa o il için otomatik liste kullanılır; yoksa elle girilen.
 // Otomatik listede en yeni gün (bugün; yoksa dün) alınır. Her il kendi tarihi ve kaynağıyla sayfalanır.
+const gunFark = (a, b) => Math.round((new Date(a + 'T12:00:00Z') - new Date(b + 'T12:00:00Z')) / 864e5);
 const auto = readJSON('data/eczane.json', {});
 const ilListeleri = {}; // ilSlug → { tarih, kaynak:{ad,url}, ilceler }
 {
@@ -84,14 +85,17 @@ const ilListeleri = {}; // ilSlug → { tarih, kaynak:{ad,url}, ilceler }
   if (mt && isObj(ecz.liste)) for (const [il, ilceler] of Object.entries(ecz.liste))
     if (isObj(ilceler)) ilListeleri[il] = { tarih: mt, kaynak: { ad: str(ecz.kaynak) || 'elle derlendi' }, ilceler };
   const gunler = isObj(auto.gunler) ? Object.keys(auto.gunler).filter(g => /^\d{4}-\d\d-\d\d$/.test(g) && g <= today).sort() : [];
-  const g = gunler.pop();
+  // Bugünü henüz yayımlanmamış iller: sabah 09:00'a kadar dünkü nöbet sürer, o liste kendi tarihiyle gösterilir.
+  const saat = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+  const g = gunler.pop(), once = gunler.pop();
+  if (once && saat < 9 && gunFark(today, once) === 1) for (const [il, v] of Object.entries(auto.gunler[once] || {}))
+    if (isObj(v?.ilceler) && !auto.gunler[g]?.[il] && !ilListeleri[il]) ilListeleri[il] = { tarih: once, kaynak: v.kaynak || {}, ilceler: v.ilceler };
   if (g) for (const [il, v] of Object.entries(auto.gunler[g] || {}))
     if (isObj(v?.ilceler) && (!ilListeleri[il] || ilListeleri[il].tarih <= g)) ilListeleri[il] = { tarih: g, kaynak: v.kaynak || {}, ilceler: v.ilceler };
 }
 const sayfalar = [];
 const ilOzet = {}; // ilSlug → { tarih, kaynak, kaynakHtml, ilceler }
 const T = readJSON('data/today.json', {});
-const gunFark = (a, b) => Math.round((new Date(a + 'T12:00:00Z') - new Date(b + 'T12:00:00Z')) / 864e5);
 const nf2 = x => Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // Akaryakıt: EPDK il fiyatları en çok 1 gün eskiyse sayfalanır
 const AK = isObj(T.akaryakit?.iller) && /^\d{4}-\d\d-\d\d$/.test(str(T.akaryakit.tarih)) && gunFark(today, T.akaryakit.tarih) <= 1 ? T.akaryakit : null;
@@ -181,6 +185,35 @@ const uyari = [];
   }
 }
 
+// ---- listesi bugün alınamayan ilçeler ----
+// Daha önce sayfası olan ilçenin adresi 404'e düşmesin: liste yerine açıklama ve resmî kaynak gösterilir.
+// data/eczane-ilceler.json: "il/ilce" → listesinin son görüldüğü gün (otomatik). 7 günden uzun süredir listesi yoksa noindex.
+const gorulen = readJSON('data/eczane-ilceler.json', {});
+for (const [ilSlug, oz] of Object.entries(ilOzet)) for (const x of oz.ilceler) {
+  const k = `${ilSlug}/${x.ilce.slug}`; if (!(gorulen[k] >= oz.tarih)) gorulen[k] = oz.tarih;
+}
+fs.writeFileSync(P('data/eczane-ilceler.json'), JSON.stringify(Object.fromEntries(Object.entries(gorulen).sort()), null, 0).replaceAll(',', ',\n') + '\n');
+const yakinda = k => gorulen[k] && gunFark(today, gorulen[k]) <= 7;
+let bosIlce = 0;
+for (const k of Object.keys(gorulen)) {
+  const [is, cs] = k.split('/'), il = iller.find(x => x.slug === is), ilce = il?.ilceler.find(x => x.slug === cs);
+  const yol = `nobetci-eczane/${is}/${cs}.html`;
+  if (!ilce || sayfalar.some(s => s.yol === yol)) continue;
+  const diger = (ilOzet[is]?.ilceler || []).map(x => x.ilce);
+  const l = ilBaglantilari(il, 'eczane');
+  sayfaYaz(yol, {
+    baslik: `${ilce.ad} Nöbetçi Eczane (${il.ad}): ${tarihYazi(today)}`,
+    aciklama: `${ilce.ad} nöbetçi eczane listesi için resmî kaynak ve ${tamlayan(il.ad)} diğer ilçelerindeki nöbetçi eczaneler.`,
+    crumb: `<a href="/">Ana sayfa</a> › <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> › <a href="/nobetci-eczane/${is}/">${esc(il.ad)}</a> › ${esc(ilce.ad)}`,
+    noindex: !yakinda(k),
+    ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Nöbetçi eczaneler', `${SITE_URL}/nobetci-eczane/`], [il.ad, `${SITE_URL}/nobetci-eczane/${is}/`], [ilce.ad, `${SITE_URL}/${yol}`]])),
+    govde: `<header><h1 class="disp">${esc(ilce.ad)} nöbetçi eczaneler</h1></header>
+<section class="card"><p class="info">${esc(ilce.ad)} için ${esc(tarihYazi(today))} nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için <a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p></section>
+<section class="card"><h2 class="lbl" style="margin:0">${diger.length ? `${esc(il.ad)} ilinde bugün listesi olan ilçeler` : `${esc(il.ad)}`}</h2>${diger.length ? `<div class="ilce">${diger.map(x => `<a href="${esc(x.slug)}.html">${esc(x.ad)}</a>`).join('')}</div>` : ''}<a href="./" style="font-weight:600;text-decoration:none">Tüm ${esc(il.ad)} nöbetçi eczaneleri →</a>${l ? `<div class="ilce">${l}</div>` : ''}</section>`,
+  });
+  bosIlce++;
+}
+
 // ---- il sayfaları: /nobetci-eczane/{il}/ (81 ilin hepsi; listesi olmayan il noindex) ----
 const ilSayfalari = [];
 for (const il of iller) {
@@ -190,7 +223,7 @@ for (const il of iller) {
   const kirintiLD = kirinti([['Ana sayfa', `${SITE_URL}/`], ['Nöbetçi eczaneler', `${SITE_URL}/nobetci-eczane/`], [il.ad, `${SITE_URL}/nobetci-eczane/${il.slug}/`]]);
   if (!oz) {
     sayfaYaz(yol, {
-      baslik: `${il.ad} Nöbetçi Eczaneler · Bugün Ne Oldu`, aciklama: `${il.ad} nöbetçi eczaneler.`, crumb, noindex: true,
+      baslik: `${il.ad} Nöbetçi Eczaneler · Bugün Ne Oldu`, aciklama: `${il.ad} nöbetçi eczaneler.`, crumb, noindex: !il.ilceler.some(x => yakinda(`${il.slug}/${x.slug}`)),
       ld: jsonld(kirintiLD),
       govde: `<header><h1 class="disp">${esc(il.ad)} nöbetçi eczaneler</h1></header>
 <section class="card"><p class="info">${esc(tamlayan(il.ad))} bugünkü nöbet listesini şu an otomatik olarak alamıyoruz; tahmini liste göstermiyoruz. Resmî liste için <a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz.</p></section>`,
