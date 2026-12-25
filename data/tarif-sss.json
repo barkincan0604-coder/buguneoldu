@@ -1,57 +1,856 @@
 {
-"kapuska":[["Kapuskaya soğan konur mu?","Evet. Bir adet soğan yağda kavrulur, kıyma onun üzerine eklenir. Soğan, lahananın tadını yumuşatır."],["Kapuska kaç dakikada pişer?","Lahana söndükten sonra kapağı kapalı, kısık ateşte 25–30 dakika yeter. Hazırlıkla birlikte toplam 50 dakika sürer."],["Kapuskaya hangi baharatlar konur?","Tuz, karabiber ve pul biber temel üçlüdür. Sevenler biraz kimyon da ekleyebilir."],["Susuz kapuska nasıl yapılır?","Sıcak suyu ve pirinci koymayın. Lahanayı ince doğrayıp kapağı kapalı, en kısık ateşte kendi suyuyla pişirin; dibinin tutmaması için arada karıştırın."],["Kapuska etli yapılır mı?","Yapılır. Kıyma yerine kuşbaşı et kullanın; eti lahanayı eklemeden önce sıcak suyla yumuşayana kadar pişirin."]],
-"karniyarik":[["Karnıyarığa sarımsak konur mu?","Evet. Bu tarifte 3 diş sarımsak, kıyma kavrulduktan sonra harca eklenir. Sevmiyorsanız çıkarabilirsiniz, yemek yine olur."],["Karnıyarık harcı nasıl yapılır?","Soğanı kavurun, kıymayı ekleyip suyunu çektirin. Sarımsak, doğranmış domates, biber ve baharatları katıp 5 dakika pişirin; en son maydanozu ekleyin."],["Karnıyarık fırında kaç dakika pişer?","Kızarmış ve doldurulmuş patlıcanlar 180 °C fırında 30 dakikada pişer."],["Karnıyarık ile imam bayıldı arasındaki fark nedir?","Karnıyarık kıymalıdır ve sıcak yenir. İmam bayıldı etsizdir, bol soğan ve zeytinyağıyla yapılır, soğuk servis edilir."]],
-"turlu":[["Türlü kaç dakikada pişer?","Tencerede kapağı kapalı, kısık ateşte yaklaşık 40 dakikada pişer. Fırında güveçte yaparsanız 180 °C'de 1 saat ayırın."],["Türlüye hangi sebzeler konur?","Patlıcan, kabak, taze fasulye, patates, havuç, biber ve domates. Evde olmayan sebzeyi çıkarmanız sorun olmaz."],["Türlü etsiz yapılır mı?","Yapılır; bu tarifte et isteğe bağlıdır. Etsiz türlü zeytinyağlı gibi ılık da yenebilir."],["Türlüde sebzeler neden dağılır?","Hepsi aynı anda konduğu ve sık karıştırıldığı için. Geç pişen fasulye, havuç ve patatesi önce koyun, iri doğrayın ve az karıştırın."]],
-"biber-dolmasi":[["Biber dolması kaç dakikada pişer?","Ocakta kısık ateşte 40–45 dakikada pişer. Pirinç yumuşadıysa dolma hazırdır."],["Biberler tam doldurulur mu?","Hayır, dörtte üçüne kadar doldurun. Pirinç pişerken şişer; ağzına kadar doldurursanız biber çatlar."],["Dolma harcına çiğ pirinç mi konur?","Evet, bu tarifte pirinç yıkanıp çiğ konur ve biberin içinde pişer."],["Zeytinyağlı biber dolmasında ne değişir?","Kıyma çıkar; harca kuş üzümü ve dolmalık fıstık eklenir, sıvı yağ yerine zeytinyağı kullanılır ve soğuk servis edilir."]],
-"kiymali-kabak":[["Kıymalı kabak yemeği kaç dakikada pişer?","Kabaklar eklendikten sonra kapağı kapalı, kısık ateşte yaklaşık 20 dakikada pişer."],["Kabak yemeğine ne kadar su konur?","5 kabak için 1 su bardağı sıcak su yeter. Kabak kendi suyunu salar; azalırsa sonradan ekleyin."],["Kabak yemeğine pirinç konur mu?","İsteğe bağlıdır. 2 yemek kaşığı pirinç yemeğin suyunu bağlar, bulgur da kullanabilirsiniz."]],
-"etli-bamya":[["Bamya neden sümüksü olur?","İçi kesildiğinde veya kaşıkla karıştırıldığında salgısı çıkar. Şapkasını koni şeklinde ayıklayın, limonlu suda 15 dakika bekletin, tencereyi karıştırmak yerine sallayın."],["Etli bamya fırında yapılır mı?","Yapılır. Eti ocakta yumuşayana kadar pişirin, bamyayla birlikte fırın kabına alın ve üzeri kapalı olarak 180 °C'de bamya yumuşayana kadar pişirin."],["Dondurulmuş bamya kullanılır mı?","Kullanılır. Çözdürmeden, yemeğin son aşamasında ekleyin; yine de az limon suyu koyun."]],
-"kuru-fasulye-ve-pilav":[["Kuru fasulye kaç saat ıslatılır?","Akşamdan, yani 8–12 saat bol suda bekletin. Islatma suyunu dökün, taze suyla pişirin."],["Kuru fasulyenin tuzu ne zaman atılır?","Son 10 dakikada. Baştan atılan tuz fasulyenin yumuşamasını geciktirir."],["Kuru fasulye düdüklüde kaç dakikada pişer?","Islatılmış fasulye düdük çıktıktan sonra yaklaşık 20–25 dakikada pişer. Süre fasulyenin cinsine ve tencerenize göre değişir."],["Pilavın tane tane olması için ne yapılır?","Pirinci tuzlu ılık suda 20 dakika bekletip iyice süzün, yağda 2 dakika çevirin ve piştikten sonra 10 dakika demlendirin."]],
-"zeytinyagli-kereviz":[["Kereviz neden kararır, nasıl önlenir?","Soyulunca havayla temas ettiği için kararır. Soyar soymaz limonlu suya atın, tencereye girene kadar orada tutun."],["Zeytinyağlı kereviz kaç dakikada pişer?","Kısık ateşte 30–35 dakikada pişer. Bıçak kolayca giriyorsa hazırdır."],["Kerevize portakal suyu şart mı?","Şart değil ama kerevizin keskin tadını dengeler. Kullanmazsanız yerine sıcak su koyun ve şekeri biraz artırın."]],
-"kuzu-kapama":[["Kuzu kapama düdüklüde nasıl yapılır?","Eti mühürleyip taze soğan ve 1 su bardağı sıcak suyla düdüklüye alın, düdükten sonra yaklaşık 35–40 dakika pişirin. Marulu basınç indikten sonra ekleyip kapağı açık 10–15 dakika pişirin."],["Kuzu kapamaya hangi et kullanılır?","Kol ya da incik. Uzun pişmeye uygun, kemikli parçalar yemeğe daha çok lezzet verir."],["Marul ne zaman eklenir?","Et yumuşadıktan sonra, son 15 dakikada. Baştan eklenirse tamamen dağılır."]],
-"hunkar-begendi":[["Hünkâr beğendi hangi etle yapılır?","Kuşbaşı dana ya da kuzu etiyle. Kuzu daha çabuk yumuşar, dana 60–70 dakika ister."],["Beğendinin beyaz kalması için ne yapılır?","Közlenen patlıcanı soyar soymaz limonlu suya atın, sonra iyice süzüp ince kıyın."],["Beğendi önceden hazırlanır mı?","Hazırlanır. Isıtırken biraz süt ekleyip kısık ateşte karıştırın, kıvamı geri gelir."]],
-"sehriyeli-tavuk-corbasi":[["Şehriyeli tavuk çorbası kaç dakikada pişer?","Tavuk 30 dakika haşlanır, şehriye eklendikten sonra 10 dakika daha pişer. Hazırlıkla birlikte 50 dakika sürer."],["Çorbaya tel şehriye mi, arpa şehriye mi konur?","İkisi de olur. Bu tarifte arpa şehriye var; tel şehriye daha çabuk piştiği için 5 dakika yeter."],["Çorba neden koyulaşır?","Şehriye bekledikçe suyu çeker. Isıtırken biraz sıcak su ya da tavuk suyu ekleyin."]],
-"palamut-bugulama":[["Palamut buğulama kaç dakikada pişer?","Kapağı kapalı, kısık ateşte 20–25 dakikada pişer. Et kılçıktan kolayca ayrılıyorsa hazırdır."],["Buğulamaya su konur mu?","Hayır. Domates ve soğanın suyu yeter; su eklerseniz balık haşlanmış gibi olur."],["Palamut mevsimi ne zaman?","Palamut en bol sonbaharda, eylül ile kasım arasında çıkar; tezgâhta kış başına kadar görülür."]],
-"imam-bayildi":[["İmam bayıldı sıcak mı soğuk mu yenir?","Zeytinyağlı bir yemektir, ılık ya da soğuk yenir. Buzdolabında bir gece dinlenince daha lezzetli olur."],["İmam bayıldıya kıyma konur mu?","Hayır. Kıymalı olanı karnıyarıktır; imam bayıldının içi soğan, sarımsak ve domatestir."],["Patlıcan neden tuzlu suda bekletilir?","Acısını almak ve kızarırken daha az yağ çekmesini sağlamak için. 20 dakika yeter, sonra iyice kurulayın."]],
-"saksuka":[["Şakşuka fırında yapılır mı?","Yapılır. Küp doğranmış sebzeleri 2–3 yemek kaşığı yağla harmanlayıp 200 °C'de kızarana kadar, yaklaşık 30 dakika pişirin; domates sosunu ocakta yapıp üzerine dökün."],["Yoğurtlu şakşuka nasıl yapılır?","Şakşuka soğuduktan sonra üzerine sarımsaklı yoğurt gezdirin. Sıcakken dökerseniz yoğurt sulanır."],["Şakşuka sıcak mı soğuk mu yenir?","Meze olarak ılık ya da soğuk yenir."]],
-"zeytinyagli-borulce":[["Taze börülce kaç dakikada haşlanır?","Salata için tuzlu kaynar suda yaklaşık 10–15 dakika. Diri kalması için piştiği anda soğuk sudan geçirin."],["Zeytinyağlı börülce kaç dakikada pişer?","Sıcak su eklendikten sonra kısık ateşte 25–30 dakikada pişer."],["Börülce taze fasulye gibi mi ayıklanır?","Evet. Uçlarını kesin, varsa kılçığını çekin, 4–5 cm boyunda doğrayın."]],
-"zeytinyagli-barbunya":[["Kuru barbunya ile yapılır mı?","Yapılır. Akşamdan ıslatın, önce haşlayıp suyunu dökün, sonra tarifteki gibi pişirin."],["Taze barbunya kaç dakikada pişer?","Kısık ateşte 45–50 dakikada pişer. Tanesi parmakla kolayca ezilmelidir."],["Zeytinyağlı barbunya buzdolabında kaç gün durur?","Kapaklı kapta 3 gün içinde tüketin."]],
-"etli-bezelye":[["Etli bezelye kaç dakikada pişer?","Et kavrulup sebzeler eklendikten sonra kısık ateşte 25–30 dakikada pişer."],["Dondurulmuş bezelye ne zaman eklenir?","Son 15 dakikada, çözdürmeden. Baştan eklenirse dağılır."],["Et sert kalırsa ne yapılır?","Sebzeleri eklemeden önce eti biraz sıcak suyla yumuşayana kadar pişirin. Soğuk su eklemeyin, eti sertleştirir."]],
-"lahana-sarmasi":[["Lahana yaprakları sararken neden kırılır?","Az haşlandığı ya da kalın damarı kesilmediği için. Yaprak bükülünce kırılmayacak kadar yumuşamalıdır."],["Lahana sarması kaç dakikada pişer?","Kısık ateşte 45–50 dakikada pişer, 10 dakika da dinlendirin."],["Sarmanın açılmaması için ne yapılır?","Sıkıca dizin ve üzerine ters bir tabak kapatın."]],
-"zeytinyagli-pirasa":[["Pırasa nasıl temizlenir?","Dış yaprağını alın, boyuna yarın ve katlarının arasını akan suda yıkayın; toprak en çok orada kalır."],["Zeytinyağlı pırasa kaç dakikada pişer?","Kısık ateşte 25–30 dakikada pişer."],["Pırasaya pirinç yerine bulgur konur mu?","Konur. Aynı miktarda bulgur kullanabilirsiniz."]],
-"mercimek-corbasi-ve-firinda-tavuk-but":[["Mercimek çorbası kaç dakikada pişer?","Kaynadıktan sonra kısık ateşte yaklaşık 25 dakikada pişer; mercimekler dağılmış olmalıdır."],["Mercimek ıslatılır mı?","Kırmızı mercimek ıslatılmaz. Suyu berraklaşana kadar yıkamak yeter."],["Fırında tavuk but kaç derecede, kaç dakikada pişer?","200 °C'de önce folyolu 25, sonra folyosuz 20 dakika. En kalın yerini kesince suyu berrak akmalı, içi pembe kalmamalıdır."]],
-"manti":[["Hazır mantı kaç dakikada pişer?","Genellikle 12–15 dakika haşlanır; en doğrusu paketin üzerindeki süredir."],["Mantının sosu nasıl yapılır?","Tereyağını eritin, isterseniz salça ekleyin, pul biber ve naneyi katıp köpürtün. Yoğurdun üzerine sıcak dökün."],["Dondurulmuş mantı çözdürülür mü?","Hayır, doğrudan kaynar suya atın. Çözülünce hamur birbirine yapışır."]],
-"izmir-kofte":[["İzmir köfte fırında kaç dakika pişer?","180 °C'de 25–30 dakika pişer; köfteler önceden mühürlendiği için uzun süre istemez."],["Köfte neden dağılır?","Harç az yoğrulduğu ya da çok sulu olduğu için. Soğanın suyunu sıkın ve en az 5 dakika yoğurun."],["Kızartmadan yapılır mı?","Yapılır. Patates ve köfteleri az zeytinyağıyla fırında 15 dakika önceden pişirip sosu sonra dökün."]],
-"menemen":[["Menemene soğan konur mu?","İsteğe bağlıdır; iki türlüsü de yapılır. Koyarsanız biberle birlikte yumuşayana kadar soteleyin."],["Menemenin suyu nasıl ayarlanır?","Domatesleri suyunu biraz çekene kadar 6–7 dakika pişirin, yumurtayı sonra kırın. Menemen kuru değil, hafif sulu olmalıdır."],["Tuz ne zaman atılır?","Yumurtalar kıvamına gelince, ocaktan almadan hemen önce."]],
-"mercimek-koftesi":[["Mercimek köftesi neden dağılır?","Harç kuru kaldığı ya da az yoğrulduğu için. Elinizi ıslatarak yoğurun, kıvam yapışkan olmalı."],["Harç cıvık olursa ne yapılır?","Bir iki kaşık ince bulgur ekleyip kapağı kapalı 10 dakika bekletin."],["Mercimek köftesine hangi bulgur kullanılır?","İnce, köftelik bulgur. Pilavlık bulgur mercimeğin sıcağıyla yumuşamaz."]],
-"lahana-musakka":[["Lahana musakka için lahana haşlanır mı?","Evet. Tuzlu kaynar suda 5–6 dakika haşlamak yeter; hem yumuşar hem kokusu hafifler. Ardından iyice süzün."],["Lahana musakka fırında kaç dakika pişer?","190 °C fırında 35 dakikada pişer. Kaşar koyarsanız üzeri kızarana kadar 5–10 dakika daha tutun."],["Lahana musakka tencerede yapılır mı?","Yapılır. Lahana ve harcı tencereye kat kat dizin, sıcak suyu ekleyip kapağı kapalı kısık ateşte yaklaşık 30 dakika pişirin."],["Lahana musakka ile kapuska arasındaki fark nedir?","Kapuskada lahana ince doğranıp kıymayla birlikte tencerede pişer. Musakkada lahana önce haşlanır, kıymalı harçla kat kat dizilir ve fırınlanır."]],
-"etli-kapuska":[["Etli kapuska kaç dakikada pişer?","Et 45–50 dakikada yumuşar, lahana eklendikten sonra 25–30 dakika daha pişer. Toplam yaklaşık 90 dakika ayırın."],["Etli kapuska düdüklüde yapılır mı?","Yapılır. Eti düdüklüde yaklaşık 20 dakika pişirin, sonra lahanayı ve pirinci ekleyip kapağı normal kapalı tencerede bitirin."]],
-"ispanak-kavurmasi":[["Ispanak haşlanmadan kavrulur mu?","Evet. Yıkanıp süzülen ıspanak çiğden tavaya eklenir ve yüksek ateşte 6–8 dakikada kavrulur."],["Ispanak kavurması neden sulu olur?","Ispanak iyi süzülmediğinde ya da kısık ateşte piştiğinde sulu kalır. Avuç avuç ekleyip yüksek ateşte kavurun."]],
-"kis-turlusu":[["Kış türlüsüne hangi sebzeler konur?","Pırasa, havuç, patates, kereviz ve karnabahar. Elinizde olmayanı çıkarabilir, yerine lahana ya da brokoli koyabilirsiniz."],["Kış türlüsü etli yapılır mı?","Yapılır. 300 g kuşbaşı eti önce soğanla kavurup yumuşayana kadar pişirin, sonra sebzeleri tarifteki sırayla ekleyin."]],
-"lahana-kavurmasi":[["Lahana kavurması kaç dakikada pişer?","Lahana tavaya girdikten sonra orta ateşte 15–18 dakika yeter. Hazırlıkla birlikte toplam 30 dakika sürer."],["Lahana kavurmasına yumurta kırılır mı?","Kırılır. Lahana kavrulunca ortasını açıp 2 yumurta kırın, kapağı kapalı 3 dakika pişirin."]],
-"kiymali-ispanak":[["Ispanak yemeğine pirinç konur mu?","Konur ama şart değil. 3 yemek kaşığı pirinç yemeğin suyunu toplar; koymazsanız sıcak suyu biraz azaltın."],["Kıymalı ıspanak kaç dakikada pişer?","Ispanak söndükten sonra kapağı kapalı, kısık ateşte 15–20 dakika yeter. Hazırlıkla birlikte 35 dakika sürer."],["Ispanak yemeğine salça konur mu?","Evet. Bu tarifte 1 yemek kaşığı domates salçası, kıyma kavrulduktan sonra eklenir."]],
-"tavuklu-sebzeli-makarna":[["Tavuklu makarna tek tencerede yapılır mı?","Evet. Makarna ayrıca haşlanmaz; sıcak su tavuk ve sebzelerin üzerine eklenir ve makarna o suda 12–14 dakikada pişer."],["Tavuklu makarnaya krema yerine ne konur?","Aynı miktarda süt kullanabilirsiniz. Sos sulu kalırsa kapağı açıp birkaç dakika kaynatın."]],
-"etli-nohut-ve-bulgur-pilavi":[["Etli nohut kaç dakikada pişer?","Nohut önceden haşlandıysa etle birlikte kısık ateşte yaklaşık 45 dakikada pişer."],["Nohut düdüklüde kaç dakikada haşlanır?","Akşamdan ıslatılmış nohut düdüklüde yaklaşık 15 dakikada haşlanır."],["Bulgur pilavına ne kadar su konur?","2 su bardağı pilavlık bulgura 3,5 su bardağı sıcak su yeterlidir."]],
-"ezogelin-corbasi-ve-peynirli-borek":[["Ezogelin çorbasına neler konur?","Kırmızı mercimek, ince bulgur, pirinç, soğan, salça, tereyağı, nane ve pul biber."],["Ezogelin çorbası kaç dakikada pişer?","Kaynadıktan sonra kısık ateşte ara ara karıştırarak 30 dakika pişirin."],["Ezogelin ile mercimek çorbası arasındaki fark nedir?","Ezogelinde mercimeğin yanında bulgur ve pirinç de vardır, çorba süzülmeden taneli içilir ve naneli yağla servis edilir."]],
-"hamsi-tava-ve-roka-salatasi":[["Hamsi tava hangi unla yapılır?","Mısır unuyla. Mısır unu hamsiyi çıtır yapar; tuzla karıştırıp balığı bulamanız yeter."],["Hamsi kaç dakikada kızarır?","Kızgın yağda bir yüzü kızarınca çevirin, diğer yüzünü 2–3 dakika daha kızartın."],["Hamsi neden yağ çeker?","Yağ yeterince kızmadan konduğunda yağ çeker. Önce tek bir balıkla deneyin."]],
-"karalahana-corbasi":[["Karalahana çorbasına hangi un konur?","Mısır unu. 3 yemek kaşığı unu bir bardak soğuk suyla açıp ekleyin, yoksa topaklanır."],["Karalahana çorbası kaç dakikada pişer?","Lahana ve fasulye 30 dakika, mısır unu eklendikten sonra 10 dakika daha pişer."]],
-"tarhana-corbasi-ve-gozleme":[["Tarhana kaç dakika suda bekletilir?","Toz tarhanayı 1 su bardağı soğuk suda 15 dakika bekletip ezerek açın."],["4 kişilik tarhana çorbası için kaç kaşık tarhana gerekir?","4 yemek kaşığı tarhana ve 6 su bardağı su yeter."],["Tarhana çorbası neden topaklanır?","Tarhana sıcak suya doğrudan döküldüğünde topaklanır. Önce soğuk suyla açın, tencereye karıştırarak ekleyin."]],
-"firinda-levrek-ve-mevsim-salatasi":[["Fırında levrek kaç derecede, kaç dakika pişer?","Önceden ısıtılmış 200 °C fırında 20–25 dakika pişer."],["Levreğin piştiği nasıl anlaşılır?","Gözü beyazlaşır, sırt yüzgeci kolayca çıkar ve eti kılçıktan rahat ayrılır."]],
-"tavuk-sote-ve-bulgur-pilavi":[["Tavuk sote neden sulu olur?","Tava kalabalık ya da ateş kısık olduğunda tavuk haşlanır. Geniş tavada, yüksek ateşte pişirin."],["Tavuk sote kaç dakikada pişer?","Tavuk suyunu çektikten sonra sebzelerle 5, domatesle 10 dakika daha pişer."]],
-"yayla-corbasi-ve-kiymali-pide":[["Yayla çorbası neden kesilir?","Soğuk yoğurt kaynar suya dökülünce kesilir. Yoğurtlu karışıma önce birkaç kepçe sıcak su ekleyip ılıtın."],["Yayla çorbasına yumurta konur mu?","Evet. 1 yumurta sarısı ve un, yoğurdun kesilmesini önler ve çorbaya kıvam verir."],["Kıymalı pide kaç derecede pişer?","250 °C fırında, en alt rafta 12–15 dakika pişer."]],
-"firinda-patatesli-kofte":[["Fırında patatesli köfte kaç dakika pişer?","200 °C fırında üzeri folyolu 20 dakika, folyosuz 20 dakika daha pişer."],["Fırında köfte neden kurur?","Üzeri açık ve sossuz pişerse kurur. Salçalı suyu dökün ve ilk 20 dakika folyoyla kapatın."]],
-"eksili-kofte":[["Ekşili köftenin terbiyesi nasıl yapılır?","1 yumurta sarısı, 1 limonun suyu ve 2 yemek kaşığı yoğurdu çırpın, bir kepçe sıcak yemek suyuyla ılıtıp tencereye ekleyin."],["Ekşili köfte kaç dakikada pişer?","Köfteler tencereye girdikten sonra kısık ateşte 25–30 dakikada pişer."],["Ekşili köfte neden dağılır?","Harç az yoğrulduğunda dağılır. İyice yoğurun, köfteleri una bulayın ve suya kaynarken ekleyin."]],
-"firinda-makarna":[["Fırında makarna kaç derecede, kaç dakika pişer?","Önceden ısıtılmış 190 °C fırında üstü kızarana kadar 20–25 dakika pişer."],["Beşamel sos neden topaklanır?","Süt bir anda eklendiğinde topaklanır. Soğuk sütü azar azar ekleyip sürekli çırpın."],["Fırın makarna için makarna haşlanır mı?","Evet. Paketteki süreden 2 dakika kısa haşlayın, kalanı fırında pişer."]],
-"patates-oturtma":[["Patates oturtma fırında kaç dakika pişer?","180 °C fırında 25–30 dakikada pişer."],["Patates oturtma kızartmadan yapılır mı?","Yapılır. Patates halkalarını yağlayıp fırında yumuşayana kadar önceden pişirin, sonra kıymalı harcı koyun."]],
-"sebzeli-tavuk-guvec":[["Tavuk güveç fırında kaç dakika pişer?","200 °C fırında kapalı 40 dakika, kapağı açık 15 dakika daha pişer."],["Güveç kabı yoksa ne kullanılır?","Derin bir fırın kabı olur; üstünü folyoyla sıkıca kapatın."]],
-"hamsili-pilav":[["Hamsili pilav fırında kaç dakika pişer?","200 °C fırında hamsiler kızarana kadar 30 dakika pişer. Ters çevirmeden önce 10 dakika dinlendirin."],["Hamsili pilava hangi baharatlar konur?","Karabiber, yenibahar ve tarçın. Kuş üzümü, dolmalık fıstık ve dereotu da eklenir."]],
-"cilbir":[["Çılbır yumurtası kaç dakika pişer?","Kısık kaynayan sirkeli suda 3 dakikada pişer, sarısı akışkan kalır."],["Çılbır yumurtası neden dağılır?","Yumurta bayatsa ya da su fokur fokur kaynıyorsa dağılır. Taze yumurta kullanın, suya 2 yemek kaşığı sirke ekleyin."]],
-"firinda-karnabahar":[["Karnabahar fırınlanmadan önce haşlanır mı?","Bu tarifte evet. Tuzlu suda 6–7 dakika, diri kalacak kadar haşlayın."],["Fırında karnabahar kaç dakikada pişer?","Haşlanmış karnabahar soslu halde 200 °C fırında 20 dakikada kızarır."],["Karnabahar haşlanırken nasıl beyaz kalır?","Haşlama suyuna bir dilim limon ya da biraz süt ekleyin."]],
-"nohutlu-tavuklu-pilav":[["Tavuklu pilavda 2 bardak pirince ne kadar su konur?","2 su bardağı baldo pirince 3 su bardağı sıcak tavuk suyu yeterlidir."],["Pilav nasıl tane tane olur?","Pirinci ılık tuzlu suda 20 dakika bekletip bol suda yıkayın, yağda 3–4 dakika kavurun ve piştikten sonra 10 dakika demlendirin."]],
-"fellah-koftesi":[["Fellah köftesi neden dağılır?","Hamur az yoğrulduğunda ya da bulgur iyi ıslanmadığında dağılır. Ele yapışmayan bir hamur olana kadar yoğurun."],["Fellah köftesi kaç dakika haşlanır?","Kaynayan tuzlu suda, yüzeye çıkana kadar 5–6 dakika haşlayın."]],
-"istavrit-tava":[["İstavrit kaç dakikada kızarır?","Kızgın yağda her yüzü 2–3 dakikada altın rengi olur."],["İstavrit hangi una bulanır?","Mısır ununa. Balığı iyice süzdürün ve fazla unu silkeleyin."]],
-"tas-kebabi":[["Tas kebabı kaç saatte pişer?","Et kısık ateşte 1 saat, patates ve havuç eklendikten sonra 20 dakika daha pişer."],["Tas kebabının eti neden sert olur?","Pişerken soğuk su eklendiğinde ya da süre kısa tutulduğunda sert kalır. Yalnızca sıcak su ekleyin, ateşi kısın."]],
-"yesil-mercimek-yemegi":[["Yeşil mercimek önceden haşlanır mı?","Evet. Yarı yumuşayana kadar 15 dakika haşlayıp süzün; bulgurla aynı anda pişer."],["Yeşil mercimek ıslatılır mı?","Şart değil. Yıkayıp doğrudan haşlayabilirsiniz."]],
-"pirasa-musakka":[["Pırasa musakka için pırasa haşlanır mı?","Evet. 2 cm doğranmış pırasayı tuzlu kaynar suda 6–7 dakika haşlayıp iyice süzün."],["Pırasa musakka kaç dakikada pişer?","190 °C fırında üzeri kızarana kadar 25–30 dakika pişer."]],
-"domatesli-tost":[["Tost makinesi yoksa tost nasıl yapılır?","Kısık ateşte tavada, üzerine bir tabakla bastırarak her yüzünü 3–4 dakika kızartın."],["Domatesli tost neden ıslanır?","Domatesin suyu ekmeğe geçtiği için. Dilimleri kâğıt havluda bekletin, iki kaşarın arasına koyun."]],
-"brokoli-corbasi":[["Brokoli çorbasına krema konur mu?","Şart değil. Bu tarifte kıvamı patates ve 1 su bardağı süt verir."],["Brokoli çorbası kaç dakikada pişer?","Patates 10, brokoli 7–8 dakikada pişer; hazırlıkla toplam 35 dakika sürer."]]
+  "kapuska": [
+    [
+      "Kapuskaya soğan konur mu?",
+      "Evet. Bir adet soğan yağda kavrulur, kıyma onun üzerine eklenir. Soğan, lahananın tadını yumuşatır."
+    ],
+    [
+      "Kapuska kaç dakikada pişer?",
+      "Lahana söndükten sonra kapağı kapalı, kısık ateşte 25–30 dakika yeter. Hazırlıkla birlikte toplam 50 dakika sürer."
+    ],
+    [
+      "Kapuskaya hangi baharatlar konur?",
+      "Tuz, karabiber ve pul biber temel üçlüdür. Sevenler biraz kimyon da ekleyebilir."
+    ],
+    [
+      "Susuz kapuska nasıl yapılır?",
+      "Sıcak suyu ve pirinci koymayın. Lahanayı ince doğrayıp kapağı kapalı, en kısık ateşte kendi suyuyla pişirin; dibinin tutmaması için arada karıştırın."
+    ],
+    [
+      "Kapuska etli yapılır mı?",
+      "Yapılır. Kıyma yerine kuşbaşı et kullanın; eti lahanayı eklemeden önce sıcak suyla yumuşayana kadar pişirin."
+    ]
+  ],
+  "karniyarik": [
+    [
+      "Karnıyarığa sarımsak konur mu?",
+      "Evet. Bu tarifte 3 diş sarımsak, kıyma kavrulduktan sonra harca eklenir. Sevmiyorsanız çıkarabilirsiniz, yemek yine olur."
+    ],
+    [
+      "Karnıyarık harcı nasıl yapılır?",
+      "Soğanı kavurun, kıymayı ekleyip suyunu çektirin. Sarımsak, doğranmış domates, biber ve baharatları katıp 5 dakika pişirin; en son maydanozu ekleyin."
+    ],
+    [
+      "Karnıyarık fırında kaç dakika pişer?",
+      "Kızarmış ve doldurulmuş patlıcanlar 180 °C fırında 30 dakikada pişer."
+    ],
+    [
+      "Karnıyarık ile imam bayıldı arasındaki fark nedir?",
+      "Karnıyarık kıymalıdır ve sıcak yenir. İmam bayıldı etsizdir, bol soğan ve zeytinyağıyla yapılır, soğuk servis edilir."
+    ]
+  ],
+  "turlu": [
+    [
+      "Türlü kaç dakikada pişer?",
+      "Tencerede kapağı kapalı, kısık ateşte yaklaşık 40 dakikada pişer. Fırında güveçte yaparsanız 180 °C'de 1 saat ayırın."
+    ],
+    [
+      "Türlüye hangi sebzeler konur?",
+      "Patlıcan, kabak, taze fasulye, patates, havuç, biber ve domates. Evde olmayan sebzeyi çıkarmanız sorun olmaz."
+    ],
+    [
+      "Türlü etsiz yapılır mı?",
+      "Yapılır; bu tarifte et isteğe bağlıdır. Etsiz türlü zeytinyağlı gibi ılık da yenebilir."
+    ],
+    [
+      "Türlüde sebzeler neden dağılır?",
+      "Hepsi aynı anda konduğu ve sık karıştırıldığı için. Geç pişen fasulye, havuç ve patatesi önce koyun, iri doğrayın ve az karıştırın."
+    ]
+  ],
+  "biber-dolmasi": [
+    [
+      "Biber dolması kaç dakikada pişer?",
+      "Ocakta kısık ateşte 40–45 dakikada pişer. Pirinç yumuşadıysa dolma hazırdır."
+    ],
+    [
+      "Biberler tam doldurulur mu?",
+      "Hayır, dörtte üçüne kadar doldurun. Pirinç pişerken şişer; ağzına kadar doldurursanız biber çatlar."
+    ],
+    [
+      "Dolma harcına çiğ pirinç mi konur?",
+      "Evet, bu tarifte pirinç yıkanıp çiğ konur ve biberin içinde pişer."
+    ],
+    [
+      "Zeytinyağlı biber dolmasında ne değişir?",
+      "Kıyma çıkar; harca kuş üzümü ve dolmalık fıstık eklenir, sıvı yağ yerine zeytinyağı kullanılır ve soğuk servis edilir."
+    ]
+  ],
+  "kiymali-kabak": [
+    [
+      "Kıymalı kabak yemeği kaç dakikada pişer?",
+      "Kabaklar eklendikten sonra kapağı kapalı, kısık ateşte yaklaşık 20 dakikada pişer."
+    ],
+    [
+      "Kabak yemeğine ne kadar su konur?",
+      "5 kabak için 1 su bardağı sıcak su yeter. Kabak kendi suyunu salar; azalırsa sonradan ekleyin."
+    ],
+    [
+      "Kabak yemeğine pirinç konur mu?",
+      "İsteğe bağlıdır. 2 yemek kaşığı pirinç yemeğin suyunu bağlar, bulgur da kullanabilirsiniz."
+    ]
+  ],
+  "etli-bamya": [
+    [
+      "Bamya neden sümüksü olur?",
+      "İçi kesildiğinde veya kaşıkla karıştırıldığında salgısı çıkar. Şapkasını koni şeklinde ayıklayın, limonlu suda 15 dakika bekletin, tencereyi karıştırmak yerine sallayın."
+    ],
+    [
+      "Etli bamya fırında yapılır mı?",
+      "Yapılır. Eti ocakta yumuşayana kadar pişirin, bamyayla birlikte fırın kabına alın ve üzeri kapalı olarak 180 °C'de bamya yumuşayana kadar pişirin."
+    ],
+    [
+      "Dondurulmuş bamya kullanılır mı?",
+      "Kullanılır. Çözdürmeden, yemeğin son aşamasında ekleyin; yine de az limon suyu koyun."
+    ]
+  ],
+  "kuru-fasulye-ve-pilav": [
+    [
+      "Kuru fasulye kaç saat ıslatılır?",
+      "Akşamdan, yani 8–12 saat bol suda bekletin. Islatma suyunu dökün, taze suyla pişirin."
+    ],
+    [
+      "Kuru fasulyenin tuzu ne zaman atılır?",
+      "Son 10 dakikada. Baştan atılan tuz fasulyenin yumuşamasını geciktirir."
+    ],
+    [
+      "Kuru fasulye düdüklüde kaç dakikada pişer?",
+      "Islatılmış fasulye düdük çıktıktan sonra yaklaşık 20–25 dakikada pişer. Süre fasulyenin cinsine ve tencerenize göre değişir."
+    ],
+    [
+      "Pilavın tane tane olması için ne yapılır?",
+      "Pirinci tuzlu ılık suda 20 dakika bekletip iyice süzün, yağda 2 dakika çevirin ve piştikten sonra 10 dakika demlendirin."
+    ]
+  ],
+  "zeytinyagli-kereviz": [
+    [
+      "Kereviz neden kararır, nasıl önlenir?",
+      "Soyulunca havayla temas ettiği için kararır. Soyar soymaz limonlu suya atın, tencereye girene kadar orada tutun."
+    ],
+    [
+      "Zeytinyağlı kereviz kaç dakikada pişer?",
+      "Kısık ateşte 30–35 dakikada pişer. Bıçak kolayca giriyorsa hazırdır."
+    ],
+    [
+      "Kerevize portakal suyu şart mı?",
+      "Şart değil ama kerevizin keskin tadını dengeler. Kullanmazsanız yerine sıcak su koyun ve şekeri biraz artırın."
+    ]
+  ],
+  "kuzu-kapama": [
+    [
+      "Kuzu kapama düdüklüde nasıl yapılır?",
+      "Eti mühürleyip taze soğan ve 1 su bardağı sıcak suyla düdüklüye alın, düdükten sonra yaklaşık 35–40 dakika pişirin. Marulu basınç indikten sonra ekleyip kapağı açık 10–15 dakika pişirin."
+    ],
+    [
+      "Kuzu kapamaya hangi et kullanılır?",
+      "Kol ya da incik. Uzun pişmeye uygun, kemikli parçalar yemeğe daha çok lezzet verir."
+    ],
+    [
+      "Marul ne zaman eklenir?",
+      "Et yumuşadıktan sonra, son 15 dakikada. Baştan eklenirse tamamen dağılır."
+    ]
+  ],
+  "hunkar-begendi": [
+    [
+      "Hünkâr beğendi hangi etle yapılır?",
+      "Kuşbaşı dana ya da kuzu etiyle. Kuzu daha çabuk yumuşar, dana 60–70 dakika ister."
+    ],
+    [
+      "Beğendinin beyaz kalması için ne yapılır?",
+      "Közlenen patlıcanı soyar soymaz limonlu suya atın, sonra iyice süzüp ince kıyın."
+    ],
+    [
+      "Beğendi önceden hazırlanır mı?",
+      "Hazırlanır. Isıtırken biraz süt ekleyip kısık ateşte karıştırın, kıvamı geri gelir."
+    ]
+  ],
+  "sehriyeli-tavuk-corbasi": [
+    [
+      "Şehriyeli tavuk çorbası kaç dakikada pişer?",
+      "Tavuk 30 dakika haşlanır, şehriye eklendikten sonra 10 dakika daha pişer. Hazırlıkla birlikte 50 dakika sürer."
+    ],
+    [
+      "Çorbaya tel şehriye mi, arpa şehriye mi konur?",
+      "İkisi de olur. Bu tarifte arpa şehriye var; tel şehriye daha çabuk piştiği için 5 dakika yeter."
+    ],
+    [
+      "Çorba neden koyulaşır?",
+      "Şehriye bekledikçe suyu çeker. Isıtırken biraz sıcak su ya da tavuk suyu ekleyin."
+    ]
+  ],
+  "palamut-bugulama": [
+    [
+      "Palamut buğulama kaç dakikada pişer?",
+      "Kapağı kapalı, kısık ateşte 20–25 dakikada pişer. Et kılçıktan kolayca ayrılıyorsa hazırdır."
+    ],
+    [
+      "Buğulamaya su konur mu?",
+      "Hayır. Domates ve soğanın suyu yeter; su eklerseniz balık haşlanmış gibi olur."
+    ],
+    [
+      "Palamut mevsimi ne zaman?",
+      "Palamut en bol sonbaharda, eylül ile kasım arasında çıkar; tezgâhta kış başına kadar görülür."
+    ]
+  ],
+  "imam-bayildi": [
+    [
+      "İmam bayıldı sıcak mı soğuk mu yenir?",
+      "Zeytinyağlı bir yemektir, ılık ya da soğuk yenir. Buzdolabında bir gece dinlenince daha lezzetli olur."
+    ],
+    [
+      "İmam bayıldıya kıyma konur mu?",
+      "Hayır. Kıymalı olanı karnıyarıktır; imam bayıldının içi soğan, sarımsak ve domatestir."
+    ],
+    [
+      "Patlıcan neden tuzlu suda bekletilir?",
+      "Acısını almak ve kızarırken daha az yağ çekmesini sağlamak için. 20 dakika yeter, sonra iyice kurulayın."
+    ]
+  ],
+  "saksuka": [
+    [
+      "Şakşuka fırında yapılır mı?",
+      "Yapılır. Küp doğranmış sebzeleri 2–3 yemek kaşığı yağla harmanlayıp 200 °C'de kızarana kadar, yaklaşık 30 dakika pişirin; domates sosunu ocakta yapıp üzerine dökün."
+    ],
+    [
+      "Yoğurtlu şakşuka nasıl yapılır?",
+      "Şakşuka soğuduktan sonra üzerine sarımsaklı yoğurt gezdirin. Sıcakken dökerseniz yoğurt sulanır."
+    ],
+    [
+      "Şakşuka sıcak mı soğuk mu yenir?",
+      "Meze olarak ılık ya da soğuk yenir."
+    ]
+  ],
+  "zeytinyagli-borulce": [
+    [
+      "Taze börülce kaç dakikada haşlanır?",
+      "Salata için tuzlu kaynar suda yaklaşık 10–15 dakika. Diri kalması için piştiği anda soğuk sudan geçirin."
+    ],
+    [
+      "Zeytinyağlı börülce kaç dakikada pişer?",
+      "Sıcak su eklendikten sonra kısık ateşte 25–30 dakikada pişer."
+    ],
+    [
+      "Börülce taze fasulye gibi mi ayıklanır?",
+      "Evet. Uçlarını kesin, varsa kılçığını çekin, 4–5 cm boyunda doğrayın."
+    ]
+  ],
+  "zeytinyagli-barbunya": [
+    [
+      "Kuru barbunya ile yapılır mı?",
+      "Yapılır. Akşamdan ıslatın, önce haşlayıp suyunu dökün, sonra tarifteki gibi pişirin."
+    ],
+    [
+      "Taze barbunya kaç dakikada pişer?",
+      "Kısık ateşte 45–50 dakikada pişer. Tanesi parmakla kolayca ezilmelidir."
+    ],
+    [
+      "Zeytinyağlı barbunya buzdolabında kaç gün durur?",
+      "Kapaklı kapta 3 gün içinde tüketin."
+    ]
+  ],
+  "etli-bezelye": [
+    [
+      "Etli bezelye kaç dakikada pişer?",
+      "Et kavrulup sebzeler eklendikten sonra kısık ateşte 25–30 dakikada pişer."
+    ],
+    [
+      "Dondurulmuş bezelye ne zaman eklenir?",
+      "Son 15 dakikada, çözdürmeden. Baştan eklenirse dağılır."
+    ],
+    [
+      "Et sert kalırsa ne yapılır?",
+      "Sebzeleri eklemeden önce eti biraz sıcak suyla yumuşayana kadar pişirin. Soğuk su eklemeyin, eti sertleştirir."
+    ]
+  ],
+  "lahana-sarmasi": [
+    [
+      "Lahana yaprakları sararken neden kırılır?",
+      "Az haşlandığı ya da kalın damarı kesilmediği için. Yaprak bükülünce kırılmayacak kadar yumuşamalıdır."
+    ],
+    [
+      "Lahana sarması kaç dakikada pişer?",
+      "Kısık ateşte 45–50 dakikada pişer, 10 dakika da dinlendirin."
+    ],
+    [
+      "Sarmanın açılmaması için ne yapılır?",
+      "Sıkıca dizin ve üzerine ters bir tabak kapatın."
+    ]
+  ],
+  "zeytinyagli-pirasa": [
+    [
+      "Pırasa nasıl temizlenir?",
+      "Dış yaprağını alın, boyuna yarın ve katlarının arasını akan suda yıkayın; toprak en çok orada kalır."
+    ],
+    [
+      "Zeytinyağlı pırasa kaç dakikada pişer?",
+      "Kısık ateşte 25–30 dakikada pişer."
+    ],
+    [
+      "Pırasaya pirinç yerine bulgur konur mu?",
+      "Konur. Aynı miktarda bulgur kullanabilirsiniz."
+    ]
+  ],
+  "mercimek-corbasi-ve-firinda-tavuk-but": [
+    [
+      "Mercimek çorbası kaç dakikada pişer?",
+      "Kaynadıktan sonra kısık ateşte yaklaşık 25 dakikada pişer; mercimekler dağılmış olmalıdır."
+    ],
+    [
+      "Mercimek ıslatılır mı?",
+      "Kırmızı mercimek ıslatılmaz. Suyu berraklaşana kadar yıkamak yeter."
+    ],
+    [
+      "Fırında tavuk but kaç derecede, kaç dakikada pişer?",
+      "200 °C'de önce folyolu 25, sonra folyosuz 20 dakika. En kalın yerini kesince suyu berrak akmalı, içi pembe kalmamalıdır."
+    ]
+  ],
+  "manti": [
+    [
+      "Hazır mantı kaç dakikada pişer?",
+      "Genellikle 12–15 dakika haşlanır; en doğrusu paketin üzerindeki süredir."
+    ],
+    [
+      "Mantının sosu nasıl yapılır?",
+      "Tereyağını eritin, isterseniz salça ekleyin, pul biber ve naneyi katıp köpürtün. Yoğurdun üzerine sıcak dökün."
+    ],
+    [
+      "Dondurulmuş mantı çözdürülür mü?",
+      "Hayır, doğrudan kaynar suya atın. Çözülünce hamur birbirine yapışır."
+    ]
+  ],
+  "izmir-kofte": [
+    [
+      "İzmir köfte fırında kaç dakika pişer?",
+      "180 °C'de 25–30 dakika pişer; köfteler önceden mühürlendiği için uzun süre istemez."
+    ],
+    [
+      "Köfte neden dağılır?",
+      "Harç az yoğrulduğu ya da çok sulu olduğu için. Soğanın suyunu sıkın ve en az 5 dakika yoğurun."
+    ],
+    [
+      "Kızartmadan yapılır mı?",
+      "Yapılır. Patates ve köfteleri az zeytinyağıyla fırında 15 dakika önceden pişirip sosu sonra dökün."
+    ]
+  ],
+  "menemen": [
+    [
+      "Menemene soğan konur mu?",
+      "İsteğe bağlıdır; iki türlüsü de yapılır. Koyarsanız biberle birlikte yumuşayana kadar soteleyin."
+    ],
+    [
+      "Menemenin suyu nasıl ayarlanır?",
+      "Domatesleri suyunu biraz çekene kadar 6–7 dakika pişirin, yumurtayı sonra kırın. Menemen kuru değil, hafif sulu olmalıdır."
+    ],
+    [
+      "Tuz ne zaman atılır?",
+      "Yumurtalar kıvamına gelince, ocaktan almadan hemen önce."
+    ]
+  ],
+  "mercimek-koftesi": [
+    [
+      "Mercimek köftesi neden dağılır?",
+      "Harç kuru kaldığı ya da az yoğrulduğu için. Elinizi ıslatarak yoğurun, kıvam yapışkan olmalı."
+    ],
+    [
+      "Harç cıvık olursa ne yapılır?",
+      "Bir iki kaşık ince bulgur ekleyip kapağı kapalı 10 dakika bekletin."
+    ],
+    [
+      "Mercimek köftesine hangi bulgur kullanılır?",
+      "İnce, köftelik bulgur. Pilavlık bulgur mercimeğin sıcağıyla yumuşamaz."
+    ]
+  ],
+  "lahana-musakka": [
+    [
+      "Lahana musakka için lahana haşlanır mı?",
+      "Evet. Tuzlu kaynar suda 5–6 dakika haşlamak yeter; hem yumuşar hem kokusu hafifler. Ardından iyice süzün."
+    ],
+    [
+      "Lahana musakka fırında kaç dakika pişer?",
+      "190 °C fırında 35 dakikada pişer. Kaşar koyarsanız üzeri kızarana kadar 5–10 dakika daha tutun."
+    ],
+    [
+      "Lahana musakka tencerede yapılır mı?",
+      "Yapılır. Lahana ve harcı tencereye kat kat dizin, sıcak suyu ekleyip kapağı kapalı kısık ateşte yaklaşık 30 dakika pişirin."
+    ],
+    [
+      "Lahana musakka ile kapuska arasındaki fark nedir?",
+      "Kapuskada lahana ince doğranıp kıymayla birlikte tencerede pişer. Musakkada lahana önce haşlanır, kıymalı harçla kat kat dizilir ve fırınlanır."
+    ]
+  ],
+  "etli-kapuska": [
+    [
+      "Etli kapuska kaç dakikada pişer?",
+      "Et 45–50 dakikada yumuşar, lahana eklendikten sonra 25–30 dakika daha pişer. Toplam yaklaşık 90 dakika ayırın."
+    ],
+    [
+      "Etli kapuska düdüklüde yapılır mı?",
+      "Yapılır. Eti düdüklüde yaklaşık 20 dakika pişirin, sonra lahanayı ve pirinci ekleyip kapağı normal kapalı tencerede bitirin."
+    ]
+  ],
+  "ispanak-kavurmasi": [
+    [
+      "Ispanak haşlanmadan kavrulur mu?",
+      "Evet. Yıkanıp süzülen ıspanak çiğden tavaya eklenir ve yüksek ateşte 6–8 dakikada kavrulur."
+    ],
+    [
+      "Ispanak kavurması neden sulu olur?",
+      "Ispanak iyi süzülmediğinde ya da kısık ateşte piştiğinde sulu kalır. Avuç avuç ekleyip yüksek ateşte kavurun."
+    ]
+  ],
+  "kis-turlusu": [
+    [
+      "Kış türlüsüne hangi sebzeler konur?",
+      "Pırasa, havuç, patates, kereviz ve karnabahar. Elinizde olmayanı çıkarabilir, yerine lahana ya da brokoli koyabilirsiniz."
+    ],
+    [
+      "Kış türlüsü etli yapılır mı?",
+      "Yapılır. 300 g kuşbaşı eti önce soğanla kavurup yumuşayana kadar pişirin, sonra sebzeleri tarifteki sırayla ekleyin."
+    ]
+  ],
+  "lahana-kavurmasi": [
+    [
+      "Lahana kavurması kaç dakikada pişer?",
+      "Lahana tavaya girdikten sonra orta ateşte 15–18 dakika yeter. Hazırlıkla birlikte toplam 30 dakika sürer."
+    ],
+    [
+      "Lahana kavurmasına yumurta kırılır mı?",
+      "Kırılır. Lahana kavrulunca ortasını açıp 2 yumurta kırın, kapağı kapalı 3 dakika pişirin."
+    ]
+  ],
+  "kiymali-ispanak": [
+    [
+      "Ispanak yemeğine pirinç konur mu?",
+      "Konur ama şart değil. 3 yemek kaşığı pirinç yemeğin suyunu toplar; koymazsanız sıcak suyu biraz azaltın."
+    ],
+    [
+      "Kıymalı ıspanak kaç dakikada pişer?",
+      "Ispanak söndükten sonra kapağı kapalı, kısık ateşte 15–20 dakika yeter. Hazırlıkla birlikte 35 dakika sürer."
+    ],
+    [
+      "Ispanak yemeğine salça konur mu?",
+      "Evet. Bu tarifte 1 yemek kaşığı domates salçası, kıyma kavrulduktan sonra eklenir."
+    ]
+  ],
+  "tavuklu-sebzeli-makarna": [
+    [
+      "Tavuklu makarna tek tencerede yapılır mı?",
+      "Evet. Makarna ayrıca haşlanmaz; sıcak su tavuk ve sebzelerin üzerine eklenir ve makarna o suda 12–14 dakikada pişer."
+    ],
+    [
+      "Tavuklu makarnaya krema yerine ne konur?",
+      "Aynı miktarda süt kullanabilirsiniz. Sos sulu kalırsa kapağı açıp birkaç dakika kaynatın."
+    ]
+  ],
+  "etli-nohut-ve-bulgur-pilavi": [
+    [
+      "Etli nohut kaç dakikada pişer?",
+      "Nohut önceden haşlandıysa etle birlikte kısık ateşte yaklaşık 45 dakikada pişer."
+    ],
+    [
+      "Nohut düdüklüde kaç dakikada haşlanır?",
+      "Akşamdan ıslatılmış nohut düdüklüde yaklaşık 15 dakikada haşlanır."
+    ],
+    [
+      "Bulgur pilavına ne kadar su konur?",
+      "2 su bardağı pilavlık bulgura 3,5 su bardağı sıcak su yeterlidir."
+    ]
+  ],
+  "ezogelin-corbasi-ve-peynirli-borek": [
+    [
+      "Ezogelin çorbasına neler konur?",
+      "Kırmızı mercimek, ince bulgur, pirinç, soğan, salça, tereyağı, nane ve pul biber."
+    ],
+    [
+      "Ezogelin çorbası kaç dakikada pişer?",
+      "Kaynadıktan sonra kısık ateşte ara ara karıştırarak 30 dakika pişirin."
+    ],
+    [
+      "Ezogelin ile mercimek çorbası arasındaki fark nedir?",
+      "Ezogelinde mercimeğin yanında bulgur ve pirinç de vardır, çorba süzülmeden taneli içilir ve naneli yağla servis edilir."
+    ]
+  ],
+  "hamsi-tava-ve-roka-salatasi": [
+    [
+      "Hamsi tava hangi unla yapılır?",
+      "Mısır unuyla. Mısır unu hamsiyi çıtır yapar; tuzla karıştırıp balığı bulamanız yeter."
+    ],
+    [
+      "Hamsi kaç dakikada kızarır?",
+      "Kızgın yağda bir yüzü kızarınca çevirin, diğer yüzünü 2–3 dakika daha kızartın."
+    ],
+    [
+      "Hamsi neden yağ çeker?",
+      "Yağ yeterince kızmadan konduğunda yağ çeker. Önce tek bir balıkla deneyin."
+    ]
+  ],
+  "karalahana-corbasi": [
+    [
+      "Karalahana çorbasına hangi un konur?",
+      "Mısır unu. 3 yemek kaşığı unu bir bardak soğuk suyla açıp ekleyin, yoksa topaklanır."
+    ],
+    [
+      "Karalahana çorbası kaç dakikada pişer?",
+      "Lahana ve fasulye 30 dakika, mısır unu eklendikten sonra 10 dakika daha pişer."
+    ]
+  ],
+  "tarhana-corbasi-ve-gozleme": [
+    [
+      "Tarhana kaç dakika suda bekletilir?",
+      "Toz tarhanayı 1 su bardağı soğuk suda 15 dakika bekletip ezerek açın."
+    ],
+    [
+      "4 kişilik tarhana çorbası için kaç kaşık tarhana gerekir?",
+      "4 yemek kaşığı tarhana ve 6 su bardağı su yeter."
+    ],
+    [
+      "Tarhana çorbası neden topaklanır?",
+      "Tarhana sıcak suya doğrudan döküldüğünde topaklanır. Önce soğuk suyla açın, tencereye karıştırarak ekleyin."
+    ]
+  ],
+  "firinda-levrek-ve-mevsim-salatasi": [
+    [
+      "Fırında levrek kaç derecede, kaç dakika pişer?",
+      "Önceden ısıtılmış 200 °C fırında 20–25 dakika pişer."
+    ],
+    [
+      "Levreğin piştiği nasıl anlaşılır?",
+      "Gözü beyazlaşır, sırt yüzgeci kolayca çıkar ve eti kılçıktan rahat ayrılır."
+    ]
+  ],
+  "tavuk-sote-ve-bulgur-pilavi": [
+    [
+      "Tavuk sote neden sulu olur?",
+      "Tava kalabalık ya da ateş kısık olduğunda tavuk haşlanır. Geniş tavada, yüksek ateşte pişirin."
+    ],
+    [
+      "Tavuk sote kaç dakikada pişer?",
+      "Tavuk suyunu çektikten sonra sebzelerle 5, domatesle 10 dakika daha pişer."
+    ]
+  ],
+  "yayla-corbasi-ve-kiymali-pide": [
+    [
+      "Yayla çorbası neden kesilir?",
+      "Soğuk yoğurt kaynar suya dökülünce kesilir. Yoğurtlu karışıma önce birkaç kepçe sıcak su ekleyip ılıtın."
+    ],
+    [
+      "Yayla çorbasına yumurta konur mu?",
+      "Evet. 1 yumurta sarısı ve un, yoğurdun kesilmesini önler ve çorbaya kıvam verir."
+    ],
+    [
+      "Kıymalı pide kaç derecede pişer?",
+      "250 °C fırında, en alt rafta 12–15 dakika pişer."
+    ]
+  ],
+  "firinda-patatesli-kofte": [
+    [
+      "Fırında patatesli köfte kaç dakika pişer?",
+      "200 °C fırında üzeri folyolu 20 dakika, folyosuz 20 dakika daha pişer."
+    ],
+    [
+      "Fırında köfte neden kurur?",
+      "Üzeri açık ve sossuz pişerse kurur. Salçalı suyu dökün ve ilk 20 dakika folyoyla kapatın."
+    ]
+  ],
+  "eksili-kofte": [
+    [
+      "Ekşili köftenin terbiyesi nasıl yapılır?",
+      "1 yumurta sarısı, 1 limonun suyu ve 2 yemek kaşığı yoğurdu çırpın, bir kepçe sıcak yemek suyuyla ılıtıp tencereye ekleyin."
+    ],
+    [
+      "Ekşili köfte kaç dakikada pişer?",
+      "Köfteler tencereye girdikten sonra kısık ateşte 25–30 dakikada pişer."
+    ],
+    [
+      "Ekşili köfte neden dağılır?",
+      "Harç az yoğrulduğunda dağılır. İyice yoğurun, köfteleri una bulayın ve suya kaynarken ekleyin."
+    ]
+  ],
+  "firinda-makarna": [
+    [
+      "Fırında makarna kaç derecede, kaç dakika pişer?",
+      "Önceden ısıtılmış 190 °C fırında üstü kızarana kadar 20–25 dakika pişer."
+    ],
+    [
+      "Beşamel sos neden topaklanır?",
+      "Süt bir anda eklendiğinde topaklanır. Soğuk sütü azar azar ekleyip sürekli çırpın."
+    ],
+    [
+      "Fırın makarna için makarna haşlanır mı?",
+      "Evet. Paketteki süreden 2 dakika kısa haşlayın, kalanı fırında pişer."
+    ]
+  ],
+  "patates-oturtma": [
+    [
+      "Patates oturtma fırında kaç dakika pişer?",
+      "180 °C fırında 25–30 dakikada pişer."
+    ],
+    [
+      "Patates oturtma kızartmadan yapılır mı?",
+      "Yapılır. Patates halkalarını yağlayıp fırında yumuşayana kadar önceden pişirin, sonra kıymalı harcı koyun."
+    ]
+  ],
+  "sebzeli-tavuk-guvec": [
+    [
+      "Tavuk güveç fırında kaç dakika pişer?",
+      "200 °C fırında kapalı 40 dakika, kapağı açık 15 dakika daha pişer."
+    ],
+    [
+      "Güveç kabı yoksa ne kullanılır?",
+      "Derin bir fırın kabı olur; üstünü folyoyla sıkıca kapatın."
+    ]
+  ],
+  "hamsili-pilav": [
+    [
+      "Hamsili pilav fırında kaç dakika pişer?",
+      "200 °C fırında hamsiler kızarana kadar 30 dakika pişer. Ters çevirmeden önce 10 dakika dinlendirin."
+    ],
+    [
+      "Hamsili pilava hangi baharatlar konur?",
+      "Karabiber, yenibahar ve tarçın. Kuş üzümü, dolmalık fıstık ve dereotu da eklenir."
+    ]
+  ],
+  "cilbir": [
+    [
+      "Çılbır yumurtası kaç dakika pişer?",
+      "Kısık kaynayan sirkeli suda 3 dakikada pişer, sarısı akışkan kalır."
+    ],
+    [
+      "Çılbır yumurtası neden dağılır?",
+      "Yumurta bayatsa ya da su fokur fokur kaynıyorsa dağılır. Taze yumurta kullanın, suya 2 yemek kaşığı sirke ekleyin."
+    ]
+  ],
+  "firinda-karnabahar": [
+    [
+      "Karnabahar fırınlanmadan önce haşlanır mı?",
+      "Bu tarifte evet. Tuzlu suda 6–7 dakika, diri kalacak kadar haşlayın."
+    ],
+    [
+      "Fırında karnabahar kaç dakikada pişer?",
+      "Haşlanmış karnabahar soslu halde 200 °C fırında 20 dakikada kızarır."
+    ],
+    [
+      "Karnabahar haşlanırken nasıl beyaz kalır?",
+      "Haşlama suyuna bir dilim limon ya da biraz süt ekleyin."
+    ]
+  ],
+  "nohutlu-tavuklu-pilav": [
+    [
+      "Tavuklu pilavda 2 bardak pirince ne kadar su konur?",
+      "2 su bardağı baldo pirince 3 su bardağı sıcak tavuk suyu yeterlidir."
+    ],
+    [
+      "Pilav nasıl tane tane olur?",
+      "Pirinci ılık tuzlu suda 20 dakika bekletip bol suda yıkayın, yağda 3–4 dakika kavurun ve piştikten sonra 10 dakika demlendirin."
+    ]
+  ],
+  "fellah-koftesi": [
+    [
+      "Fellah köftesi neden dağılır?",
+      "Hamur az yoğrulduğunda ya da bulgur iyi ıslanmadığında dağılır. Ele yapışmayan bir hamur olana kadar yoğurun."
+    ],
+    [
+      "Fellah köftesi kaç dakika haşlanır?",
+      "Kaynayan tuzlu suda, yüzeye çıkana kadar 5–6 dakika haşlayın."
+    ]
+  ],
+  "istavrit-tava": [
+    [
+      "İstavrit kaç dakikada kızarır?",
+      "Kızgın yağda her yüzü 2–3 dakikada altın rengi olur."
+    ],
+    [
+      "İstavrit hangi una bulanır?",
+      "Mısır ununa. Balığı iyice süzdürün ve fazla unu silkeleyin."
+    ]
+  ],
+  "tas-kebabi": [
+    [
+      "Tas kebabı kaç saatte pişer?",
+      "Et kısık ateşte 1 saat, patates ve havuç eklendikten sonra 20 dakika daha pişer."
+    ],
+    [
+      "Tas kebabının eti neden sert olur?",
+      "Pişerken soğuk su eklendiğinde ya da süre kısa tutulduğunda sert kalır. Yalnızca sıcak su ekleyin, ateşi kısın."
+    ]
+  ],
+  "yesil-mercimek-yemegi": [
+    [
+      "Yeşil mercimek önceden haşlanır mı?",
+      "Evet. Yarı yumuşayana kadar 15 dakika haşlayıp süzün; bulgurla aynı anda pişer."
+    ],
+    [
+      "Yeşil mercimek ıslatılır mı?",
+      "Şart değil. Yıkayıp doğrudan haşlayabilirsiniz."
+    ]
+  ],
+  "pirasa-musakka": [
+    [
+      "Pırasa musakka için pırasa haşlanır mı?",
+      "Evet. 2 cm doğranmış pırasayı tuzlu kaynar suda 6–7 dakika haşlayıp iyice süzün."
+    ],
+    [
+      "Pırasa musakka kaç dakikada pişer?",
+      "190 °C fırında üzeri kızarana kadar 25–30 dakika pişer."
+    ]
+  ],
+  "domatesli-tost": [
+    [
+      "Tost makinesi yoksa tost nasıl yapılır?",
+      "Kısık ateşte tavada, üzerine bir tabakla bastırarak her yüzünü 3–4 dakika kızartın."
+    ],
+    [
+      "Domatesli tost neden ıslanır?",
+      "Domatesin suyu ekmeğe geçtiği için. Dilimleri kâğıt havluda bekletin, iki kaşarın arasına koyun."
+    ]
+  ],
+  "brokoli-corbasi": [
+    [
+      "Brokoli çorbasına krema konur mu?",
+      "Şart değil. Bu tarifte kıvamı patates ve 1 su bardağı süt verir."
+    ],
+    [
+      "Brokoli çorbası kaç dakikada pişer?",
+      "Patates 10, brokoli 7–8 dakikada pişer; hazırlıkla toplam 35 dakika sürer."
+    ]
+  ],
+  "firinda-saksuka": [
+    [
+      "Fırında şakşuka kaç derecede pişer?",
+      "200 °C fırında 30–35 dakikada pişer. Arada bir kez karıştırın."
+    ],
+    [
+      "Şakşuka kızartmadan yapılır mı?",
+      "Yapılır. Sebzeleri zeytinyağıyla harmanlayıp fırında pişirin; kızartmaya göre çok daha az yağ çeker."
+    ],
+    [
+      "Yoğurtlu şakşuka nasıl yapılır?",
+      "Sebzeler ve sos ılıyınca üzerine sarımsaklı yoğurt gezdirin. Sıcakken eklerseniz yoğurt sulanır."
+    ]
+  ],
+  "tavuklu-spagetti": [
+    [
+      "Tavuklu spagetti için tavuğun neresi kullanılır?",
+      "Göğüs çabuk pişer, but daha sulu olur. But kullanırsanız soteleme süresini 3–4 dakika uzatın."
+    ],
+    [
+      "Tavuklu spagetti kremalı yapılır mı?",
+      "Yapılır. Domates ve salça yerine 1 su bardağı krema ekleyip 3–4 dakika koyulaştırın."
+    ],
+    [
+      "Makarnanın suyu neden ayrılır?",
+      "İçindeki nişasta sosu bağlar ve makarnaya tutunmasını sağlar."
+    ]
+  ],
+  "firinda-etli-bamya": [
+    [
+      "Fırında etli bamya kaç dakikada pişer?",
+      "Eti önceden yumuşattıktan sonra 190 °C fırında, 30 dakika folyolu ve 10 dakika folyosuz pişer."
+    ],
+    [
+      "Donmuş bamya çözdürülür mü?",
+      "Hayır. Donuk halde kaba dizin; çözülürse dağılır ve sümüksü olur."
+    ],
+    [
+      "Bamyanın sümüksü olması nasıl önlenir?",
+      "Şapkasını içini kesmeden ayıklayın, limonlu tuzlu suda bekletin ve pişerken karıştırmayın."
+    ]
+  ],
+  "duduklude-kuzu-kapama": [
+    [
+      "Düdüklüde kuzu kapama kaç dakikada pişer?",
+      "Düdük çaldıktan sonra kısık ateşte 30 dakika yeter. Marul eklendikten sonra 8–10 dakika daha pişer."
+    ],
+    [
+      "Kuzu kapama etin neresinden yapılır?",
+      "Kemikli kol ya da incik en lezzetlisidir. Kuzu kol kapama için kolu kasabınıza iri parçalatın."
+    ],
+    [
+      "Kapamaya marul ne zaman konur?",
+      "Et piştikten sonra. Baştan konursa dağılır."
+    ]
+  ],
+  "bulgurlu-yesil-mercimek-corbasi": [
+    [
+      "Yeşil mercimek önceden ıslatılır mı?",
+      "Gerekmez. 10 dakika haşlayıp ilk suyunu dökmek yeter."
+    ],
+    [
+      "Yeşil mercimek çorbasına bulgur yerine ne konur?",
+      "Aynı miktarda pirinç ya da erişte koyabilirsiniz. Erişteyi son 10 dakikada ekleyin."
+    ],
+    [
+      "Yeşil mercimek çorbası kaç dakikada pişer?",
+      "Ön haşlamadan sonra 25–30 dakikada, hazırlıkla birlikte 45 dakikada hazır olur."
+    ]
+  ],
+  "borulce-salatasi": [
+    [
+      "Taze börülce kaç dakikada haşlanır?",
+      "Kaynar tuzlu suda, kapağı açık 12–15 dakika yeter."
+    ],
+    [
+      "Börülce haşlanırken rengi nasıl korunur?",
+      "Kapağı açık haşlayın ve süzer süzmez soğuk suya alın."
+    ],
+    [
+      "Kuru börülceyle yapılır mı?",
+      "Yapılır. Kuru börülceyi akşamdan ıslatın, 30–40 dakika yumuşayana kadar haşlayıp aynı sosla harmanlayın."
+    ]
+  ],
+  "patlican-begendi": [
+    [
+      "Beğendi sosu neden sulu olur?",
+      "Közlenen patlıcanın suyu iyi süzülmemiştir. Kısık ateşte birkaç dakika daha pişirerek koyulaştırabilirsiniz."
+    ],
+    [
+      "Beğendi unsuz yapılır mı?",
+      "Yapılır ama daha akışkan olur; sütü yarıya indirip kaşarı artırın."
+    ],
+    [
+      "Beğendi önceden hazırlanır mı?",
+      "Bir gün önceden hazırlayabilirsiniz. Isıtırken biraz süt ekleyip karıştırın."
+    ]
+  ],
+  "firinda-turlu": [
+    [
+      "Fırında türlü kaç dakikada pişer?",
+      "190 °C fırında 40 dakika folyolu, 15–20 dakika folyosuz; toplam yaklaşık 1 saat."
+    ],
+    [
+      "Türlüye hangi sebzeler konur?",
+      "Patlıcan, kabak, patates, biber ve domates temeldir. Taze fasulye, havuç ve bamya da eklenebilir."
+    ],
+    [
+      "Fırında türlü etli yapılır mı?",
+      "Yapılır. 300 g kuşbaşı eti önce tencerede yumuşayana kadar pişirip sebzelerin arasına yerleştirin."
+    ]
+  ],
+  "kabak-kalye": [
+    [
+      "Kabak kalye ile kıymalı kabak yemeği arasındaki fark nedir?",
+      "Kalyede kabak iri küp doğranır, bol nane, sarımsak ve limonla tatlandırılır, genelde sarımsaklı yoğurtla yenir."
+    ],
+    [
+      "Kabak kalyeye pirinç konur mu?",
+      "Klasik halinde konmaz. İsterseniz 2 yemek kaşığı pirinç ve biraz daha sıcak su ekleyebilirsiniz."
+    ],
+    [
+      "Kabak kalye kaç dakikada pişer?",
+      "Kabaklar eklendikten sonra 15–20 dakikada pişer."
+    ]
+  ],
+  "kiymali-yayla-corbasi": [
+    [
+      "Yayla çorbasının kesilmemesi için ne yapılır?",
+      "Yoğurtlu karışımı sıcak çorba suyuyla azar azar ılıtın, kaynayana kadar aynı yöne karıştırın ve tuzu en son ekleyin."
+    ],
+    [
+      "Kıyma köfte yapmadan konur mu?",
+      "Konur. Kıymayı önce ayrı tavada kavurup pirinçle birlikte çorbaya ekleyin."
+    ],
+    [
+      "Pirinç yerine ne kullanılır?",
+      "Aşurelik buğday kullanabilirsiniz; önceden yumuşayana kadar haşlayın."
+    ]
+  ]
 }

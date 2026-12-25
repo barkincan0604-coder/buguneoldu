@@ -47,7 +47,7 @@ const nobetBetigi = (tarih, tarihYazi) => `<script>
 </script>`;
 // Bağlantı önizleme görseli (WhatsApp, X, Google): sayfaya özel `gorsel` yoksa bölümün kapağı (gorsel/og, scripts/make-gorsel.py)
 const OG_BOLUM = { 'nobetci-eczane': 'eczane', 'namaz-vakitleri': 'namaz', 'hava-durumu': 'hava', 'doviz-altin': 'doviz', akaryakit: 'akaryakit', 'yemek-tarifleri': 'tarif', 'ramazan-imsakiyesi': 'imsakiye', 'dini-gunler': 'dini', 'resmi-tatiller': 'tatil', 'kac-gun-kaldi': 'kacgun', 'bugun-ne-gunu': 'gun' };
-const ogYol = (yol, gorsel) => [gorsel?.dosya, `gorsel/og/${OG_BOLUM[yol.split('/')[0]] || (/-takvimi\//.test(yol) ? 'takvim' : '')}.jpg`].find(f => f && fs.existsSync(P(f)));
+const ogYol = (yol, gorsel) => [gorsel?.dosya, `gorsel/og/${OG_BOLUM[yol.split('/')[0].replace(/^.+-kac-gun-kaldi$/, 'kac-gun-kaldi')] || (/-takvimi\//.test(yol) ? 'takvim' : '')}.jpg`].find(f => f && fs.existsSync(P(f)));
 const ogEtiket = (yol, gorsel) => { const f = ogYol(yol, gorsel), [w, h] = f && f === gorsel?.dosya ? [gorsel.w, gorsel.h] : [1200, 630]; return `<meta property="og:image" content="${SITE_URL}/${f || 'og.png'}">\n<meta property="og:image:width" content="${w}">\n<meta property="og:image:height" content="${h}">`; };
 const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', noindex = false, gorsel }) => {
   const html = sablonSayfa
@@ -822,24 +822,87 @@ if (TK) {
 ${gelen.length ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Hangi özel güne kaç gün var?</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${gelen.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${bicim(t, { day: 'numeric', month: 'short', weekday: 'short' })}</td><td>${kalan(t)}</td></tr>`).join('')}</tbody></table><div class="src">Dini günler: <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a></div></section>` : ''}
 ${th ? `<section class="card gunluk"><h2 class="lbl" style="margin:0">Tarihte bugün: ${esc(str(th.yil))}</h2><p class="info">${esc(th.metin)}</p><div class="src">Kaynak: <a href="${esc(th.kaynak.url)}" rel="noopener">${esc(th.kaynak.ad)}</a> (${esc(th.kaynak.not)})</div></section>` : ''}
 ${paylas('Bugün günlerden ne?', `${SITE_URL}/bugun-ne-gunu/`)}
-<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/${TK.yil}-takvimi/">${TK.yil} takvimi</a></div></section>`,
+<section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/${TK.yil}-takvimi/">${TK.yil} takvimi</a></div></section>`,
   });
   bugunSayfasi = true;
 }
 
 // ---- /kac-gun-kaldi/: Ramazan, bayram, yılbaşı ve tatillere geri sayım (tek sayfa) ----
 let sayacSayfasi = false;
+const sayacSayfalari = []; // tek güne ait sayfalar: /ramazana-kac-gun-kaldi/ …
 if (TK) {
   const D = t => new Date(t + 'T12:00:00Z'), fark = t => Math.round((D(t) - D(today)) / 864e5);
   const uzun = t => D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), gunAd = t => D(t).toLocaleDateString('tr-TR', { weekday: 'long', timeZone: 'UTC' });
   const yb = `${+today.slice(0, 4) + 1}-01-01`;
   const bul = re => TK.dini.find(x => re.test(x[1]) && x[0] >= today)?.[0];
   const buyuk = [['Ramazana', 'Ramazan başlangıcı', bul(/^Ramazan başlangıcı/)], ['Ramazan Bayramına', 'Ramazan Bayramı', bul(/^Ramazan Bayramı 1/)], ['Kurban Bayramına', 'Kurban Bayramı', bul(/^Kurban Bayramı 1/)], ['Yılbaşına', 'Yılbaşı', yb]].filter(x => x[2]);
-  const [kime, ad0, t0] = buyuk[0], n0 = fark(t0), yazi = n => n ? `${n} gün` : 'bugün';
+  const yazi = n => n ? `${n} gün` : 'bugün';
   const hepsi = [...TK.dini.filter(x => !/arefesi|[234]\. gün/.test(x[1])), ...TK.resmi.filter(x => !/Ramazan|Kurban/.test(x[2])).map(x => [/Cumhuriyet/.test(x[2]) ? x[1] : x[0], x[2]]), [yb, 'Yılbaşı']]
     .filter((x, i, l) => x[0] >= today && l.findIndex(y => y[0] === x[0] && y[1] === x[1]) === i).sort((a, b) => a[0].localeCompare(b[0]));
+  const SAYAC = { 'ramazana-kac-gun-kaldi': 'Ramazana kaç gün kaldı?', 'ramazan-bayramina-kac-gun-kaldi': 'Ramazan Bayramına kaç gün kaldı?', 'kurban-bayramina-kac-gun-kaldi': 'Kurban Bayramına kaç gün kaldı?', 'yilbasina-kac-gun-kaldi': 'Yılbaşına kaç gün kaldı?' };
+  const SAYAC_BAGLANTI = haric => Object.entries(SAYAC).filter(([s]) => s !== haric).map(([s, a]) => `<a href="/${s}/">${a}</a>`).join('');
+  // Sıradaki tarih takvimde yoksa (o yılki geçtiyse) son tarih gösterilir; gelecek yılın günü tahmin edilmez.
+  const son = re => TK.dini.filter(x => re.test(x[1])).at(-1)?.[0];
+  const gunluk = t => `${uzun(t)} ${gunAd(t)}`, ekleGun = (t, n) => { const d = D(t); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const R = TK.ramazan, resmiSure = re => TK.resmi.find(x => re.test(x[2]))?.[3];
+  const kurban = son(/^Kurban Bayramı 1/), kArife = son(/^Kurban Bayramı arefesi/), bArife = son(/^Ramazan Bayramı arefesi/);
+  const orucGun = fark(R.son) - fark(R.bas) + 1;
+  const ybGun = gunAd(yb), ybEk = /Cuma$|Pazartesi/.test(ybGun) ? ` ${ybGun} gününe denk geldiği için hafta sonuyla birleşip 3 gün olur.` : ` ${ybGun} gününe denk gelir.`;
+  const tekler = [
+    { slug: 'ramazana-kac-gun-kaldi', kime: 'Ramazana', ad: 'Ramazan', t: R.bas,
+      satir: [['İlk teravih', ekleGun(R.bas, -1)], ['Ramazanın ilk günü', R.bas], ['Kadir Gecesi', R.kadir], ['Ramazanın son günü (arife)', R.son], ['Ramazan Bayramı 1. gün', R.bayram]],
+      sss: [[`${TK.yil} Ramazan ne zaman başlıyor?`, `${gunluk(R.bas)} günü başlıyor. İlk sahura ${uzun(ekleGun(R.bas, -1)).replace(/ \d{4}$/, '')} gününü ${uzun(R.bas).replace(/ \d{4}$/, '')} gününe bağlayan gece kalkılır.`],
+        [`${TK.yil} Ramazan ne zaman bitiyor?`, `Son oruç ${gunluk(R.son)} günü tutulur. ${gunluk(R.bayram)} günü bayramın birinci günüdür.`],
+        [`${TK.yil}'de Ramazan kaç gün sürüyor?`, `${orucGun} gün oruç tutulacak.`],
+        ['Ramazan neden her yıl farklı tarihte?', 'Hicri takvim ayın hareketine göre işler ve miladi yıldan yaklaşık 11 gün kısadır. Bu yüzden Ramazan her yıl yaklaşık 11 gün erken başlar.']],
+      ek: '<a href="/ramazan-imsakiyesi/">İl il Ramazan imsakiyesi</a>' },
+    { slug: 'ramazan-bayramina-kac-gun-kaldi', kime: 'Ramazan Bayramına', ad: 'Ramazan Bayramı', t: R.bayram,
+      satir: [['Arife', bArife], ...[1, 2, 3].map(n => [`Bayramın ${n}. günü`, ekleGun(R.bayram, n - 1)])],
+      sss: [[`${TK.yil} Ramazan Bayramı ne zaman?`, `${gunluk(R.bayram)} günü başlıyor, ${gunluk(ekleGun(R.bayram, 2))} günü bitiyor. Arife ${gunluk(bArife)}.`],
+        [`Ramazan Bayramı tatili kaç gün?`, `Resmî tatil ${resmiSure(/^Ramazan/)}. Kamu çalışanları için ek idari izin verilirse bu ayrıca duyurulur.`],
+        ['Ramazan Bayramı ile Şeker Bayramı aynı mı?', 'Evet, ikisi de Ramazan ayının bitişinde kutlanan 3 günlük bayramın adıdır.']],
+      ek: '<a href="/resmi-tatiller/">Resmî tatiller</a>' },
+    { slug: 'kurban-bayramina-kac-gun-kaldi', kime: 'Kurban Bayramına', ad: 'Kurban Bayramı', t: kurban,
+      satir: [['Arife', kArife], ...[1, 2, 3, 4].map(n => [`Bayramın ${n}. günü`, ekleGun(kurban, n - 1)])],
+      sss: [[`${TK.yil} Kurban Bayramı ne zaman?`, `${gunluk(kurban)} günü başlıyor, ${gunluk(ekleGun(kurban, 3))} günü bitiyor. Arife ${gunluk(kArife)}.`],
+        ['Kurban Bayramı tatili kaç gün?', `Resmî tatil ${resmiSure(/^Kurban/)}. Kamu çalışanları için ek idari izin verilirse bu ayrıca duyurulur.`],
+        ['Ramazan Bayramı ile Kurban Bayramı arasında kaç gün var?', `${TK.yil} yılında iki bayramın birinci günleri arasında ${fark(kurban) - fark(R.bayram)} gün var.`]],
+      ek: '<a href="/resmi-tatiller/">Resmî tatiller</a>' },
+    { slug: 'yilbasina-kac-gun-kaldi', kime: 'Yılbaşına', ad: 'Yılbaşı', t: yb,
+      satir: [['Yılbaşı gecesi', ekleGun(yb, -1)], ['Yeni yılın ilk günü', yb]],
+      sss: [[`${yb.slice(0, 4)} yılbaşı hangi güne denk geliyor?`, `1 Ocak ${yb.slice(0, 4)}, ${ybGun} günü. Yılbaşı gecesi ${gunluk(ekleGun(yb, -1))}.`],
+        ['Yılbaşı resmî tatil mi?', `Evet, 1 Ocak resmî tatildir.${ybEk}`],
+        ['31 Aralık tatil mi?', 'Hayır. 31 Aralık resmî tatil değildir; yalnızca 1 Ocak tatildir.']],
+      ek: '<a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a>' },
+  ];
+  for (const x of tekler) {
+    if (!x.t) continue;
+    const n = fark(x.t), gecti = n < 0, url = `${SITE_URL}/${x.slug}/`, yilX = x.t.slice(0, 4);
+    const hafta = n >= 14 ? ` Yani ${Math.floor(n / 7)} hafta${n % 7 ? ` ${n % 7} gün` : ''}.` : '';
+    sayfaYaz(`${x.slug}/index.html`, {
+      baslik: gecti ? `${x.kime} Kaç Gün Kaldı? ${yilX} Tarihleri` : `${x.kime} Kaç Gün Kaldı? ${n ? `${n} Gün` : 'Bugün'} (${uzun(x.t)})`,
+      aciklama: gecti ? `${yilX} ${x.ad} ${gunluk(x.t)} günü başladı.` : `${x.kime} ${n ? `${n} gün kaldı` : 'bugün kavuştuk'}: ${gunluk(x.t)}. ${x.sss[0][1]}`,
+      crumb: `<a href="/">Ana sayfa</a> › <a href="/kac-gun-kaldi/">Kaç gün kaldı?</a> › ${esc(x.ad)}`,
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Kaç gün kaldı?', `${SITE_URL}/kac-gun-kaldi/`], [x.ad, url]])),
+      script: PAYLAS_BETIK + `<script>
+// Gece yarısından sonra yeni sayfa gelene kadar sayılar tarayıcıda düzeltilir
+(function () { const b = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date());
+  document.querySelectorAll('[data-kalan]').forEach(e => { const n = Math.round((new Date(e.dataset.kalan) - new Date(b)) / 864e5); e.textContent = n > 0 ? n + ' gün' : n === 0 ? 'bugün' : 'geçti'; });
+  if (b !== '${today}') document.querySelectorAll('.gunluk').forEach(e => e.hidden = true); })();
+</script>`,
+      govde: `<header><h1 class="disp">${x.kime} kaç gün kaldı?</h1></header>
+<section class="card"><div class="tiles"><div class="tile"><span>${esc(x.ad)}</span><b data-kalan="${x.t}">${gecti ? 'geçti' : yazi(n)}</b><small>${gunluk(x.t)}</small></div></div>
+<p class="info">${gecti ? `${yilX} ${esc(x.ad)} ${gunluk(x.t)} günü başladı. Gelecek yılın tarihi resmî takvimden eklenecek.` : n ? `<span class="gunluk">${x.kime} <b>${n} gün</b> kaldı.${hafta}</span> ${esc(x.ad)} ${gunluk(x.t)} günü.` : `${esc(x.ad)} bugün başlıyor.`}</p></section>
+<section class="card"><h2 class="lbl" style="margin:0">${yilX} ${esc(x.ad)} tarihleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${x.satir.map(([a, t]) => `<tr><td>${esc(a)}</td><td>${D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short', timeZone: 'UTC' })}</td><td data-kalan="${t}">${fark(t) < 0 ? 'geçti' : yazi(fark(t))}</td></tr>`).join('')}</tbody></table>
+<div class="src">Kaynak: ${x.ad === 'Yılbaşı' ? '2429 sayılı Kanun (resmî tatiller)' : `<a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>, resmî tatiller 2429 sayılı Kanun`}</div></section>
+<section class="card"><h2 class="lbl" style="margin:0">Sık sorulanlar</h2>${x.sss.map(([s, c]) => `<div><h3 style="margin:0 0 4px;font-size:17px">${esc(s)}</h3><p class="info">${esc(c)}</p></div>`).join('')}</section>
+${paylas(`${x.kime} kaç gün kaldı?`, url)}
+<section class="card"><h2 class="lbl" style="margin:0">Diğer geri sayımlar</h2><div class="ilce">${x.ek}${SAYAC_BAGLANTI(x.slug)}<a href="/kac-gun-kaldi/">Bütün özel günler</a></div></section>`,
+    });
+    sayacSayfalari.push(`${x.slug}/`);
+  }
   sayfaYaz('kac-gun-kaldi/index.html', {
-    baslik: `${kime} Kaç Gün Kaldı? ${n0 ? `${n0} Gün` : 'Bugün'} (${uzun(t0)})`,
+    baslik: 'Kaç Gün Kaldı? Bayramlar, Kandiller ve Tatillere Geri Sayım',
     aciklama: `${buyuk.map(([k, , t]) => `${k} ${yazi(fark(t))}`).join(', ')}. Kandiller, bayramlar ve resmî tatiller için her gün yenilenen geri sayım.`,
     crumb: '<a href="/">Ana sayfa</a> › Kaç gün kaldı?',
     ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Kaç gün kaldı?', `${SITE_URL}/kac-gun-kaldi/`]])),
@@ -848,12 +911,12 @@ if (TK) {
 (function () { const b = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date());
   document.querySelectorAll('[data-kalan]').forEach(e => { const n = Math.round((new Date(e.dataset.kalan) - new Date(b)) / 864e5); e.textContent = n > 0 ? n + ' gün' : n === 0 ? 'bugün' : 'geçti'; }); })();
 </script>`,
-    govde: `<header><h1 class="disp">${kime} kaç gün kaldı?</h1><div class="sub"><span>${esc(ad0)}: ${uzun(t0)} ${gunAd(t0)}</span><span class="badge" data-kalan="${t0}">${yazi(n0)}</span></div></header>
+    govde: `<header><h1 class="disp">Kaç gün kaldı?</h1><div class="sub"><span>Sıradaki: ${esc(hepsi[0][1])}, ${uzun(hepsi[0][0])} ${gunAd(hepsi[0][0])}</span><span class="badge" data-kalan="${hepsi[0][0]}">${yazi(fark(hepsi[0][0]))}</span></div></header>
 <section class="card"><div class="tiles">${buyuk.map(([, a, t]) => `<div class="tile"><span>${esc(a)}</span><b data-kalan="${t}">${yazi(fark(t))}</b><small>${uzun(t)}</small></div>`).join('')}</div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Bütün özel günlere geri sayım</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${hepsi.map(([t, a]) => `<tr><td>${esc(a)}</td><td>${D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' })}</td><td data-kalan="${t}">${yazi(fark(t))}</td></tr>`).join('')}</tbody></table>
 <div class="src">Kaynak: dini günler <a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>, resmî tatiller 2429 sayılı Kanun</div></section>
-${paylas(`${kime} kaç gün kaldı?`, `${SITE_URL}/kac-gun-kaldi/`)}
-<section class="card"><h2 class="lbl" style="margin:0">İlgili sayfalar</h2><div class="ilce"><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi</a><a href="/dini-gunler/">Dini günler</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a></div></section>`,
+${paylas('Bayrama, Ramazana, yılbaşına kaç gün kaldı?', `${SITE_URL}/kac-gun-kaldi/`)}
+<section class="card"><h2 class="lbl" style="margin:0">İlgili sayfalar</h2><div class="ilce">${SAYAC_BAGLANTI()}<a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi</a><a href="/dini-gunler/">Dini günler</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a></div></section>`,
   });
   sayacSayfasi = true;
 }
@@ -917,6 +980,7 @@ const urls = [
   // İlçe hava sayfaları bilerek yok (noindex): yeni sitede Google'ın tarama payı eczane, namaz ve imsakiyeye kalsın (18.12.2026)
   ...(bugunSayfasi ? [{ loc: `${SITE_URL}/bugun-ne-gunu/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
   ...(sayacSayfasi ? [{ loc: `${SITE_URL}/kac-gun-kaldi/`, lastmod: today, freq: 'daily', pr: '0.9' }] : []),
+  ...sayacSayfalari.map(s => ({ loc: `${SITE_URL}/${s}`, lastmod: today, freq: 'daily', pr: '0.8' })),
   ...mesajSayfalari.map(s => ({ loc: `${SITE_URL}/${s.yol}`, resim: s.resim, lastmod: null, freq: 'weekly', pr: '0.8' })),
   ...sayfalar.map(s => ({ loc: `${SITE_URL}/${s.yol}`, lastmod: s.tarih, freq: 'daily', pr: '0.6' })),
 ];

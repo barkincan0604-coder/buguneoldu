@@ -43,7 +43,7 @@ yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">
 <p>${bugunNe}</p>
 ${haber.length ? `<ul>${haber.map(x => `<li><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.baslik)}</a></li>`).join('')}</ul>` : ''}
 ${para ? `<p>Bugün ${para}.</p>` : ''}${mac.length ? `<p>Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}.</p>` : ''}${th ? `<p>Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}</p>` : ''}
-<p>${kutlama.map(([u, a]) => `<a href="${u}/"><b>${esc(a)}</b></a> · `).join('')}<a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="2027-takvimi/">2027 takvimi (PDF)</a></p>
+<p>${kutlama.map(([u, a]) => `<a href="${u}/"><b>${esc(a)}</b></a> · `).join('')}<a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="2027-takvimi/">2027 takvimi (PDF)</a></p>
 <div class="src">Haber başlıkları: ${esc(T.gundem?.kaynak?.ad)}</div></section>${mevsimlik.length ? `
 <section class="card ozet"><h2 class="lbl" style="margin:0">Bu mevsimin yemekleri</h2><p style="line-height:2">${mevsimlik.map(t => `<a href="yemek-tarifleri/${t.slug}/">${esc(t.ad)} tarifi</a>`).join(' · ')} · <a href="yemek-tarifleri/"><b>Tüm tarifler</b></a></p></section>` : ''}`, 'özet yeri');
 fs.writeFileSync(dosya, h);
