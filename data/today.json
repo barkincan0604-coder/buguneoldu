@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T03:01:16.679Z",
+ "updatedAt": "2026-12-26T03:11:20.330Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.27
    }
   ],
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 49504,
-  "try": 2555102,
-  "degisim": 0.5,
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "usd": 49456,
+  "try": 2552666,
+  "degisim": 0.48,
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,7 +2397,7 @@
     ]
    }
   },
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "gundem": {
   "kaynak": {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "namaz": {
   "kaynak": {
@@ -3918,7 +3918,7 @@
     ]
    }
   },
-  "alindi": "2026-12-26T02:30:50.423Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "tarihte": {
   "kaynak": {
@@ -3930,7 +3930,7 @@
   "yil": 1992,
   "metin": "Ankara-Haydarpaşa hattındaki ilk elektrikli tren hizmete girdi.",
   "link": "https://tr.wikipedia.org/wiki/Ankara",
-  "alindi": "2026-12-26T02:30:50.423Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "altin": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.4
    }
   ],
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5260,7 +5260,7 @@
     }
    }
   },
-  "alindi": "2026-12-26T02:30:50.423Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "avrupa": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-26",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-26T03:01:16.679Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "tv": {
   "kaynak": {
@@ -5305,6 +5305,14 @@
     "kaynak_url": "https://www.atv.com.tr/yayin-akisi"
    },
    {
+    "kanal": "Show TV",
+    "saat": "20:00",
+    "ad": "Güldür Güldür Show",
+    "tur": "Program",
+    "not": "Yeni bölüm",
+    "kaynak_url": "https://www.showtv.com.tr/yayin-akisi"
+   },
+   {
     "kanal": "Star TV",
     "saat": "20:00",
     "ad": "Karanlık Fırtına",
@@ -5320,7 +5328,7 @@
     "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-26"
    }
   ],
-  "alindi": "2026-12-26T02:30:50.423Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  },
  "market": {
   "tarih": "2026-12-26",
@@ -5392,6 +5400,6 @@
     "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1"
    }
   ],
-  "alindi": "2026-12-26T02:30:50.423Z"
+  "alindi": "2026-12-26T03:11:20.330Z"
  }
 }
