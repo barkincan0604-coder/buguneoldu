@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-26T03:11:20.330Z",
+ "alindi": "2026-12-26T05:31:16.851Z",
  "eksikDeneme": "2026-12-26T04:31:24.636Z",
  "gunler": {
   "2026-12-25": {
@@ -18369,43 +18369,48 @@
     "ilceler": {
      "efeler": [
       {
-       "ad": "Özben Eczanesi",
-       "adres": "Hasan Efendi Mah. Kızılay Cad. No:20/C ( Aydın Devlet Hastanesi Acil Çıkışı - Askerlik Şube Çapraz Karşısı )",
-       "tel": "0256 212 92 96"
+       "ad": "Ege Eczanesi",
+       "adres": "Gırne Mah. Batı Gazı Bulv. No: 179 ( Kemer Meydanı )",
+       "tel": "0256 212 23 27"
       },
       {
-       "ad": "Topçuoğlu Eczanesi",
-       "adres": "Osman Yozgatlı Mah. Batı Çevre Bulv. No:47/A ( 3 Nolu Sağlık Ocağı Karşısı - Türk Telekom Karşısı )",
-       "tel": "0256 226 17 34"
+       "ad": "Tülay Eczanesi",
+       "adres": "Şevketiye Mah. 2584 Sok. No:3d ( Aydın Şehir Hastanesi C Blok Kapı Karşısı )",
+       "tel": "0256 215 50 06"
       },
       {
-       "ad": "Aksoy Eczanesi",
-       "adres": "Güzelhisar Mah. Adnan Menderes Bulv. No:15 A ( Bulvar Üzeri - Vena Butik Yanı - Otel Ünlü Yanı )",
-       "tel": "0256 225 58 70"
+       "ad": "Emniyet Eczanesi",
+       "adres": "Kurtulus Mah.Adnan Menderes.Bul.No:30/C ( Parmak Çocuk Yanı )",
+       "tel": "0256 225 16 45"
       },
       {
-       "ad": "Tralles Eczanesi",
-       "adres": "Efeler Mah. Alaçam Cad. No:12/A (Kadın Doğum Hastanesi Arka Çıkış Kapısı Karşısı)",
-       "tel": "0256 212 34 32"
+       "ad": "Nilgün Eczanesi",
+       "adres": "Hasanefendı Mah. Kızılay Cad. No: 10/A ( Aydın Devlet Hastanesi Acil Servis Çıkışı Karşısı )",
+       "tel": "0256 212 04 10"
       },
       {
-       "ad": "Ardıç Eczanesi",
-       "adres": "Umurlu Mah. Barboros Cad. No: 15",
+       "ad": "Cansu Eczanesi",
+       "adres": "Umurlu Mah. Barbaros Cad. No: 7",
        "not": "Umurlu nöbeti",
-       "tel": "0256 251 32 82"
+       "tel": "0256 251 32 22"
       }
      ],
      "kusadasi": [
       {
-       "ad": "Efes Eczanesi",
-       "adres": "Türkmen Mah 50. Yıl Cad.No.15/A (Türkmen Taksi Yanı)",
-       "tel": "0256 612 84 44"
+       "ad": "Esin Eczanesi",
+       "adres": "Bayraklıdede Mah. Selçuk Bulv. No:2bc ( Derici Mustafa Gürbüz Anadolu Lisesi Altı, Yeni Yörük Fırını Yanı )",
+       "tel": "0256 503 13 14"
       },
       {
-       "ad": "Uluçay Eczanesi",
-       "adres": "Davutlar Mah. Menderes Cad. No:102/B (Arçelik Bayii Yanı)",
+       "ad": "Ada Eczanesi",
+       "adres": "Cumhuriyet Mah. Candan Tarhan Bulv. No:50/A ( Ziraat Bankası Karşısı )",
+       "tel": "0256 614 40 82"
+      },
+      {
+       "ad": "Akın Eczanesi",
+       "adres": "Davutlar Mah. Menderes Cd. No:8a",
        "not": "Davutlar nöbeti",
-       "tel": "0256 657 16 17"
+       "tel": "0256 657 10 72"
       },
       {
        "ad": "Güzelçamlı Eczanesi",
@@ -18416,64 +18421,64 @@
      ],
      "nazilli": [
       {
-       "ad": "Şirinevler Eczanesi",
-       "adres": "Şirinevler Mah. Beş Eylül Cad. No82/A ( 2 Nolu Sağlık Ocağı Karşısı - Çapa Hasan İlkokulu Caddesinde )",
-       "tel": "0256 441 38 43"
+       "ad": "Emin Eczanesi",
+       "adres": "Altıntaş Mah. Kıbrıs Cad. No: 42 A",
+       "tel": "0256 315 99 22"
       },
       {
-       "ad": "Çallı Eczanesi",
-       "adres": "Yeşil Mah. 622/1 Sok. No:12/A ( Nazilli Yeni Devlet Hastanesi Karşısı )",
-       "tel": "0256 314 15 11"
+       "ad": "Meltem Eczanesi",
+       "adres": "Yeşil Mah. Atatürk Bulv. No:204/B ( Özaydın Petrol Altı )",
+       "tel": "0256 312 97 66"
       }
      ],
      "soke": [
       {
-       "ad": "Özgürel Eczanesi",
-       "adres": "Konak Mah.Aydın Cad.No.41/A (Ağız Ve Diş Sağlığı Merkezi Arka Çaprazı)",
-       "tel": "0256 512 35 82"
+       "ad": "Ece Eczanesi",
+       "adres": "Yenikent Mah. 2.Sok. No: 6/8a (Yenikent Cami Yani - Seçmar Market Arkası- Zeytindalı Parkı Karşısı)",
+       "tel": "0256 511 14 15"
       },
       {
-       "ad": "Defne Eczanesi",
-       "adres": "Konak Mah. 1501 Sok. No:3bb ( Devlet Hast. Acil Karşısı - Göz Hast. Yanı )",
-       "tel": "0256 502 85 00"
+       "ad": "Yiğit Eczanesi",
+       "adres": "Atatürk Mah. Burdur Sok. No:14/A (5 Nolu Asm Karşısı, Diş Hastanesi Arka Sokağı)",
+       "tel": "0256 512 46 67"
       },
       {
-       "ad": "Gümüs Eczanesi",
-       "adres": "Bağarası Mah. Çalışlı Cad. 29. Sok. No:39",
+       "ad": "Çağlayan Eczanesi",
+       "adres": "Bağarası Mah. 29.Sk. No: 41/A",
        "not": "Bağarası nöbeti",
-       "tel": "0256 544 16 11"
+       "tel": "0256 544 25 65"
       }
      ],
      "didim": [
       {
-       "ad": "Naturel Eczanesi",
-       "adres": "Efeler Mah. Cumhuriyet Cad. No:1bb/16",
-       "tel": "0256 813 68 45"
+       "ad": "Didim Eczanesi",
+       "adres": "Yenı Mah. Cumhurıyet Cad. No: 71/B ( Sınav Dershanesi Altı - Şok Market Yanı )",
+       "tel": "0256 811 20 77"
       },
       {
-       "ad": "Yıldırım Eczanesi",
-       "adres": "Akbük Mah.3004 Cadde No 22/A",
+       "ad": "Akbük Eczanesi",
+       "adres": "Akbük Mah. 5855 Cad. No: 2 / 3a",
        "not": "Akbük nöbeti",
-       "tel": "0256 856 49 12"
+       "tel": "0256 856 42 58"
       },
       {
-       "ad": "Yalçın Eczanesi",
-       "adres": "Çamlık Mah. Atatürk Cad. No: 5",
+       "ad": "Özalp Eczanesi",
+       "adres": "Çamlık Mah. Üç Mevsim Cad. No:30/A ( Altınkum Sağlık Ocağı Karşısı )",
        "not": "Altınkum nöbeti",
-       "tel": "0256 813 23 29"
+       "tel": "0256 502 84 00"
       }
      ],
      "incirliova": [
       {
-       "ad": "İlayda Eczanesi",
-       "adres": "Acarlar Mah. Adnan Menderes Bulv. No:45/1a",
+       "ad": "Acarlar Eczanesi",
+       "adres": "Acarlar Beldesı Cumhurıyet Mah. Adnan Menderes Bulv. No: 204",
        "not": "Acarlar nöbeti",
-       "tel": "0256 595 86 87"
+       "tel": "0256 595 70 21"
       },
       {
-       "ad": "Turan Eczanesi",
-       "adres": "Cumhurıyet Mah.Aykut Ozan Cad.434 Sok. No:14/A",
-       "tel": "0256 585 77 01"
+       "ad": "Calayır Eczanesi",
+       "adres": "Istıklal Mah. Kenan Evren Cad. No: 107",
+       "tel": "0256 585 56 63"
       }
      ],
      "cine": [
@@ -18484,9 +18489,9 @@
        "tel": "0256 731 11 62"
       },
       {
-       "ad": "Serter Eczanesi",
-       "adres": "Hamıdabat Mah.Namıkgedık Cad.No.28.",
-       "tel": "0256 711 77 44"
+       "ad": "Pelin Eczanesi",
+       "adres": "Hamitabat Mah.Namık Gedik Cad. Tn50 No:26",
+       "tel": "0256 711 66 97"
       }
      ],
      "sultanhisar": [
@@ -18497,78 +18502,83 @@
        "tel": "0256 356 45 45"
       },
       {
-       "ad": "Maden Eczanesi",
-       "adres": "Zafer Mah. Atatürk Cad. No:36",
-       "tel": "0256 351 33 08"
+       "ad": "Eker Eczanesi",
+       "adres": "Zafer Mah. Atatürk Cad. No:63/A",
+       "tel": "0256 351 38 63"
       }
      ],
      "bozdogan": [
       {
-       "ad": "Ege Eczanesi",
-       "adres": "Çarşı Mah.Yazıkent Cad. No:6",
-       "tel": "0256 414 23 45"
+       "ad": "Halk Eczanesi",
+       "adres": "Çarşı Mah. Yazıkent Cad. No:12/A",
+       "tel": "0256 414 12 17"
       }
      ],
      "buharkent": [
       {
-       "ad": "Çatalkaya Eczanesi",
-       "adres": "Üç Eylül Mah.Çolak Ibrahım Bey Cad. No: 46",
-       "tel": "0256 391 44 08"
+       "ad": "Hakan Eczanesi",
+       "adres": "İstiklal Mah. Hulusi Alpan Cad. No:83/A",
+       "tel": "0505 745 05 51"
       }
      ],
      "germencik": [
       {
-       "ad": "Çapakçıoglu Eczanesi",
-       "adres": "Camikebir Mahallesi Şehit Cafer Sokak No:39/D Germencik/Aydın",
-       "tel": "0256 563 13 39"
+       "ad": "Yılmaz Eczanesi",
+       "adres": "Camıkebır Mah.Sehıt Cafer Cad.No.17/2c 1 Nolu Sağlık Ocağı Karşısı",
+       "tel": "0256 563 45 58"
       },
       {
-       "ad": "Öndeş Eczanesi",
-       "adres": "Ortaklar Mah.Hürrıyet Cad. No:39/B",
+       "ad": "Yeni Sema Eczanesi",
+       "adres": "Ortaklar Beldesı Pazarkuran Mah. 7 Eylül Cad. No: 19",
        "not": "Ortaklar nöbeti",
-       "tel": "0256 577 43 12"
+       "tel": "0256 577 11 49"
       }
      ],
      "karacasu": [
       {
-       "ad": "Acet Eczanesi",
-       "adres": "Yayla Mah. Çarsı Içı Mevkıı No: 206",
-       "tel": "0256 441 20 90"
+       "ad": "Yağcı Eczanesi",
+       "adres": "Yaylalı Mah. M.Kemal Pasa Cad. 11. Sk. No:3",
+       "tel": "0256 441 11 88"
       }
      ],
      "kocarli": [
       {
-       "ad": "Avcı Eczanesi",
-       "adres": "Yenı Mah. Beledıye Is Hanı No: 2",
-       "tel": "0256 761 42 06"
+       "ad": "Koçarlı Eczanesi",
+       "adres": "Orta Mah.Atatürk Cad.No.19/A",
+       "tel": "0256 761 40 43"
       }
      ],
      "karpuzlu": [
       {
-       "ad": "Zeytin Eczanesi",
-       "adres": "Yeni Mah. Barbaros Cad.36/B",
-       "tel": "0256 741 20 45"
+       "ad": "Hekimoğlu Eczanesi",
+       "adres": "Yeni Mah. Barbaros Cad. No:29/A Karpuzlu Devlet Hastanesi Karşısı",
+       "tel": "0256 741 10 10"
       }
      ],
      "kosk": [
       {
-       "ad": "Karmen Eczanesi",
-       "adres": "Soğukkuyu Mah. Gazi Mustafa Kemal Cad. No:41/A",
-       "tel": "0256 461 19 19"
+       "ad": "Koç Eczanesi",
+       "adres": "Sogukkuyu Mah. Dr. Ahmet Koç Sok. No:1/1",
+       "tel": "0256 461 11 46"
+      },
+      {
+       "ad": "Kaya Eczanesi",
+       "adres": "Çarşı Mah. Başçayır Cad. No:10",
+       "tel": "0256 461 31 42"
       }
      ],
      "kuyucak": [
       {
-       "ad": "Şifa Eczanesi",
-       "adres": "Fatih Mah. İnönü Cad. No:45/B",
-       "tel": "0256 371 33 11"
+       "ad": "Pamuk Eczanesi",
+       "adres": "Fatih Mah. İnönü Cad. No:20",
+       "tel": "0256 371 41 01"
       }
      ],
      "yenipazar": [
       {
-       "ad": "Özgün Eczanesi",
-       "adres": "Doğu Mah. Lavanta Sok. No:12/A",
-       "tel": "0256 361 43 23"
+       "ad": "Yenipazar Eczanesi",
+       "adres": "Doğu Mah. Lavanta Sok. No:2",
+       "tel": "0256 361 30 53"
       }
      ]
     }
@@ -18712,60 +18722,60 @@
     "ilceler": {
      "battalgazi": [
       {
-       "ad": "Akademi Eczanesi",
-       "adres": "Fırat Mah Hastane Cad No:60 Battalgazi Devlet Hastanesi Karşısı",
+       "ad": "Fırat Eczanesi",
+       "adres": "B.Gazi Devlet Hast. Acil Yokuşunun Alt Caddesi[ Eski Kapalı Yüzme Havuzu Karşısı]gündoğdu Cad.Zafer Mah. No 37\\b",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0544 325 61 21"
+       "tel": "0422 325 22 00"
       },
       {
-       "ad": "Bakan Eczanesi",
-       "adres": "Doğa Cadde Avm Karşısı Gözde Hastanesi Yanı",
+       "ad": "Çevre Eczanesi",
+       "adres": "İstasyon Cad. Emniyet Müdürlüğü Karşısı",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0501 059 94 54"
+       "tel": "0537 657 98 60"
       },
       {
-       "ad": "İlayda Eczanesi",
-       "adres": "Özalper Mah Yenibahar Cad. Kongre Kültür Merkezi Arkası",
+       "ad": "Selçuk Eczanesi",
+       "adres": "Fahri Kayahan - Mıhlıdut Cad. No: 3/C - Şampiyon Kokoreç Karşısı -",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0505 527 52 44"
+       "tel": "0422 503 82 45"
       },
       {
-       "ad": "Kuyuönü Eczanesi",
-       "adres": "Aşağıbağlar Mah.7. Noterlik Karşısı Kuyuönü Malet'den 100mt Aşağı",
+       "ad": "Melis Eczanesi",
+       "adres": "Çavuşoğlu Mh Boztepe Cd. No:79 Çavuşoğlu Asm Karşısı",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0422 504 16 16"
+       "tel": "0422 323 16 01"
       },
       {
-       "ad": "Atalan Eczanesi",
-       "adres": "Alacakapı Mah. Kırkgöz Cad. No 15/A Eskimalatya Semt Polk. Karşısı Battalgazi/Malatya",
+       "ad": "Aksu Eczanesi",
+       "adres": "Alacakapı Mah. Kırkgöz Cad. 15/B Eskimalatya Semt Polikliniği Karşısı",
        "not": "24 saat açık",
-       "tel": "0534 337 04 44"
+       "tel": "0506 443 34 44"
       }
      ],
      "yesilyurt": [
       {
-       "ad": "Akademi Eczanesi",
-       "adres": "Fırat Mah Hastane Cad No:60 Battalgazi Devlet Hastanesi Karşısı",
+       "ad": "Fırat Eczanesi",
+       "adres": "B.Gazi Devlet Hast. Acil Yokuşunun Alt Caddesi[ Eski Kapalı Yüzme Havuzu Karşısı]gündoğdu Cad.Zafer Mah. No 37\\b",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0544 325 61 21"
+       "tel": "0422 325 22 00"
       },
       {
-       "ad": "Bakan Eczanesi",
-       "adres": "Doğa Cadde Avm Karşısı Gözde Hastanesi Yanı",
+       "ad": "Çevre Eczanesi",
+       "adres": "İstasyon Cad. Emniyet Müdürlüğü Karşısı",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0501 059 94 54"
+       "tel": "0537 657 98 60"
       },
       {
-       "ad": "İlayda Eczanesi",
-       "adres": "Özalper Mah Yenibahar Cad. Kongre Kültür Merkezi Arkası",
+       "ad": "Selçuk Eczanesi",
+       "adres": "Fahri Kayahan - Mıhlıdut Cad. No: 3/C - Şampiyon Kokoreç Karşısı -",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0505 527 52 44"
+       "tel": "0422 503 82 45"
       },
       {
-       "ad": "Kuyuönü Eczanesi",
-       "adres": "Aşağıbağlar Mah.7. Noterlik Karşısı Kuyuönü Malet'den 100mt Aşağı",
+       "ad": "Melis Eczanesi",
+       "adres": "Çavuşoğlu Mh Boztepe Cd. No:79 Çavuşoğlu Asm Karşısı",
        "not": "Malatya merkez nöbeti · 24 saat açık",
-       "tel": "0422 504 16 16"
+       "tel": "0422 323 16 01"
       }
      ]
     }
@@ -18778,33 +18788,40 @@
     "ilceler": {
      "merkez": [
       {
-       "ad": "Taha Eczanesi",
-       "adres": "Bulak Mah.Altay Cad.No:6/B",
-       "tel": "0438 211 30 34"
+       "ad": "Yagmur Ezcanesi Eczanesi",
+       "adres": "Bulak Mah. Bulvar Cad.1013 Sokak.No1",
+       "tel": "0438 211 73 73"
       }
      ],
      "yuksekova": [
       {
-       "ad": "Beşer Eczanesi",
-       "adres": "Cumhuriyet Mah.Kanihaydar Cad.No:95/A",
-       "tel": "0533 688 34 30"
+       "ad": "Şifa Eczanesi",
+       "adres": "Akalan Mah.Akalın Cad.No:334",
+       "tel": "0438 351 10 10"
       },
       {
-       "ad": "Veysel Eczanesi",
-       "adres": "İnanlı Mah.İnanlı Cad.No:314/1a",
-       "tel": "0438 351 33 00"
+       "ad": "Deva Eczanesi",
+       "adres": "Lc Waıkıkı Karşısı(Avantaj Eski Halk Bankası)",
+       "tel": "0438 351 66 11"
+      }
+     ],
+     "cukurca": [
+      {
+       "ad": "Doğa Eczanesi",
+       "adres": "Yeşilçeşme Mah.Cumhuriyet Cad.No:117/2",
+       "tel": "0544 788 40 36"
       }
      ],
      "semdinli": [
       {
-       "ad": "Mavi Eczanesi",
-       "adres": "Beşevler Mah.Cumhuriyet Cad.No:96/A",
-       "tel": "0531 297 20 80"
+       "ad": "Navşar Eczanesi",
+       "adres": "Cumhuriyet Cad.Ulu Cami Karşısı No:111",
+       "tel": "0438 412 00 98"
       },
       {
-       "ad": "Derecik Eczanesi",
-       "adres": "Merkez Mah.Vatan Cad.No:19/A",
-       "tel": "0538 044 37 17"
+       "ad": "Aki Eczanesi",
+       "adres": "Merkez Mah. Vatan Caddesi No:12/A",
+       "tel": "0438 461 33 20"
       }
      ]
     }
@@ -18817,44 +18834,49 @@
     "ilceler": {
      "merkez": [
       {
-       "ad": "Merkez Eczanesi",
-       "adres": "Muş Belediyesi Yanı",
-       "tel": "0436 212 15 82"
+       "ad": "Aysem Eczanesi",
+       "adres": "Hürriyet Cad. Sgk Altı",
+       "tel": "0436 212 60 70"
+      },
+      {
+       "ad": "Hisar Eczanesi",
+       "adres": "Hürriyet Cad. Sgk Altı",
+       "tel": "0436 213 00 13"
       }
      ],
      "bulanik": [
       {
-       "ad": "Keskeç Eczanesi",
-       "adres": "Zafer Mah. Sultan Alparsaln Cad. No:10",
-       "tel": "0436 311 24 56"
+       "ad": "Ferhat Eczanesi",
+       "adres": "Cumhurıyet Mahhalesı Suat Ishakoglu Caddesı Mus",
+       "tel": "0436 311 43 78"
       }
      ],
      "haskoy": [
       {
-       "ad": "Yenıhasköy Eczanesi",
-       "adres": "Kültür Mah Hastane Cad No:24",
-       "tel": "0436 411 30 20"
+       "ad": "Derman Eczanesi",
+       "adres": "Vatan Mah. Sefa Demiryürek Cad. No:48/B",
+       "tel": "0436 411 23 23"
       }
      ],
      "korkut": [
       {
-       "ad": "Korkut Eczanesi",
-       "adres": "Bahçelievler Mah.İkinci Cad.No:11/C",
-       "tel": "0436 611 60 26"
+       "ad": "Şifa Eczanesi",
+       "adres": "Adnan Menderes Mah.2 Cad. No:51/J",
+       "tel": "0436 611 67 69"
       }
      ],
      "malazgirt": [
       {
-       "ad": "Merve Eczanesi",
-       "adres": "Malazgirt Devlet Hastanesi Karşısı",
-       "tel": "0436 511 20 20"
+       "ad": "Şifa Eczanesi",
+       "adres": "Saltuk Gazi Mah. Yılankıran Cad. No:33/A",
+       "tel": "0436 511 42 72"
       }
      ],
      "varto": [
       {
-       "ad": "Derman Eczanesi",
-       "adres": "Gümgüm Mah No:101",
-       "tel": "0436 711 26 79"
+       "ad": "Han Eczanesi",
+       "adres": "Gümgüm Mah. Sağlık Sokak No:5/2a Blok",
+       "tel": "0436 502 49 69"
       }
      ]
     }
@@ -18870,6 +18892,116 @@
        "ad": "Sipahi Eczanesi(Kilis)",
        "adres": "Cumhurıyet Cad.Baytazzade Ishanı Bıtısıgı No:46",
        "tel": "0348 813 34 58"
+      }
+     ]
+    }
+   },
+   "eskisehir": {
+    "kaynak": {
+     "ad": "Eskişehir Eczacı Odası",
+     "url": "https://eskisehireo.org.tr/eskisehir-nobetci-eczaneler"
+    },
+    "ilceler": {
+     "odunpazari": [
+      {
+       "ad": "Esra Eczanesi",
+       "adres": "Gökmeydan Mah. Cumhurıyet Blv. No:125/A",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0552 783 84 42"
+      },
+      {
+       "ad": "Atasoy Eczanesi",
+       "adres": "Kırmızıtoprak Mah.Ercan Sok. No:14/C Eski Hava Hastanesi Poliklinik Kapısı Karşısı",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 240 55 11"
+      },
+      {
+       "ad": "Elif Sağlık Eczanesi",
+       "adres": "Emek Mah. Ertaş Cad. No:168/A Emek Tramvay Durağı Karşısı",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 250 00 52"
+      },
+      {
+       "ad": "Berrin Eczanesi",
+       "adres": "Gündoğdu Mah. Alkan Sok. No:78/C",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0505 466 22 26"
+      }
+     ],
+     "tepebasi": [
+      {
+       "ad": "Esenli Eczanesi",
+       "adres": "Kumlubel Mah. Esenli Sok. No:83/A",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 502 35 02"
+      },
+      {
+       "ad": "Neşet Eczanesi",
+       "adres": "Batıkent Mah. Hayrettin Karaca Sok. No:19 Ümit Hast. Acil Kapısı Karşı Aralığı 50 Mt İlerisi",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 320 04 05"
+      },
+      {
+       "ad": "Karamel Eczanesi",
+       "adres": "Hoşnudiye Mah.Doğruer Sok.No:2/A Özdilek Avm Giriş Kapısı Karşısı",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 320 60 30"
+      }
+     ],
+     "alpu": [
+      {
+       "ad": "Alpu Eczanesi",
+       "adres": "Fatih Mah. Durak Sok. No:26/A",
+       "not": "Nöbet: 08:30 – ertesi gün 08:30",
+       "tel": "0222 511 33 42"
+      }
+     ],
+     "beylikova": [
+      {
+       "ad": "Beylıkova Eczanesi",
+       "adres": "Yenı Mh.Inönü Cd.No:75/7 Yeni Mahalle İnönü Caddesi No: 75/G",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0222 531 32 58"
+      }
+     ],
+     "cifteler": [
+      {
+       "ad": "Demircan Eczanesi",
+       "adres": "Adlar Mh.Gırne Cd.No:9",
+       "not": "Nöbet: 09:00 – ertesi gün 09:00",
+       "tel": "0222 542 22 44"
+      }
+     ],
+     "mahmudiye": [
+      {
+       "ad": "Güney Eczanesi",
+       "adres": "Işıklar Mah. Banka Cad. No:6/C Mahmudiye Ziraat Bankası Karşısı",
+       "not": "Nöbet: 09:00 – ertesi gün 09:00",
+       "tel": "0222 611 33 10"
+      }
+     ],
+     "mihaliccik": [
+      {
+       "ad": "Yeni Eczanesi",
+       "adres": "Medrese Mah. Cumhurıyet Meydanı No:27",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 631 25 02"
+      }
+     ],
+     "seyitgazi": [
+      {
+       "ad": "Can Eczanesi",
+       "adres": "Yunus Mah. Kazım Sakarya Cad. No:15/C",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0222 671 20 01"
+      }
+     ],
+     "sivrihisar": [
+      {
+       "ad": "Nilay Eczanesi",
+       "adres": "Karacalar Mh. Süleyman Demirel Cd. No:10/D",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 711 21 23"
       }
      ]
     }
