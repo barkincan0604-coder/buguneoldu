@@ -1,7 +1,7 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
  "alindi": "2026-12-26T05:31:16.851Z",
- "eksikDeneme": "2026-12-26T07:01:15.499Z",
+ "eksikDeneme": "2026-12-26T08:01:14.209Z",
  "gunler": {
   "2026-12-25": {
    "adana": {
@@ -19002,6 +19002,86 @@
        "adres": "Karacalar Mh. Süleyman Demirel Cd. No:10/D",
        "not": "Nöbet: 18:30 – ertesi gün 08:30",
        "tel": "0222 711 21 23"
+      }
+     ]
+    }
+   },
+   "artvin": {
+    "kaynak": {
+     "ad": "Trabzon Eczacı Odası (Artvin)",
+     "url": "https://www.trabzoneczaciodasi.org.tr/nobetci-eczaneler/8"
+    },
+    "ilceler": {
+     "merkez": [
+      {
+       "ad": "Aylin Keskin Eczanesi",
+       "adres": "Çarşı Mah.İnönü Cad.No:63 Ptt Nin Yanı Merkez Dolmuş Durağının Karşısı",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 212 10 15"
+      }
+     ],
+     "ardanuc": [
+      {
+       "ad": "Hakan Eczanesi",
+       "adres": "Merkez Mah.Inönü Cad.No:40/A",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 611 37 35"
+      }
+     ],
+     "arhavi": [
+      {
+       "ad": "Turna Eczanesi",
+       "adres": "Yukarı Hacılar Mah.Yüksel Büyüklü Cad.No:2/A",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 312 20 12"
+      }
+     ],
+     "borcka": [
+      {
+       "ad": "Zeytül Eczanesi",
+       "adres": "Gündoğdu Mah. Hükümet Cad. 36/B Hükümet Caddesi Gündoğdu Mahallesi Cennet Gelinlik Karşısı",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 415 14 90"
+      }
+     ],
+     "hopa": [
+      {
+       "ad": "Yasemin Eczanesi",
+       "adres": "Ortahopa Mah. Turgay Ciner Cad. No:95/A",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 351 26 28"
+      }
+     ],
+     "murgul": [
+      {
+       "ad": "Deniz Eczanesi",
+       "adres": "Küre Mahallesi İsrafil Kışla Ceddesi 87/A",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 711 43 45"
+      }
+     ],
+     "savsat": [
+      {
+       "ad": "Merkez Eczanesi",
+       "adres": "Yeniköy Mah. Adil Aydın Cad. No:19c",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 517 10 59"
+      }
+     ],
+     "yusufeli": [
+      {
+       "ad": "Yusufeli Eczanesi",
+       "adres": "Çoruh Mah. Recep Tayip Erdoğan Cad. Np:13/Z 39 Recep Tayyip Erdoğan Cad. No:13/Z39 Ptt Karşısı",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 502 08 98"
+      }
+     ],
+     "kemalpasa": [
+      {
+       "ad": "Bilge Eczanesi",
+       "adres": "Cumhuriyet Mahallesi İnönü Caddesi No:77bd",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 361 40 00"
       }
      ]
     }
