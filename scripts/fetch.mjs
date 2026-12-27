@@ -326,7 +326,8 @@ const saatTR = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', 
 const eksikDene = () => saatTR >= 7 && eksikIller().length > 0
   && (now - new Date(eczPrev.eksikDeneme || eczPrev.alindi || 0)) / 6e4 >= 55;
 // Yeni liste 10:00'a kadar çıkmayabilir; o saate kadar "bulunamadı" beklenen durumdur.
-const odaHatasi = h => { if (saatTR < 10 && /eczane bulunamadı|bugünün/.test(h)) console.warn(`  ${h} — oda bugünün listesini henüz yayımlamamış olabilir`); else errors.push('eczane: ' + h); };
+// Aynı saatlerde odaya bağlanamamak da uyarıdır: 09:00'a kadar dünkü liste geçerlidir, sonra yeniden sorulur.
+const odaHatasi = h => { if (saatTR < 10 && /eczane bulunamadı|bugünün|fetch failed|timeout|HTTP 5/.test(h)) console.warn(`  ${h} — oda bugünün listesini henüz yayımlamamış olabilir`); else errors.push('eczane: ' + h); };
 async function eksikEczaneler() {
   const eksik = eksikIller(), yeni = {};
   const devlet = iller.filter(x => eksik.includes(x.slug) && !ODA_ILLERI.includes(x.slug));
@@ -334,7 +335,12 @@ async function eksikEczaneler() {
     const { veri, hatalar } = await eczaneKaynagi({ iller: devlet, gun: TODAY, userAgent: USER_AGENT });
     hatalar.forEach(odaHatasi);
     Object.assign(yeni, veri);
-  } catch (e) { odaHatasi(e.message); }
+  } catch (e) {
+    // Gerekçesiz "hiçbir ilin listesi alınamadı —": bağlantı sağlam, e-Devlet'te bu illerin kaydı yok (ör. Gaziantep).
+    // Sayfa bunu zaten açıklıyor; saatte bir iş kırmızı olmasın.
+    if (/alınamadı — *$/.test(e.message)) console.log(`::warning::eczane: e-Devlet'te bugün kayıt yok: ${devlet.map(x => x.ad).join(', ')}`);
+    else odaHatasi(e.message);
+  }
   try {
     const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: ODA_ILLERI.filter(s => eksik.includes(s)) });
     oda.hatalar.forEach(odaHatasi);
@@ -392,7 +398,14 @@ await section('avrupa', async () => {
 });
 // Gece yarısından sonra kanallar sayfayı yeni güne geç çevirir: eksik kanal varsa saatte bir yeniden dene
 if (MODE === 'full' || out.tv?.tarih !== TODAY || yasSaat('tv') >= 3 || ((out.tv?.liste?.length || 0) < 6 && yasSaat('tv') >= 1)) await section('tv', async () => {
-  const { veri, hatalar } = await tvKaynagi({ bugun: TODAY, userAgent: USER_AGENT });
+  let sonuc;
+  try { sonuc = await tvKaynagi({ bugun: TODAY, userAgent: USER_AGENT }); }
+  catch (e) {
+    // Gece ve sabah kanallar yeni günün akışını henüz açmamış olabilir: 10:00'a kadar uyarı, önceki veri durur
+    if (saatTR >= 10) throw e;
+    console.log(`::warning::tv: ${e.message}`); return;
+  }
+  const { veri, hatalar } = sonuc;
   for (const h of hatalar) console.warn('  uyarı tv: ' + h);
   return veri;
 });

@@ -185,7 +185,9 @@ const ODALAR = {
   } },
 
   // Gaziantep Eczacı Odası (Kilis bu odaya bağlı) — tablo; her ilçe başlığının yazdırma bağlantısı tarihi taşır
-  kilis: { ad: 'Gaziantep Eczacı Odası (Kilis)', url: 'https://www.gaziantepeo.org.tr/nobetci-eczaneler', async oku(ua, gun) {
+  // baglanti: false → 28 Ara 2026'da oda sitesinin başlığında yabancı betik (gaziantepeo.site) görüldü; sayfa yalnızca
+  // metin olarak okunur, ziyaretçi oraya yönlendirilmez. Site temizlenince kaldırılabilir. Gaziantep de bu yüzden buradan alınmıyor.
+  kilis: { baglanti: false, ad: 'Gaziantep Eczacı Odası (Kilis)', url: 'https://www.gaziantepeo.org.tr/nobetci-eczaneler', async oku(ua, gun) {
     const h = await sayfa(this.url, ua);
     const out = [];
     for (const bolum of h.split('class="ilce-baslik">').slice(1)) {
@@ -252,7 +254,7 @@ export async function eczaneOda({ iller, gun, userAgent, sadece = ODA_ILLERI }) 
       });
     }
     if (!Object.keys(ilceler).length) hatalar.push(`${il.ad} (oda): eczane bulunamadı`);
-    else sonuc[slug] = { kaynak: { ad: oda.ad, url: oda.url }, ilceler };
+    else sonuc[slug] = { kaynak: { ad: oda.ad, ...(oda.baglanti === false ? {} : { url: oda.url }) }, ilceler };
   }
   return { veri: sonuc, hatalar, uyarilar };
 }
