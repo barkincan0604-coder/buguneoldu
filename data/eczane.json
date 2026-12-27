@@ -1,7 +1,7 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
  "alindi": "2026-12-27T05:31:13.798Z",
- "eksikDeneme": "2026-12-27T05:01:13.780Z",
+ "eksikDeneme": "2026-12-27T06:01:15.563Z",
  "gunler": {
   "2026-12-26": {
    "adana": {
@@ -19816,6 +19816,86 @@
        "adres": "Demirci Mah.Prof.Dr.Naci Avcı Cad.No:59/B",
        "not": "Nöbet: 08:30 – ertesi gün 08:30",
        "tel": "0222 712 57 54"
+      }
+     ]
+    }
+   },
+   "artvin": {
+    "kaynak": {
+     "ad": "Trabzon Eczacı Odası (Artvin)",
+     "url": "https://www.trabzoneczaciodasi.org.tr/nobetci-eczaneler/8"
+    },
+    "ilceler": {
+     "merkez": [
+      {
+       "ad": "Ömür Eczanesi",
+       "adres": "Çarşı Mah.Hastane Cad.No:11/9",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 212 77 88"
+      }
+     ],
+     "ardanuc": [
+      {
+       "ad": "Bizim Eczanesi",
+       "adres": "Merkez Mah. Ömer Noyan Sok.Durmuş Gül İşhanı No:54/104",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 611 23 34"
+      }
+     ],
+     "arhavi": [
+      {
+       "ad": "Hayat Eczanesi",
+       "adres": "Musazade Mah.Fevzi Çakmak Cad.No:6",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 312 41 64"
+      }
+     ],
+     "borcka": [
+      {
+       "ad": "Özlem Eczanesi",
+       "adres": "Kars Cad.No:1/B",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 415 11 88"
+      }
+     ],
+     "hopa": [
+      {
+       "ad": "Gökberk Eczanesi",
+       "adres": "Cumhuriyet Mah.139 Sokağı 2/E",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 351 55 00"
+      }
+     ],
+     "murgul": [
+      {
+       "ad": "Göktaş Eczanesi",
+       "adres": "İsrafil Kışla Cad. No 117-Z01",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 711 37 40"
+      }
+     ],
+     "savsat": [
+      {
+       "ad": "Özcan Eczanesi",
+       "adres": "Adıl Aydın Cad.No:7",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 517 38 33"
+      }
+     ],
+     "yusufeli": [
+      {
+       "ad": "Sarıkaya Eczanesi",
+       "adres": "Çoruh Mah. Recep Tayyip Erdoğan Cad. No:14/B",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 811 27 07"
+      }
+     ],
+     "kemalpasa": [
+      {
+       "ad": "Halk Eczanesi",
+       "adres": "Cumhuriyet Mah.İnönü Cad. No:14 Kemalpaşa Beldesi",
+       "not": "Nöbet: 08:00 – ertesi gün 08:00",
+       "tel": "0466 361 33 30"
       }
      ]
     }
