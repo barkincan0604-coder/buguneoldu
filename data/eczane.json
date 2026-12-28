@@ -1,7 +1,7 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
  "alindi": "2026-12-28T05:31:37.258Z",
- "eksikDeneme": "2026-12-28T04:59:12.948Z",
+ "eksikDeneme": "2026-12-28T05:58:42.433Z",
  "gunler": {
   "2026-12-27": {
    "adana": {
@@ -19290,6 +19290,196 @@
        "ad": "Nergiz Eczanesi",
        "adres": "Varto Devlet Hastanesi İlerisi Toki Karşısı",
        "tel": "0537 854 63 56"
+      }
+     ]
+    }
+   },
+   "artvin": {
+    "kaynak": {
+     "ad": "Trabzon Eczacı Odası (Artvin)",
+     "url": "https://www.trabzoneczaciodasi.org.tr/nobetci-eczaneler/8"
+    },
+    "ilceler": {
+     "merkez": [
+      {
+       "ad": "Yağmur Eczanesi",
+       "adres": "Çarşı Mah.Hastane Cad.No:11",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 212 46 76"
+      }
+     ],
+     "ardanuc": [
+      {
+       "ad": "Deniz Eczanesi",
+       "adres": "Merkez Mah. 7 Mart Cad. Ömer Noyan Sok. No:21/F",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 611 42 19"
+      }
+     ],
+     "arhavi": [
+      {
+       "ad": "Bayraktar Eczanesi",
+       "adres": "Musazade Mah. Şht. Üstğ. Gökhan Yavuz Cad. No:2a Arhavi",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 312 43 20"
+      }
+     ],
+     "borcka": [
+      {
+       "ad": "Cebeci Eczanesi",
+       "adres": "Cumhuriyet Meydanı No:2",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 415 25 89"
+      }
+     ],
+     "hopa": [
+      {
+       "ad": "Altınpost Eczanesi",
+       "adres": "M.Kuledibi Mah. Turgay Ciner Cad. No:6b",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 351 66 66"
+      }
+     ],
+     "murgul": [
+      {
+       "ad": "Deniz Eczanesi",
+       "adres": "Küre Mahallesi İsrafil Kışla Ceddesi 87/A",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 711 43 45"
+      }
+     ],
+     "savsat": [
+      {
+       "ad": "Özışık Eczanesi",
+       "adres": "Yeniköy Mah.Hükümet Cad.No:2/B",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 517 32 00"
+      }
+     ],
+     "yusufeli": [
+      {
+       "ad": "Lotus Eczanesi",
+       "adres": "Çoruh Mah. Doktor İsrafil Kışla Cad. No:2a",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0466 502 19 23"
+      }
+     ],
+     "kemalpasa": [
+      {
+       "ad": "Medea Eczanesi",
+       "adres": "Cumhuriyet Mah. Mustafa Kemal Atatürk Cad.No:25 Ana Yol Ziraat Bankası Işıklarından Şehir Merkezine Doğru 200 Metre Sonra, Ptt Yanı",
+       "not": "Nöbet: 18:00 – ertesi gün 08:00",
+       "tel": "0543 361 22 34"
+      }
+     ]
+    }
+   },
+   "eskisehir": {
+    "kaynak": {
+     "ad": "Eskişehir Eczacı Odası",
+     "url": "https://eskisehireo.org.tr/eskisehir-nobetci-eczaneler"
+    },
+    "ilceler": {
+     "odunpazari": [
+      {
+       "ad": "Envar Eczanesi",
+       "adres": "Kurtuluş Mah. Vatan Cad. No:47 Vatan Asm Karşısı",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0533 775 26 53"
+      },
+      {
+       "ad": "Aktepe Eczanesi",
+       "adres": "Yıldıztepe Mah. Oruçkaptan Sok. No:31/A Yıldıztepe Hava Lojmanlarının Karşısında Zeybekler Parkının Arasından 150m İlerde",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 239 09 27"
+      },
+      {
+       "ad": "Umut Eczanesi",
+       "adres": "Arifiye Mah. Kıbrıs Sehitleri Cad. No:35/2 Eskişehir Valilik Yan Caddesi , Odunpazarı Emniyet Amirliği Karşısı",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 233 79 77"
+      },
+      {
+       "ad": "Kargın Eczanesi",
+       "adres": "Emek Mah.Kazansoy Sok.No:3/A Emek Sağlık Ocağı Yanı Neşeli Market Karşı Aralığı",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 237 97 89"
+      }
+     ],
+     "tepebasi": [
+      {
+       "ad": "Efe Anıl Eczanesi",
+       "adres": "Uluönder Mah. Fevziçakmak Cad. No:2/F Yunus Emre Devlet Hastanesi Karşısı, Halı Sahanın Yanı",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 217 10 16"
+      },
+      {
+       "ad": "Betül Eczanesi",
+       "adres": "Bahçelievler Mah.Seylap Cad. No:54/C",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 322 71 71"
+      },
+      {
+       "ad": "Elifsu Eczanesi",
+       "adres": "Çamlıca Mah. Ertuğrulgazi Cad. No:31 Ertuğrulgazi Köprüsünden Çamlıcaya Giderken Köprüden İnince Solda",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 340 25 85"
+      }
+     ],
+     "alpu": [
+      {
+       "ad": "Alpu Eczanesi",
+       "adres": "Fatih Mah. Durak Sok. No:26/A",
+       "not": "Nöbet: 18:00 – ertesi gün 08:30",
+       "tel": "0222 511 33 42"
+      }
+     ],
+     "beylikova": [
+      {
+       "ad": "Beylıkova Eczanesi",
+       "adres": "Yenı Mh.Inönü Cd.No:75/7 Yeni Mahalle İnönü Caddesi No: 75/G",
+       "not": "Nöbet: 18:30 – ertesi gün 08:00",
+       "tel": "0222 531 32 58"
+      }
+     ],
+     "cifteler": [
+      {
+       "ad": "Saraç Eczanesi",
+       "adres": "Adalar Mah. 1. Halıçı Sok.35/A Çıfteler",
+       "not": "Nöbet: 18:00 – ertesi gün 09:00",
+       "tel": "0222 542 21 36"
+      }
+     ],
+     "mahmudiye": [
+      {
+       "ad": "Mahmudiye Eczanesi",
+       "adres": "Işıklar Mah.Eskişehir Cad.No:56/A Mahmudiye İlçesi/Eskişehir",
+       "not": "Nöbet: 18:00 – ertesi gün 09:00",
+       "tel": "0222 611 22 26"
+      }
+     ],
+     "mihaliccik": [
+      {
+       "ad": "Yeni Eczanesi",
+       "adres": "Medrese Mah. Cumhurıyet Meydanı No:27",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 631 25 02"
+      }
+     ],
+     "seyitgazi": [
+      {
+       "ad": "Can Eczanesi",
+       "adres": "Yunus Mah. Kazım Sakarya Cad. No:15/C",
+       "not": "Nöbet: 18:30 – ertesi gün 08:00",
+       "tel": "0222 671 20 01"
+      }
+     ],
+     "sivrihisar": [
+      {
+       "ad": "Merkez Eczanesi",
+       "adres": "Camıkebır Mah.Prof Dr.Naci Avcı Cad.No:35/A",
+       "not": "Nöbet: 18:30 – ertesi gün 08:30",
+       "tel": "0222 711 42 24"
       }
      ]
     }
