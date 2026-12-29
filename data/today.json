@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T10:31:16.322Z",
+ "updatedAt": "2026-12-29T10:44:44.076Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.03
    }
   ],
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 48540,
-  "try": 2508434,
-  "degisim": 0.61,
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "usd": 48369,
+  "try": 2499833,
+  "degisim": 0.47,
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Cumhurbaşkanı Yardımcısı Yılmaz, Bahreyn'in Ankara Büyükelçisi Marzuk'u kabul etti",
-  "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-yardimcisi-yilmaz-bahreynin-ankara-buyukelcisi-marzuku-kabul-etti/4174457",
-  "zaman": "2026-12-29T10:05:42.000Z",
+  "baslik": "Japon hükümetinin dosya paylaşım sistemine siber saldırıda yaklaşık 61 bin veri sızdırılmış olabilir",
+  "link": "https://www.aa.com.tr/tr/bilim-teknoloji/japon-hukumetinin-dosya-paylasim-sistemine-siber-saldirida-yaklasik-61-bin-veri-sizdirilmis-olabilir/4174474",
+  "zaman": "2026-12-29T10:37:03.000Z",
   "liste": [
+   {
+    "baslik": "Japon hükümetinin dosya paylaşım sistemine siber saldırıda yaklaşık 61 bin veri sızdırılmış olabilir",
+    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/japon-hukumetinin-dosya-paylasim-sistemine-siber-saldirida-yaklasik-61-bin-veri-sizdirilmis-olabilir/4174474",
+    "zaman": "2026-12-29T10:37:03.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İçişleri Bakanlığından yaklaşık 107 bin motokuryeye \"güvenli sürüş\" uyarısı",
+    "link": "https://www.aa.com.tr/tr/gundem/icisleri-bakanligindan-yaklasik-107-bin-motokuryeye-guvenli-surus-uyarisi/4174471",
+    "zaman": "2026-12-29T10:34:16.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Cumhurbaşkanı Yardımcısı Yılmaz, Bahreyn'in Ankara Büyükelçisi Marzuk'u kabul etti",
     "link": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-yardimcisi-yilmaz-bahreynin-ankara-buyukelcisi-marzuku-kabul-etti/4174457",
@@ -2418,18 +2430,6 @@
     "baslik": "Rolls-Royce uçuş saatlerini milyarlarca sterlinlik gelire dönüştürüyor",
     "link": "https://www.aa.com.tr/tr/ekonomi/rolls-royce-ucus-saatlerini-milyarlarca-sterlinlik-gelire-donusturuyor/4174448",
     "zaman": "2026-12-29T09:59:31.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "FNSS'nin yapay zeka destekli iş güvenliği uygulaması GÖZCÜ'ye ödül",
-    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/fnssnin-yapay-zeka-destekli-is-guvenligi-uygulamasi-gozcuye-odul/4174437",
-    "zaman": "2026-12-29T09:53:21.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Gençlerbirliği, altyapısında yetişen Arda Güler'i tebrik etti",
-    "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-altyapisinda-yetisen-arda-guleri-tebrik-etti/4174434",
-    "zaman": "2026-12-29T09:50:59.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.17
    }
   ],
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-29",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-29T10:31:16.322Z"
+  "alindi": "2026-12-29T10:44:44.076Z"
  },
  "tv": {
   "kaynak": {
