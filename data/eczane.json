@@ -1,6 +1,6 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
- "alindi": "2026-12-29T02:30:51.015Z",
+ "alindi": "2026-12-29T04:30:23.525Z",
  "eksikDeneme": "2026-12-29T04:01:19.097Z",
  "gunler": {
   "2026-12-28": {
@@ -9462,236 +9462,224 @@
     "ilceler": {
      "aladag": [
       {
-       "ad": "Aladağ Eczanesi",
-       "adres": "Sinanpaşa Mah. İnönü Caddesi No:40/D",
+       "ad": "Keklik Eczanesi",
+       "adres": "Sinanpaşa Mah. İnönü Cad. No: 68/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0322 591 26 41"
+       "tel": "0322 591 24 24"
       }
      ],
      "ceyhan": [
       {
-       "ad": "Büyükçiçek Eczanesi",
-       "adres": "Ulus Mahallesi Hastane Cadde Kapı No:27 Kat:z3",
+       "ad": "Deniz Eczanesi",
+       "adres": "Kaltakiye Mah. Atatürk Cad. İş Yeri No:108 Ceyhan-Adana",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0322 612 26 00"
+       "tel": "0322 613 88 81"
       },
       {
-       "ad": "Sağlık Eczanesi",
-       "adres": "Cumhurıyet Mh.Prof.Dr.Kemal Dal Sk.Isgüven Apt.D Blok No:5 İş Yeri No:z/1",
+       "ad": "Murat Eczanesi",
+       "adres": "İnönü Mah.Sanayi Sitesi 2.Blok No:59 Ceyhan-Adana",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0322 612 92 94"
+       "tel": "0322 611 10 11"
       }
      ],
      "cukurova": [
       {
-       "ad": "Nefes Eczanesi",
-       "adres": "Toros Mah. 78192 Sokak No:2/A",
+       "ad": "Ardıç Eczanesi",
+       "adres": "Toros Mah. Mehmet Kartal Blv. Hayal Park Sit. A Blok No:27/C",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0534 771 88 30"
+       "tel": "0322 231 10 61"
       },
       {
-       "ad": "Olgun Eczanesi",
-       "adres": "Mahfesığmaz Mah.Turgut Özal Blv.Bakırlar Apt. No:53/C",
+       "ad": "Figen Eczanesi",
+       "adres": "Kurttepe Mah. 83025 Sk. No:4/G",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 233 27 70"
+       "tel": "0322 239 41 28"
       },
       {
-       "ad": "Sağlık Eczanesi",
-       "adres": "Huzurevleri Mah. Alparslan Türkeş Blv. Akşen Apt. B Blok No: 341/F",
+       "ad": "Mahfesığmaz Eczanesi",
+       "adres": "Toros Mah. Turgut Özal Blv. İntör Apt. 185/B Çukurova-Adana",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 248 86 87"
+       "tel": "0322 234 99 41"
       },
       {
-       "ad": "Sağlık Pınarı Eczanesi",
-       "adres": "Yüzüncüyıl Mah. 85253 Sokak, No:3/B",
+       "ad": "Şeyda Eczanesi",
+       "adres": "Yüzüncüyıl Mah. 85299 Sk. Pembegül Apt. 226 Blok No:1/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0532 692 99 91"
-      },
-      {
-       "ad": "Salbaş Eczanesi",
-       "adres": "Kocatepe Mah. Karaisalı Cad. No:37/A",
-       "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 561 20 44"
+       "tel": "0532 252 76 41"
       }
      ],
      "feke": [
       {
-       "ad": "Kaan Eczanesi",
-       "adres": "İslam Mahallesi Kocayurdan Kümeevleri Dış Kapı No:23c",
+       "ad": "Gizem Eczanesi",
+       "adres": "İslam Mah. Kocayurdan Küme Evleri No:23/B",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0538 450 23 22"
+       "tel": "0541 238 95 14"
       }
      ],
      "imamoglu": [
       {
-       "ad": "İmamoğlu Eczanesi",
-       "adres": "Fatih Mah. 344 Sok. No:6/3",
+       "ad": "Özkan Eczanesi",
+       "adres": "Fatih Mah. 349 Sok. No:20",
        "not": "Nöbet: 17:00 – ertesi gün 08:00",
-       "tel": "0322 892 26 22"
+       "tel": "0322 892 21 21"
       }
      ],
      "karaisali": [
       {
-       "ad": "Yeni Hastane Eczanesi",
-       "adres": "Çeceli Mah. Zahit Akdağ Cad. No:2/A",
+       "ad": "Yörük Eczanesi",
+       "adres": "Karapınar Mah. Cumhuriyet Cad. No:25/Z-2",
        "not": "Nöbet: 17:30 – ertesi gün 08:00",
-       "tel": "0322 551 34 00"
+       "tel": "0322 551 22 51"
       }
      ],
      "karatas": [
       {
-       "ad": "Filizim Eczanesi",
-       "adres": "Kemaliye Mah. Atatürk Cd. No:55/A",
+       "ad": "Demiray Eczanesi",
+       "adres": "Kemaliye Mahallesi Atatürk Caddesi Dış Kapı No:47 İç Kapı No:2",
        "not": "Nöbet: 17:30 – ertesi gün 08:00",
-       "tel": "0322 681 22 72"
+       "tel": "0537 461 88 97"
       }
      ],
      "kozan": [
       {
-       "ad": "Büşra Eczanesi",
-       "adres": "Karacaoğlan Mah. Alptuğ Sok. Dış Kapı No:2d",
+       "ad": "Nevin Eczanesi",
+       "adres": "Türkeli Mah. Feke Cad. No:10/B",
        "not": "Nöbet: 17:00 – ertesi gün 08:00",
-       "tel": "0322 515 86 82"
+       "tel": "0322 516 25 62"
       },
       {
-       "ad": "Yusuf Baysal Eczanesi",
-       "adres": "Türkeli Mahallesi Feke Caddesi No:16",
+       "ad": "Şifa Yolu Eczanesi",
+       "adres": "Tufanpaşa Mahallesi İmamhatip Sokak No:38/A",
        "not": "Nöbet: 17:00 – ertesi gün 08:00",
-       "tel": "0322 516 61 93"
+       "tel": "0501 130 92 93"
       }
      ],
      "pozanti": [
       {
-       "ad": "Pozantı Eczanesi",
-       "adres": "Cumhuriyet Mah. Atatürk Cad. No:71/A",
+       "ad": "Arif Döşlü Eczanesi",
+       "adres": "Kurtuluş Mah. İnönü Cad. No:190/14",
        "not": "Nöbet: 17:30 – ertesi gün 08:00",
-       "tel": "0322 581 30 66"
+       "tel": "0322 581 34 34"
       }
      ],
      "saimbeyli": [
       {
-       "ad": "Yurtdaş Eczanesi",
-       "adres": "İslam Mah. Cumhuriyet Cad. No:56/A",
+       "ad": "Saimbeyli Eczanesi",
+       "adres": "İslam Mah.Tufanbeyli Cad No:18/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0544 645 94 73"
+       "tel": "0322 761 26 26"
       }
      ],
      "saricam": [
       {
-       "ad": "Bozyiğit Eczanesi",
-       "adres": "Yavuz Sultan Selim Mah. 3333 Sok. No:30",
+       "ad": "Naturel Eczanesi",
+       "adres": "Çarkıpare Mahallesi Elif Su Uludağ Caddesi No:185/E",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 341 33 55"
+       "tel": "0537 589 21 96"
       },
       {
-       "ad": "Sarıçam Merkez Eczanesi",
-       "adres": "Mehmet Akif Ersoy Mah. Belediye Cad. No:3/A",
+       "ad": "Salih Eczanesi",
+       "adres": "Yeşiltepe Mahallesi Dilek Atlığ Caddesi No:7/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0533 374 05 15"
+       "tel": "0551 105 34 06"
       }
      ],
      "seyhan": [
       {
-       "ad": "Acarkol Eczanesi",
-       "adres": "Barış Mah.. 50030 Sk. 5/A",
+       "ad": "Acar Plus Eczanesi",
+       "adres": "Yeşilyurt Mahallesi. Mavi Bulvar Tugay Apt. No:45/D",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 429 12 92"
+       "tel": "0530 077 63 09"
       },
       {
-       "ad": "Ahsen Eczanesi",
-       "adres": "Tellidere Mahallesi 72083 Sokak Haluk Vural Apt. A Blok No:3/C",
+       "ad": "Ayhan Eczanesi",
+       "adres": "Tellidere Mah. 72083 Sk. No:7/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0506 316 46 12"
+       "tel": "0322 225 25 88"
       },
       {
-       "ad": "Başarı Eczanesi",
-       "adres": "Yeşilyurt Mahallesi İbo Osman Caddesi No:161/A",
+       "ad": "Bahçeşehir Eczanesi",
+       "adres": "Bahçeşehir Mah. 86034 Sk. No:17/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0546 433 88 79"
+       "tel": "0322 256 34 34"
       },
       {
-       "ad": "Çolakoğlu Eczanesi",
-       "adres": "Gürselpaşa Mah. 75710 Sok. Umut Apt. No:4/A",
+       "ad": "Dağlı Eczanesi",
+       "adres": "Dumlupınar Mah. Kıbrıs Cad. No:129/C",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 261 61 63"
+       "tel": "0541 511 30 00"
       },
       {
-       "ad": "Defne Eczanesi",
-       "adres": "Cemalpaşa Mah.63009 Sk.Şinasi Uzunkavak Apt. B Blok No:11/A",
+       "ad": "Emin Eczanesi",
+       "adres": "Fevzipaşa Mah. Vefa Cad. No:179/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 457 28 81"
+       "tel": "0322 421 07 32"
       },
       {
-       "ad": "Gülbahçesi Eczanesi",
-       "adres": "Gülbahçesi Mah. Obalar Cad. No:583/B",
+       "ad": "Fikir Eczanesi",
+       "adres": "Dağlıoğlu Mah. 14018 Sok. No:4/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0534 518 75 91"
+       "tel": "0542 679 83 05"
       },
       {
-       "ad": "Saygıncan Eczanesi",
-       "adres": "Yenibaraj Mah. 68066 Sok. No:2 Seyhan-Adana",
+       "ad": "İkizler Eczanesi",
+       "adres": "Kuruköprü Mah. Ziyapaşa Blv. Özaltın Apt. No:93/B",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 225 40 25"
+       "tel": "0322 363 34 11"
       },
       {
-       "ad": "Şencan Eczanesi",
-       "adres": "Reşatbey Mah. Cumhuriyet Cad.No:5 Seyhan-Adana",
+       "ad": "Nazlı Eczanesi",
+       "adres": "Şakirpaşa Mah. 42009 Sk. No:31/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 457 05 65"
+       "tel": "0322 433 19 50"
       },
       {
-       "ad": "Yeni Akşam Eczanesi",
-       "adres": "Kocavezir Mahallesi Obalar Caddesi Karazincir Apt. C Girişi No:62/E",
+       "ad": "Toros Eczanesi",
+       "adres": "Cemalpaşa Mahallesi Toros Caddesi Oğuz Apt. No:27/C",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0545 621 56 92"
+       "tel": "0553 178 14 28"
       },
       {
-       "ad": "Yeşiloba Eczanesi",
-       "adres": "Yeşiloba Mah. 46193 Sok. No:7/A",
+       "ad": "Zehra Eczanesi",
+       "adres": "Yenibaraj Mah. 68019 Sok Mustafa Kayalıoğlu Apt. No:1/1-A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0544 818 88 05"
+       "tel": "0322 224 10 02"
       }
      ],
      "tufanbeyli": [
       {
-       "ad": "Yeni Tufanbeyli Eczanesi",
-       "adres": "Cumhuriyet Mh. Hastane Cad. No:18/2",
+       "ad": "Demircioğlu Eczanesi",
+       "adres": "İstiklal Mah. Girne Caddesi Dış Kapı No:116/A",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0506 923 90 40"
+       "tel": "0536 944 10 14"
       }
      ],
      "yumurtalik": [
       {
-       "ad": "Sena Eczanesi",
-       "adres": "Dervişiye Mahallesi Atatürk Caddesi Yumurtalık Bulvarı No:71",
+       "ad": "Ayas Korkmaz Eczanesi",
+       "adres": "Dervişiye Mah. Atatürk Bul. No:74/Z1",
        "not": "Nöbet: 18:00 – ertesi gün 08:00",
-       "tel": "0507 441 05 81"
+       "tel": "0533 412 22 64"
       }
      ],
      "yuregir": [
       {
-       "ad": "Ferah Eczanesi",
-       "adres": "Ulubatlı Hasan Mah. 3019 Sokak No:24/Z01",
+       "ad": "Çelebi Eczanesi",
+       "adres": "Özgür Mah. Kaktüs Cad. No:58",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0538 054 81 08"
+       "tel": "0505 408 18 58"
       },
       {
-       "ad": "Güney Adana Eczanesi",
-       "adres": "Dervişler Mahallesi Kozan Caddesi No:346/Z05",
+       "ad": "Erva Eczanesi",
+       "adres": "Yüreğir İlçesi Serinevler Mah. 3880 Sk. No:4/Z01",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0543 782 98 02"
+       "tel": "0322 328 11 33"
       },
       {
-       "ad": "Mavi Eczanesi",
-       "adres": "19 Mayıs Mahallesi 1062 Sokak İş Yeri No:53",
+       "ad": "Yusuf Eczanesi",
+       "adres": "19 Mayıs Mah.1062 Sk No:55/A",
        "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 321 44 00"
-      },
-      {
-       "ad": "Oktay Eczanesi",
-       "adres": "Kışla Mah. 4490 Sk. No:4/A",
-       "not": "Nöbet: 18:30 – ertesi gün 08:00",
-       "tel": "0322 344 03 42"
+       "tel": "0535 920 94 04"
       }
      ]
     }
@@ -18360,12 +18348,6 @@
        "ad": "Zencirci Eczanesi",
        "adres": "Camıkebır Mah.Sehıtcafer Sok.No.19/A",
        "tel": "0256 563 21 12"
-      },
-      {
-       "ad": "Korkmaz Eczanesi",
-       "adres": "Ortaklar Mah. Evren Sok. No:3/1",
-       "not": "Ortaklar nöbeti",
-       "tel": "0256 577 37 77"
       }
      ],
      "karacasu": [
