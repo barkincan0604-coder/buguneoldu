@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T11:01:25.528Z",
+ "updatedAt": "2026-12-29T11:31:14.945Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.03
    }
   ],
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 48285,
-  "try": 2494712,
-  "degisim": 0.26,
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "usd": 48304,
+  "try": 2496219,
+  "degisim": -0.05,
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "hava": {
   "kaynak": {
@@ -51,7 +51,7 @@
     "t": 13,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -78,9 +78,9 @@
    },
    "adiyaman": {
     "t": 8,
-    "kod": 61,
+    "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -109,7 +109,7 @@
     "t": 5,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -136,9 +136,9 @@
    },
    "agri": {
     "t": 0,
-    "kod": 3,
+    "kod": 71,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -167,7 +167,7 @@
     "t": 5,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -196,7 +196,7 @@
     "t": 8,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -225,7 +225,7 @@
     "t": 5,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -251,10 +251,10 @@
     ]
    },
    "antalya": {
-    "t": 16,
+    "t": 17,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -283,7 +283,7 @@
     "t": 0,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -310,9 +310,9 @@
    },
    "artvin": {
     "t": 14,
-    "kod": 2,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -341,7 +341,7 @@
     "t": 12,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -367,10 +367,10 @@
     ]
    },
    "balikesir": {
-    "t": 7,
+    "t": 8,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -399,7 +399,7 @@
     "t": 8,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -426,9 +426,9 @@
    },
    "batman": {
     "t": 10,
-    "kod": 80,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -457,7 +457,7 @@
     "t": 1,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -486,7 +486,7 @@
     "t": 6,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -515,7 +515,7 @@
     "t": 5,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -544,7 +544,7 @@
     "t": 2,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -573,7 +573,7 @@
     "t": 4,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -599,10 +599,10 @@
     ]
    },
    "burdur": {
-    "t": 6,
+    "t": 7,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -631,7 +631,7 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -660,7 +660,7 @@
     "t": 12,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -689,7 +689,7 @@
     "t": 6,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -718,7 +718,7 @@
     "t": 6,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -747,7 +747,7 @@
     "t": 10,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -776,7 +776,7 @@
     "t": 9,
     "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -803,9 +803,9 @@
    },
    "duzce": {
     "t": 7,
-    "kod": 61,
+    "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -832,9 +832,9 @@
    },
    "edirne": {
     "t": 9,
-    "kod": 2,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -861,9 +861,9 @@
    },
    "elazig": {
     "t": 7,
-    "kod": 3,
+    "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -892,7 +892,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -918,10 +918,10 @@
     ]
    },
    "erzurum": {
-    "t": -1,
+    "t": 0,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -950,7 +950,7 @@
     "t": 5,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -979,7 +979,7 @@
     "t": 8,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1008,7 +1008,7 @@
     "t": 10,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1037,7 +1037,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1066,7 +1066,7 @@
     "t": 2,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1093,9 +1093,9 @@
    },
    "hatay": {
     "t": 13,
-    "kod": 80,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1124,7 +1124,7 @@
     "t": 1,
     "kod": 45,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1153,7 +1153,7 @@
     "t": 6,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1182,7 +1182,7 @@
     "t": 10,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1211,7 +1211,7 @@
     "t": 12,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1240,7 +1240,7 @@
     "t": 9,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1267,9 +1267,9 @@
    },
    "karabuk": {
     "t": 8,
-    "kod": 3,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1298,7 +1298,7 @@
     "t": 6,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1325,9 +1325,9 @@
    },
    "kars": {
     "t": -1,
-    "kod": 2,
+    "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1356,7 +1356,7 @@
     "t": 4,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1385,7 +1385,7 @@
     "t": 6,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1414,7 +1414,7 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1443,7 +1443,7 @@
     "t": 7,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1472,7 +1472,7 @@
     "t": 5,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1499,9 +1499,9 @@
    },
    "kilis": {
     "t": 9,
-    "kod": 61,
+    "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1530,7 +1530,7 @@
     "t": 9,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1559,7 +1559,7 @@
     "t": 6,
     "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1588,7 +1588,7 @@
     "t": 4,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1617,7 +1617,7 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1644,9 +1644,9 @@
    },
    "manisa": {
     "t": 8,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1673,9 +1673,9 @@
    },
    "mardin": {
     "t": 6,
-    "kod": 61,
+    "kod": 53,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1704,7 +1704,7 @@
     "t": 15,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1731,9 +1731,9 @@
    },
    "mugla": {
     "t": 10,
-    "kod": 0,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1760,9 +1760,9 @@
    },
    "mus": {
     "t": 1,
-    "kod": 71,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1791,7 +1791,7 @@
     "t": 5,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1818,9 +1818,9 @@
    },
    "nigde": {
     "t": 5,
-    "kod": 3,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1846,10 +1846,10 @@
     ]
    },
    "ordu": {
-    "t": 11,
-    "kod": 61,
+    "t": 10,
+    "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1878,7 +1878,7 @@
     "t": 12,
     "kod": 63,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1907,7 +1907,7 @@
     "t": 12,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1936,7 +1936,7 @@
     "t": 9,
     "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1965,7 +1965,7 @@
     "t": 9,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -1992,9 +1992,9 @@
    },
    "siirt": {
     "t": 8,
-    "kod": 3,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2023,7 +2023,7 @@
     "t": 8,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2050,9 +2050,9 @@
    },
    "sivas": {
     "t": 2,
-    "kod": 45,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2081,7 +2081,7 @@
     "t": 10,
     "kod": 80,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2110,7 +2110,7 @@
     "t": 1,
     "kod": 63,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2139,7 +2139,7 @@
     "t": 10,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2168,7 +2168,7 @@
     "t": 9,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2197,7 +2197,7 @@
     "t": 11,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2226,7 +2226,7 @@
     "t": 6,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2253,9 +2253,9 @@
    },
    "usak": {
     "t": 5,
-    "kod": 2,
+    "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2284,7 +2284,7 @@
     "t": 2,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2313,7 +2313,7 @@
     "t": 10,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2342,7 +2342,7 @@
     "t": 2,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2368,10 +2368,10 @@
     ]
    },
    "zonguldak": {
-    "t": 8,
+    "t": 7,
     "kod": 61,
     "gunduz": true,
-    "zaman": "2026-12-29T14:00",
+    "zaman": "2026-12-29T14:30",
     "gunler": [
      {
       "tarih": "2026-12-29",
@@ -2397,39 +2397,39 @@
     ]
    }
   },
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Sağlık tesisleri için 100 üzerinden risk puanı hesaplanacak",
-  "link": "https://www.aa.com.tr/tr/gundem/saglik-tesisleri-icin-100-uzerinden-risk-puani-hesaplanacak/4174502",
-  "zaman": "2026-12-29T10:53:15.000Z",
+  "baslik": "Meteorolojiden kuvvetli kar ve sağanak nedeniyle 14 il için sarı kodlu uyarı",
+  "link": "https://www.aa.com.tr/tr/gundem/meteorolojiden-kuvvetli-kar-ve-saganak-nedeniyle-14-il-icin-sari-kodlu-uyari/4174545",
+  "zaman": "2026-12-29T11:23:58.000Z",
   "liste": [
    {
-    "baslik": "Sağlık tesisleri için 100 üzerinden risk puanı hesaplanacak",
-    "link": "https://www.aa.com.tr/tr/gundem/saglik-tesisleri-icin-100-uzerinden-risk-puani-hesaplanacak/4174502",
-    "zaman": "2026-12-29T10:53:15.000Z",
+    "baslik": "Meteorolojiden kuvvetli kar ve sağanak nedeniyle 14 il için sarı kodlu uyarı",
+    "link": "https://www.aa.com.tr/tr/gundem/meteorolojiden-kuvvetli-kar-ve-saganak-nedeniyle-14-il-icin-sari-kodlu-uyari/4174545",
+    "zaman": "2026-12-29T11:23:58.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Almanya'da çöken 4 katlı binanın enkazında mahsur kalanlar için arama kurtarma çalışması sürüyor",
-    "link": "https://www.aa.com.tr/tr/dunya/almanyada-coken-4-katli-binanin-enkazinda-mahsur-kalanlar-icin-arama-kurtarma-calismasi-suruyor/4174501",
-    "zaman": "2026-12-29T10:51:55.000Z",
+    "baslik": "TRT 2 yeni yılı iki özel konserle karşılıyor",
+    "link": "https://www.aa.com.tr/tr/kultur/trt-2-yeni-yili-iki-ozel-konserle-karsiliyor/4174542",
+    "zaman": "2026-12-29T11:22:57.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "ABD'nin Küba'ya saldırı için gerekçe gösterdiği \"silahlar\" tartışma konusu oldu",
-    "link": "https://www.aa.com.tr/tr/dunya/abdnin-kubaya-saldiri-icin-gerekce-gosterdigi-silahlar-tartisma-konusu-oldu/4174486",
-    "zaman": "2026-12-29T10:44:54.000Z",
+    "baslik": "Microsoft Üst Yöneticisi Nadella, yapay zekanın gelişiminde insan refahı ve güvenliğin öncelenmesini istedi",
+    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/microsoft-ust-yoneticisi-nadella-yapay-zekanin-gelisiminde-insan-refahi-ve-guvenligin-oncelenmesini-istedi/4174512",
+    "zaman": "2026-12-29T11:02:46.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Japon hükümetinin dosya paylaşım sistemine siber saldırıda yaklaşık 61 bin veri sızdırılmış olabilir",
-    "link": "https://www.aa.com.tr/tr/bilim-teknoloji/japon-hukumetinin-dosya-paylasim-sistemine-siber-saldirida-yaklasik-61-bin-veri-sizdirilmis-olabilir/4174474",
-    "zaman": "2026-12-29T10:37:03.000Z",
+    "baslik": "TAYFUN füzesinin Türk Silahlı Kuvvetlerine teslimine ilişkin tören düzenlendi",
+    "link": "https://www.aa.com.tr/tr/gundem/tayfun-fuzesinin-turk-silahli-kuvvetlerine-teslimine-iliskin-toren-duzenlendi/4174507",
+    "zaman": "2026-12-29T10:55:12.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "namaz": {
   "kaynak": {
@@ -3938,22 +3938,22 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2026-12-29 14:00:02",
+  "zaman": "2026-12-29 14:30:02",
   "satirlar": [
    {
     "kod": "gram-altin",
     "ad": "Gram altın",
-    "deger": 5972.42,
-    "degisim": 0.08
+    "deger": 5969.36,
+    "degisim": 0.03
    },
    {
     "kod": "ceyrek-altin",
     "ad": "Çeyrek altın",
-    "deger": 9857,
-    "degisim": -0.32
+    "deger": 9853,
+    "degisim": -0.36
    }
   ],
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-29",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-29T11:01:25.528Z"
+  "alindi": "2026-12-29T11:31:14.945Z"
  },
  "tv": {
   "kaynak": {
