@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T11:31:20.094Z",
+ "updatedAt": "2026-12-30T11:37:16.259Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": 0.2
    }
   ],
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 48867,
-  "try": 2526818,
-  "degisim": 1.23,
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "usd": 48879,
+  "try": 2527020,
+  "degisim": 1.22,
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,29 @@
     ]
    }
   },
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Gelir ve kurum geçici vergi beyannameleri 1 Ocak'tan itibaren \"e-Beyan\" uygulamasından alınacak",
-  "link": "https://www.aa.com.tr/tr/ekonomi/gelir-ve-kurum-gecici-vergi-beyannameleri-1-ocaktan-itibaren-e-beyan-uygulamasindan-alinacak/4175727",
-  "zaman": "2026-12-30T11:18:10.000Z",
+  "baslik": "MÜSİAD'dan AB'ye \"Made with Europe\" çağrısı",
+  "link": "https://www.aa.com.tr/tr/ekonomi/musiaddan-abye-made-with-europe-cagrisi/4175745",
+  "zaman": "2026-12-30T11:33:11.000Z",
   "liste": [
+   {
+    "baslik": "MÜSİAD'dan AB'ye \"Made with Europe\" çağrısı",
+    "link": "https://www.aa.com.tr/tr/ekonomi/musiaddan-abye-made-with-europe-cagrisi/4175745",
+    "zaman": "2026-12-30T11:33:11.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Türkiye'nin tatlı su tüketiminin 2050'de mevcut potansiyeli aşabileceği öngörülüyor",
+    "link": "https://www.aa.com.tr/tr/gundem/turkiyenin-tatli-su-tuketiminin-2050de-mevcut-potansiyeli-asabilecegi-ongoruluyor/4175736",
+    "zaman": "2026-12-30T11:27:51.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "Gelir ve kurum geçici vergi beyannameleri 1 Ocak'tan itibaren \"e-Beyan\" uygulamasından alınacak",
     "link": "https://www.aa.com.tr/tr/ekonomi/gelir-ve-kurum-gecici-vergi-beyannameleri-1-ocaktan-itibaren-e-beyan-uygulamasindan-alinacak/4175727",
@@ -2415,21 +2427,9 @@
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Katar, İran'dan komşu ülkeleri hedef alan saldırılarını derhal durdurmasını istedi",
-    "link": "https://www.aa.com.tr/tr/dunya/katar-irandan-komsu-ulkeleri-hedef-alan-saldirilarini-derhal-durdurmasini-istedi/4175720",
-    "zaman": "2026-12-30T11:15:39.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İsrail, 2026'da işgal altındaki Batı Şeria'da 7 bin 700 Filistinliyi gözaltına aldı",
-    "link": "https://www.aa.com.tr/tr/dunya/israil-2026da-isgal-altindaki-bati-seriada-7-bin-700-filistinliyi-gozaltina-aldi/4175719",
-    "zaman": "2026-12-30T11:15:34.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "Letonya, Baltık Savunma Hattı'nın 23 kilometrelik kısmını tamamladığını duyurdu",
-    "link": "https://www.aa.com.tr/tr/dunya/letonya-baltik-savunma-hattinin-23-kilometrelik-kismini-tamamladigini-duyurdu/4175718",
-    "zaman": "2026-12-30T11:15:31.000Z",
+    "baslik": "Macaristan'da avroya geçiş takviminin 2027'de hazırlanması planlanıyor",
+    "link": "https://www.aa.com.tr/tr/dunya/macaristanda-avroya-gecis-takviminin-2027de-hazirlanmasi-planlaniyor/4175724",
+    "zaman": "2026-12-30T11:16:14.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "namaz": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": -0.28
    }
   ],
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-30",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-30T11:31:20.094Z"
+  "alindi": "2026-12-30T11:37:16.259Z"
  },
  "tv": {
   "kaynak": {
