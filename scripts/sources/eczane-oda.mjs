@@ -228,6 +228,9 @@ const BELDE_NOT = {
 };
 
 export const ODA_ILLERI = Object.keys(ODALAR);
+// Ziyaretçiye gösterilecek oda sayfaları (Kayseri e-Devlet'ten de geliyor; bağlantısı kapalı odalar hariç)
+export const ODA_SAYFASI = Object.fromEntries(Object.entries(ODALAR)
+  .filter(([s, o]) => s !== 'kayseri' && o.baglanti !== false).map(([s, o]) => [s, { ad: o.ad, url: o.url }]));
 
 export async function eczaneOda({ iller, gun, userAgent, sadece = ODA_ILLERI }) {
   const sonuc = {}, hatalar = [], uyarilar = [];

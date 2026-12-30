@@ -321,7 +321,13 @@ function eczaneZamani() {
 }
 // Bazı odalar yeni günün listesini sabah geç yayımlıyor (Artvin, Eskişehir): bugünü eksik iller 07:00'den sonra
 // saatte bir, yalnızca o iller için yeniden sorulur.
-const eksikIller = () => iller.map(x => x.slug).filter(s => !eczPrev.gunler?.[TODAY]?.[s]);
+// İsteğimizi reddeden (HTTP 403) odaya o gün saatlik soru gitmez; yalnızca günlük üç ana yenilemede bir kez denenir.
+const reddeden = () => (eczOut.red?.gun === TODAY ? eczOut.red.iller : []);
+const redYaz = hatalar => {
+  const y = iller.filter(x => hatalar.some(h => h.startsWith(`${x.ad} (oda): HTTP 403`))).map(x => x.slug);
+  if (y.length) eczOut.red = { gun: TODAY, iller: [...new Set([...reddeden(), ...y])] };
+};
+const eksikIller = () => iller.map(x => x.slug).filter(s => !eczPrev.gunler?.[TODAY]?.[s] && !reddeden().includes(s));
 const saatTR = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', hourCycle: 'h23' }).format(now);
 const eksikDene = () => saatTR >= 7 && eksikIller().length > 0
   && (now - new Date(eczPrev.eksikDeneme || eczPrev.alindi || 0)) / 6e4 >= 55;
@@ -343,7 +349,7 @@ async function eksikEczaneler() {
   }
   try {
     const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: ODA_ILLERI.filter(s => eksik.includes(s)) });
-    oda.hatalar.forEach(odaHatasi);
+    oda.hatalar.forEach(odaHatasi); redYaz(oda.hatalar);
     Object.assign(yeni, oda.veri);
   } catch (e) { errors.push('eczane: ' + e.message); }
   eczOut.gunler[TODAY] = { ...eczOut.gunler[TODAY], ...yeni };
@@ -360,7 +366,7 @@ async function eczaneBolumu() {
     if (odaIller.length) {
       const oda = await eczaneOda({ iller, gun: TODAY, userAgent: USER_AGENT, sadece: odaIller });
       oda.uyarilar.forEach(u => console.warn('  ' + u));
-      oda.hatalar.forEach(odaHatasi);
+      oda.hatalar.forEach(odaHatasi); redYaz(oda.hatalar);
       Object.assign(veri, oda.veri);
       if (Object.keys(oda.veri).length) console.log(`  eczacı odalarından: ${Object.keys(oda.veri).join(', ')}`);
     }
@@ -503,7 +509,7 @@ if (JSON.stringify(eczOut) !== JSON.stringify(eczPrev)) {
   const { gunler = {} } = eczOut;
   fs.writeFileSync(P('data/eczane.json'), JSON.stringify({
     _aciklama: 'OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.',
-    alindi: eczOut.alindi, ...(eczOut.eksikDeneme ? { eksikDeneme: eczOut.eksikDeneme } : {}), gunler,
+    alindi: eczOut.alindi, ...(eczOut.eksikDeneme ? { eksikDeneme: eczOut.eksikDeneme } : {}), ...(eczOut.red?.gun === TODAY ? { red: eczOut.red } : {}), gunler,
   }, null, 1) + '\n');
   degisti = true;
 }

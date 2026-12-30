@@ -4,6 +4,7 @@
 // - nobetci-eczane/ klasörü her seferinde baştan üretilir (verisi kaldırılan ilçenin sayfası da kalkar).
 import fs from 'node:fs';
 import { SITE_URL } from './config.mjs';
+import { ODA_SAYFASI } from './sources/eczane-oda.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const P = f => new URL(f, ROOT);
@@ -18,6 +19,10 @@ const manual = readJSON('data/manual.json', {});
 const sablon = fs.readFileSync(P('scripts/sablonlar/eczane.html'), 'utf8');
 const sablonSayfa = fs.readFileSync(P('scripts/sablonlar/sayfa.html'), 'utf8');
 const EDEVLET = 'https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama';
+// Listesi olmayan sayfada resmî kaynak: e-Devlet'te kaydı olmayan illerde odanın kendi nöbet sayfası
+const resmiListe = (il, ek = 'na') => ODA_SAYFASI[il.slug]
+  ? `<a href="${ODA_SAYFASI[il.slug].url}" rel="noopener">${esc(ODA_SAYFASI[il.slug].ad)} nöbet sayfası${ek}</a>`
+  : `<a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulaması${ek}</a>`;
 // JSON-LD (Google için yapısal veri); </script> kaçışı
 const jsonld = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const kirinti = adimlar => ({ '@type': 'BreadcrumbList', itemListElement: adimlar.map(([ad, url], i) => ({ '@type': 'ListItem', position: i + 1, name: ad, item: url })) });
@@ -208,7 +213,7 @@ for (const k of Object.keys(gorulen)) {
     noindex: !yakinda(k),
     ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Nöbetçi eczaneler', `${SITE_URL}/nobetci-eczane/`], [il.ad, `${SITE_URL}/nobetci-eczane/${is}/`], [ilce.ad, `${SITE_URL}/${yol}`]])),
     govde: `<header><h1 class="disp">${esc(ilce.ad)} nöbetçi eczaneler</h1></header>
-<section class="card"><p class="info">${esc(ilce.ad)} için ${esc(tarihYazi(today))} nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için <a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p></section>
+<section class="card"><p class="info">${esc(ilce.ad)} için ${esc(tarihYazi(today))} nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p></section>
 <section class="card"><h2 class="lbl" style="margin:0">${diger.length ? `${esc(il.ad)} ilinde bugün listesi olan ilçeler` : `${esc(il.ad)}`}</h2>${diger.length ? `<div class="ilce">${diger.map(x => `<a href="${esc(x.slug)}.html">${esc(x.ad)}</a>`).join('')}</div>` : ''}<a href="./" style="font-weight:600;text-decoration:none">Tüm ${esc(il.ad)} nöbetçi eczaneleri →</a>${l ? `<div class="ilce">${l}</div>` : ''}</section>`,
   });
   bosIlce++;
@@ -226,7 +231,7 @@ for (const il of iller) {
       baslik: `${il.ad} Nöbetçi Eczaneler · Bugün Ne Oldu`, aciklama: `${il.ad} nöbetçi eczaneler.`, crumb, noindex: !il.ilceler.some(x => yakinda(`${il.slug}/${x.slug}`)),
       ld: jsonld(kirintiLD),
       govde: `<header><h1 class="disp">${esc(il.ad)} nöbetçi eczaneler</h1></header>
-<section class="card"><p class="info">${esc(tamlayan(il.ad))} bugünkü nöbet listesini şu an otomatik olarak alamıyoruz; tahmini liste göstermiyoruz. Resmî liste için <a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz.</p></section>`,
+<section class="card"><p class="info">${esc(tamlayan(il.ad))} bugünkü nöbet listesini şu an otomatik olarak alamıyoruz; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz.</p></section>`,
     });
     continue;
   }
@@ -250,7 +255,7 @@ ${list.map(p => { const tel = str(p.tel), dig = tel.replace(/[^\d+]/g, ''); retu
 <div class="sub"><span class="badge" id="state">Nöbette</span><span>${esc(ty)} nöbet listesi · ${ilceler.length} ilçede ${toplam} eczane</span></div></header>
 <section class="card" aria-labelledby="h-ilc"><h2 class="lbl" id="h-ilc" style="margin:0">İlçeler</h2>
 <div class="ilce">${ilceler.slice().sort((a, b) => a.ilce.ad.localeCompare(b.ilce.ad, 'tr')).map(x => `<a href="${esc(x.ilce.slug)}.html">${esc(x.ilce.ad)}</a>`).join('')}</div>
-${verisiz.length ? `<p class="info" style="font-size:13px">Bugün listesi olmayan ilçeler: ${verisiz.map(x => esc(x.ad)).join(', ')}. Bu ilçeler için resmî listeye <a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulamasından</a> bakabilirsiniz.</p>` : ''}
+${verisiz.length ? `<p class="info" style="font-size:13px">Bugün listesi olmayan ilçeler: ${verisiz.map(x => esc(x.ad)).join(', ')}. Bu ilçeler için resmî listeye ${resmiListe(il, 'ndan')} bakabilirsiniz.</p>` : ''}
 </section>
 ${bolumler}
 <div class="src">Kaynak: ${kaynakHtml} · ${esc(ty)} nöbet listesi</div>
