@@ -1,7 +1,7 @@
 {
  "_aciklama": "OTOMATİK. İl eczacı odalarının sitelerinden okunur (scripts/sources/eczane.mjs). Elle düzenlemeyin; elle eklemek için data/manual.json > eczaneler.",
  "alindi": "2026-12-30T05:31:16.771Z",
- "eksikDeneme": "2026-12-30T08:01:17.582Z",
+ "eksikDeneme": "2026-12-30T09:01:17.154Z",
  "gunler": {
   "2026-12-29": {
    "adana": {
@@ -18223,6 +18223,22 @@
        "ad": "Şiltelioğlu Eczanesi(Kilis)",
        "adres": "Nedım Ökmen Mahallesı İslahiye Caddesı No:23/B (1 Nolu Sağlık Ocağı Yanı)",
        "tel": "0348 822 38 55"
+      }
+     ]
+    }
+   },
+   "gaziantep": {
+    "kaynak": {
+     "ad": "e-Devlet · Sağlık Bakanlığı (TİTCK)",
+     "url": "https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama"
+    },
+    "ilceler": {
+     "islahiye": [
+      {
+       "ad": "Nur Eczanesi",
+       "adres": "Dervişpaşa Mahallesi Şehit Zafer Yılmaz Caddesi No:4a",
+       "not": "Nöbet: 08:30 – ertesi gün 08:30",
+       "tel": "0536 687 01 45"
       }
      ]
     }
