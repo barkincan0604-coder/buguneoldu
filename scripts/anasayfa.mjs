@@ -48,6 +48,28 @@ if (haber.length) {
   yer(/<div class="src" id="s-news"><\/div>/, `<div class="src" id="s-news">Kaynak: ${[...new Set(haber.map(x => esc(x.kaynak)))].join(' · ')} · Fotoğraflar temsilîdir: <a href="hakkinda.html#foto">Wikimedia Commons, künye</a></div>`, 'haber kaynağı');
   yer(/<div class="hlist" id="newsList"><\/div>/, `<div class="hlist" id="newsList">${haber.map(x => haberSatiri(x, saat(x.zaman), esc, goruldu)).join('')}</div>`, 'haber listesi');
 }
+// Cuma günleri sayfanın en üstünde resimli cuma mesajı: resim ve söz her hafta sırayla değişir (data/mesajlar.json)
+if (hg === 5) try {
+  const M = JSON.parse(fs.readFileSync(new URL('../data/mesajlar.json', import.meta.url), 'utf8'))['cuma-mesajlari'];
+  const hafta = Math.floor(D(bugun) / 6048e5), no = hafta % M.kartlar.length, resim = `gorsel/mesaj/cuma-mesajlari-${no + 1}.jpg`;
+  const duz = s => s.replace(/\s+/g, ' ').toLocaleLowerCase('tr'), ilkSatir = duz(M.kartlar[no].split('\n')[0]).replace(/[^\p{L} ]/gu, '');
+  const sozler = M.gruplar[0][1], sira = sozler.map((_, i) => sozler[(hafta + i) % sozler.length]);
+  const soz = sira.find(s => ilkSatir === 'hayırlı cumalar' ? s.length > 40 : !duz(s).includes(ilkSatir)) || sira[0]; // resimdeki söz yanında yinelenmesin
+  if (!fs.existsSync(new URL('../' + resim, import.meta.url))) throw new Error('resim yok: ' + resim);
+  const adres = 'https://buguneoldu.com/cuma-mesajlari/';
+  yer(/<!--CUMA-->/, `<section class="card cuma" id="cuma" data-gun="${bugun}"><a href="cuma-mesajlari/"><img src="${resim}" alt="${esc(M.kartlar[no].replace(/\n/g, ' '))}" width="1080" height="1080"></a>
+<div><h2 class="lbl" style="margin:0">Bugünün cuma mesajı</h2><p class="disp">${esc(soz)}</p>
+<div class="cdug"><button type="button" class="yesil" id="cumaResim" hidden>Resmi gönder</button><a class="yesil" id="cumaWa" href="https://wa.me/?text=${encodeURIComponent(soz + ' ' + adres)}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="cuma-mesajlari/">Bütün cuma mesajları</a></div></div></section>
+<script>
+(function () {
+  const k = document.getElementById('cuma'), b = document.getElementById('cumaResim'), yol = '${resim}';
+  if (new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul'}).format(new Date()) !== k.dataset.gun) { k.hidden = true; return; } // gün geçtiyse gösterme
+  if (!navigator.canShare || !navigator.canShare({files: [new File([''], 'cuma.jpg', {type: 'image/jpeg'})]})) return;
+  b.hidden = false; document.getElementById('cumaWa').hidden = true;
+  b.onclick = async () => { try { const r = await fetch(yol); if (!r.ok) throw 0; await navigator.share({files: [new File([await r.blob()], 'cuma.jpg', {type: 'image/jpeg'})], text: ${JSON.stringify(soz + ' ' + adres).replace(/</g, '\\u003c')}}); } catch (e) { if (e?.name !== 'AbortError') location.href = yol; } };
+})();
+</script>`, 'cuma yeri');
+} catch (e) { console.log('::warning::Cuma mesajı kartı yazılamadı: ' + e.message); }
 // Haberlerin altındaki kutu: gün bilgisi ve günün bağlantıları, küçük görselli kartlarla (gorsel/kucuk)
 const kartlar = [...kutlama.map(([u, ad]) => [u, ad, u]), ['bugun-ne-gunu', 'Bugün günlerden ne?', 'gun'], ['ramazana-kac-gun-kaldi', 'Ramazana kaç gün kaldı?', 'kacgun'], ['2027-takvimi', '2027 takvimi (PDF)', 'takvim']];
 yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">Bugün ne oldu? ${tarih} ${gun}</h2>

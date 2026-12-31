@@ -59,6 +59,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 .upd:empty::before{content:"Güncellendi: bugün 00:00";visibility:hidden}
 /* Veri gelene kadar tarif kartı, il listesi ve alt bilgi gizli: kartlar gelince aşağı itilip sayfayı kaydırmasınlar */
 body.bekle #c-ck,body.bekle .illist,body.bekle .illist~.ozet,body.bekle .grid~.ozet,body.bekle footer{display:none}
+.card.cuma{flex-direction:row;align-items:center;gap:22px;padding:18px}.card.cuma[hidden]{display:none}
+.cuma img{display:block;width:180px;height:180px;border-radius:12px}
+.cuma p{margin:8px 0 14px;font-weight:700;font-size:clamp(20px,3vw,28px);line-height:1.2}
+.cdug{display:flex;flex-wrap:wrap;gap:10px}
+.cdug a,.cdug button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+.cdug .yesil{background:#1F8F4E;border-color:#1F8F4E;color:#fff}.cdug [hidden]{display:none}
+@media (max-width:640px){.card.cuma{gap:14px;padding:14px}.cuma img{width:120px;height:120px}.cdug a,.cdug button{padding:0 14px;font-size:14px}}
 .gk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .ozet .gk a{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none}
 .gk a:hover{outline:2px solid var(--accent)}
@@ -101,6 +108,7 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 .hwx .src{color:#A9B8CC}
 .hwx .src a{color:#D5DDEA}
 </style>
+<!--CUMA-->
 <section class="hero">
 <div class="hsol"><h1 class="lbl" style="color:#9DB0FF;margin:0">Bugün ne oldu?</h1>
 <div class="disp day" id="day">—</div>
