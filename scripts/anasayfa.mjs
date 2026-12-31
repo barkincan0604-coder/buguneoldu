@@ -43,8 +43,10 @@ yer(/(<div class="disp date" id="date">)[^<]*/, `<div class="disp date" id="date
 if (haber.length) {
   const haberSatiri = new Function(h.match(/\/\*HABER-BASI\*\/([\s\S]*?)\/\*HABER-SONU\*\//)[1] + 'return haberSatiri;')();
   const saat = z => { const d = new Date(z), o = { timeZone: 'Europe/Istanbul' }; return !z || isNaN(d) ? '' : (new Intl.DateTimeFormat('en-CA', o).format(d) === bugun ? '' : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', ...o }) + ' ') + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', ...o }); };
+  const goruldu = new Set();
   yer(/(id="c-news" aria-labelledby="h-news") hidden>/, 'id="c-news" aria-labelledby="h-news">', 'haber kartı');
-  yer(/<div class="hlist" id="newsList"><\/div>/, `<div class="hlist" id="newsList">${haber.map(x => haberSatiri(x, saat(x.zaman), esc)).join('')}</div>`, 'haber listesi');
+  yer(/<div class="src" id="s-news"><\/div>/, `<div class="src" id="s-news">Kaynak: ${[...new Set(haber.map(x => esc(x.kaynak)))].join(' · ')} · Fotoğraflar temsilîdir: <a href="hakkinda.html#foto">Wikimedia Commons, künye</a></div>`, 'haber kaynağı');
+  yer(/<div class="hlist" id="newsList"><\/div>/, `<div class="hlist" id="newsList">${haber.map(x => haberSatiri(x, saat(x.zaman), esc, goruldu)).join('')}</div>`, 'haber listesi');
 }
 // Haberlerin altındaki kutu: gün bilgisi ve günün bağlantıları, küçük görselli kartlarla (gorsel/kucuk)
 const kartlar = [...kutlama.map(([u, ad]) => [u, ad, u]), ['bugun-ne-gunu', 'Bugün günlerden ne?', 'gun'], ['ramazana-kac-gun-kaldi', 'Ramazana kaç gün kaldı?', 'kacgun'], ['2027-takvimi', '2027 takvimi (PDF)', 'takvim']];
