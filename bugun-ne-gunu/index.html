@@ -78,9 +78,21 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 @media (max-width:420px){.tbl th,.tbl td{padding:8px 4px;font-size:14px}.tbl th{font-size:11px;letter-spacing:.03em}}
 .share{display:flex;flex-wrap:wrap;gap:10px}
 .share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.share .ana{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .share .wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
-footer{font-size:13px;color:var(--mute);text-align:center}
-footer a{color:inherit}
+.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.menu a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.menu a:hover{border-color:var(--accent)}
+@media (min-width:760px){.menu{flex-wrap:wrap;margin:0;padding:0}}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.alt b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.alt a{display:block;padding:6px 0;color:var(--mute);text-decoration:none}
+.alt a:hover{color:var(--accent);text-decoration:underline}
+footer p{margin:16px 0 0;font-size:13px}
+footer p a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <meta name="robots" content="max-image-preview:large">
@@ -89,14 +101,15 @@ footer a{color:inherit}
 <body>
 <div class="wrap">
 <a class="brand" href="/"><i></i><b class="disp">Bugün Ne Oldu</b></a>
-<nav class="crumb"><a href="/">Ana sayfa</a> › Bugün günlerden ne?</nav>
+<nav class="menu" aria-label="Bölümler"><a href="/nobetci-eczane/">Nöbetçi eczane</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/akaryakit/">Akaryakıt</a><a href="/yemek-tarifleri/">Yemek tarifleri</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/cuma-mesajlari/">Mesajlar</a></nav><script>(function () { const m = document.querySelector('.menu'), a = m.querySelector('[aria-current]'); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - 16; })();</script>
+<nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › Bugün günlerden ne?</nav>
 <header><h1 class="disp" id="bg">Bugün Perşembe</h1><div class="sub"><span id="bt">31 Aralık 2026</span></div></header>
 <section class="card gunluk"><div class="tiles"><div class="tile"><span>Yılın günü</span><b>365</b><small>yıl sonuna 0 gün</small></div><div class="tile"><span>Hafta</span><b>53</b><small>yılın haftası</small></div><div class="tile"><span>Ay</span><b>12</b><small>Aralık</small></div></div><p class="info">Hicri takvime göre bugün <b>22 Recep 1448</b>. Dün 30 Aralık 2026 Çarşamba, yarın 1 Ocak 2027 Cuma.</p></section>
 <section class="card gunluk"><h2 class="lbl" style="margin:0">Hangi özel güne kaç gün var?</h2><table class="tbl"><thead><tr><th>Özel gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody><tr><td>Yılbaşı</td><td>1 Oca Cum</td><td>1 gün</td></tr><tr><td>Miraç Kandili</td><td>4 Oca Pzt</td><td>4 gün</td></tr><tr><td>Berat Kandili</td><td>22 Oca Cum</td><td>22 gün</td></tr><tr><td>Ramazan başlangıcı</td><td>8 Şub Pzt</td><td>39 gün</td></tr><tr><td>Kadir Gecesi</td><td>5 Mar Cum</td><td>64 gün</td></tr><tr><td>Ramazan Bayramı arefesi</td><td>8 Mar Pzt</td><td>67 gün</td></tr><tr><td>Ramazan Bayramı 1. gün</td><td>9 Mar Sal</td><td>68 gün</td></tr><tr><td>Ulusal Egemenlik ve Çocuk Bayramı</td><td>23 Nis Cum</td><td>113 gün</td></tr></tbody></table><div class="src">Dini günler: <a href="https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154" rel="noopener">Diyanet İşleri Başkanlığı</a></div></section>
 <section class="card gunluk"><h2 class="lbl" style="margin:0">Tarihte bugün: 1892</h2><p class="info">Deutsche Bank&#39;ın da katılımcısı olduğu grubun yaptığı demiryolu Ankara&#39;ya ulaştı.</p><div class="src">Kaynak: <a href="https://tr.wikipedia.org/wiki/31_Aral%C4%B1k" rel="noopener">Vikipedi</a> (CC BY-SA 4.0)</div></section>
 <div class="share"><a class="wa" href="https://wa.me/?text=Bug%C3%BCn%20g%C3%BCnlerden%20ne%3F%20https%3A%2F%2Fbuguneoldu.com%2Fbugun-ne-gunu%2F" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" data-paylas="https://buguneoldu.com/bugun-ne-gunu/" data-metin="Bugün günlerden ne?" hidden>Paylaş</button><button type="button" data-kopyala="https://buguneoldu.com/bugun-ne-gunu/">Bağlantıyı kopyala</button></div>
 <section class="card"><h2 class="lbl" style="margin:0">Bugün başka ne var?</h2><div class="ilce"><a href="/">Bugün ne oldu?</a><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/dini-gunler/">2027 dini günler</a><a href="/resmi-tatiller/">2027 resmî tatiller</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a></div></section>
-<footer>buguneoldu.com · Her gün güncellenir · <a href="/bugun-ne-gunu/">Bugün günlerden ne?</a> · <a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="/2027-takvimi/">2027 takvimi</a> · <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="/akaryakit/">Akaryakıt fiyatları</a> · <a href="/namaz-vakitleri/">Namaz vakitleri</a> · <a href="/hava-durumu/">Hava durumu</a> · <a href="/doviz-altin/">Döviz ve altın</a> · <a href="/yemek-tarifleri/">Yemek tarifleri</a> · <a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a> · <a href="/dini-gunler/">Dini günler</a> · <a href="/resmi-tatiller/">Resmî tatiller</a> · <a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a> · <a href="/kandil-mesajlari/">Kandil mesajları</a> · <a href="/cuma-mesajlari/">Cuma mesajları</a> · <a href="/hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer><div class="alt"><div><b>Her gün</b><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/akaryakit/">Akaryakıt fiyatları</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/yemek-tarifleri/">Yemek tarifleri</a></div><div><b>Takvim</b><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/dini-gunler/">Dini günler</a><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a></div><div><b>Mesajlar</b><a href="/cuma-mesajlari/">Cuma mesajları</a><a href="/kandil-mesajlari/">Kandil mesajları</a><a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a></div></div><p>buguneoldu.com · Reklamsız, her gün güncellenir · <a href="/hakkinda.html">Hakkında ve gizlilik</a></p></footer>
 </div>
 <script>
 document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) { b.hidden = false; b.onclick = () => navigator.share({ title: document.title, text: b.dataset.metin, url: b.dataset.paylas }).catch(() => {}); } });

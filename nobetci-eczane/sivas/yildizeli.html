@@ -78,9 +78,21 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 @media (max-width:420px){.tbl th,.tbl td{padding:8px 4px;font-size:14px}.tbl th{font-size:11px;letter-spacing:.03em}}
 .share{display:flex;flex-wrap:wrap;gap:10px}
 .share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.share .ana{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .share .wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
-footer{font-size:13px;color:var(--mute);text-align:center}
-footer a{color:inherit}
+.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.menu a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.menu a:hover{border-color:var(--accent)}
+@media (min-width:760px){.menu{flex-wrap:wrap;margin:0;padding:0}}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.alt b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.alt a{display:block;padding:6px 0;color:var(--mute);text-decoration:none}
+.alt a:hover{color:var(--accent);text-decoration:underline}
+footer p{margin:16px 0 0;font-size:13px}
+footer p a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <meta name="robots" content="noindex">
@@ -89,11 +101,12 @@ footer a{color:inherit}
 <body>
 <div class="wrap">
 <a class="brand" href="/"><i></i><b class="disp">Bugün Ne Oldu</b></a>
-<nav class="crumb"><a href="/">Ana sayfa</a> › <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> › <a href="/nobetci-eczane/sivas/">Sivas</a> › Yıldızeli</nav>
+<nav class="menu" aria-label="Bölümler"><a href="/nobetci-eczane/" aria-current="true">Nöbetçi eczane</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/akaryakit/">Akaryakıt</a><a href="/yemek-tarifleri/">Yemek tarifleri</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/cuma-mesajlari/">Mesajlar</a></nav><script>(function () { const m = document.querySelector('.menu'), a = m.querySelector('[aria-current]'); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - 16; })();</script>
+<nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> › <a href="/nobetci-eczane/sivas/">Sivas</a> › Yıldızeli</nav>
 <header><h1 class="disp">Yıldızeli nöbetçi eczaneler</h1></header>
-<section class="card"><p class="info">Yıldızeli için 31 Aralık Perşembe nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p></section>
+<section class="card"><p class="info">Yıldızeli için 31 Aralık Perşembe nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için <a href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" rel="noopener">e-Devlet nöbetçi eczane sorgulamasına</a> bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p><div class="share"><a class="ana" href="https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama" target="_blank" rel="noopener">Bugünkü listeyi e-Devlet'te aç</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Sivas ilinde bugün listesi olan ilçeler</h2><div class="ilce"><a href="altinyayla.html">Altınyayla</a><a href="divrigi.html">Divriği</a><a href="gemerek.html">Gemerek</a><a href="gurun.html">Gürün</a><a href="hafik.html">Hafik</a><a href="kangal.html">Kangal</a><a href="koyulhisar.html">Koyulhisar</a><a href="susehri.html">Suşehri</a><a href="sarkisla.html">Şarkışla</a><a href="ulas.html">Ulaş</a><a href="zara.html">Zara</a></div><a href="./" style="font-weight:600;text-decoration:none">Tüm Sivas nöbetçi eczaneleri →</a><div class="ilce"><a href="/akaryakit/sivas/">Sivas akaryakıt fiyatları</a><a href="/namaz-vakitleri/sivas/">Sivas namaz vakitleri</a><a href="/hava-durumu/sivas/">Sivas hava durumu</a><a href="/ramazan-imsakiyesi/sivas/">Sivas imsakiye 2027</a></div></section>
-<footer>buguneoldu.com · Her gün güncellenir · <a href="/bugun-ne-gunu/">Bugün günlerden ne?</a> · <a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="/2027-takvimi/">2027 takvimi</a> · <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="/akaryakit/">Akaryakıt fiyatları</a> · <a href="/namaz-vakitleri/">Namaz vakitleri</a> · <a href="/hava-durumu/">Hava durumu</a> · <a href="/doviz-altin/">Döviz ve altın</a> · <a href="/yemek-tarifleri/">Yemek tarifleri</a> · <a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a> · <a href="/dini-gunler/">Dini günler</a> · <a href="/resmi-tatiller/">Resmî tatiller</a> · <a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a> · <a href="/kandil-mesajlari/">Kandil mesajları</a> · <a href="/cuma-mesajlari/">Cuma mesajları</a> · <a href="/hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer><div class="alt"><div><b>Her gün</b><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/akaryakit/">Akaryakıt fiyatları</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/yemek-tarifleri/">Yemek tarifleri</a></div><div><b>Takvim</b><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/dini-gunler/">Dini günler</a><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a></div><div><b>Mesajlar</b><a href="/cuma-mesajlari/">Cuma mesajları</a><a href="/kandil-mesajlari/">Kandil mesajları</a><a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a></div></div><p>buguneoldu.com · Reklamsız, her gün güncellenir · <a href="/hakkinda.html">Hakkında ve gizlilik</a></p></footer>
 </div>
 
 <!-- Cloudflare Web Analytics: çerezsiz ziyaretçi sayımı --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8b6b9b333c804c3cb1ae85912f7d0073"}'></script>

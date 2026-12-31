@@ -78,9 +78,21 @@ h1{margin:4px 0 0;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.0
 @media (max-width:420px){.tbl th,.tbl td{padding:8px 4px;font-size:14px}.tbl th{font-size:11px;letter-spacing:.03em}}
 .share{display:flex;flex-wrap:wrap;gap:10px}
 .share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.share .ana{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .share .wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
-footer{font-size:13px;color:var(--mute);text-align:center}
-footer a{color:inherit}
+.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.menu a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.menu a:hover{border-color:var(--accent)}
+@media (min-width:760px){.menu{flex-wrap:wrap;margin:0;padding:0}}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.alt b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.alt a{display:block;padding:6px 0;color:var(--mute);text-decoration:none}
+.alt a:hover{color:var(--accent);text-decoration:underline}
+footer p{margin:16px 0 0;font-size:13px}
+footer p a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <meta name="robots" content="max-image-preview:large">
@@ -89,7 +101,8 @@ footer a{color:inherit}
 <body>
 <div class="wrap">
 <a class="brand" href="/"><i></i><b class="disp">Bugün Ne Oldu</b></a>
-<nav class="crumb"><a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › Niğde</nav>
+<nav class="menu" aria-label="Bölümler"><a href="/nobetci-eczane/">Nöbetçi eczane</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/hava-durumu/" aria-current="true">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/akaryakit/">Akaryakıt</a><a href="/yemek-tarifleri/">Yemek tarifleri</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/cuma-mesajlari/">Mesajlar</a></nav><script>(function () { const m = document.querySelector('.menu'), a = m.querySelector('[aria-current]'); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - 16; })();</script>
+<nav class="crumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › Niğde</nav>
 <header><h1 class="disp">Niğde hava durumu</h1>
 <div class="sub"><span>31 Aralık Perşembe · saat 06:31 itibarıyla</span></div></header>
 <section class="card"><div class="tiles"><div class="tile"><span>Şu an</span><b>-3°</b><small>Açık</small></div><div class="tile"><span>Bugün</span><b>2° / -3°</b><small>en yüksek / en düşük</small></div><div class="tile"><span>Yağış ihtimali</span><b>%0</b><small>bugün</small></div></div>
@@ -103,7 +116,7 @@ footer a{color:inherit}
 <section class="card"><h2 class="lbl" style="margin:0">Niğde ilçeleri: hava durumu</h2><div class="ilce"><a href="/hava-durumu/nigde/altunhisar/">Altunhisar</a><a href="/hava-durumu/nigde/bor/">Bor</a><a href="/hava-durumu/nigde/camardi/">Çamardı</a><a href="/hava-durumu/nigde/ciftlik/">Çiftlik</a><a href="/hava-durumu/nigde/merkez/">Merkez</a><a href="/hava-durumu/nigde/ulukisla/">Ulukışla</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Niğde için diğer sayfalar</h2><div class="ilce"><a href="/nobetci-eczane/nigde/">Niğde nöbetçi eczaneler</a><a href="/akaryakit/nigde/">Niğde akaryakıt fiyatları</a><a href="/namaz-vakitleri/nigde/">Niğde namaz vakitleri</a><a href="/ramazan-imsakiyesi/nigde/">Niğde imsakiye 2027</a></div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">Tahminler, Open-Meteo hava modeli verisinden il merkezi için alınır ve gün içinde yarım saatte bir yenilenir. Yağış değeri, gün içinde yağış görülme olasılığıdır. İlçelerde ve yüksek kesimlerde değerler farklı olabilir.</p></section>
-<footer>buguneoldu.com · Her gün güncellenir · <a href="/bugun-ne-gunu/">Bugün günlerden ne?</a> · <a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="/2027-takvimi/">2027 takvimi</a> · <a href="/nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="/akaryakit/">Akaryakıt fiyatları</a> · <a href="/namaz-vakitleri/">Namaz vakitleri</a> · <a href="/hava-durumu/">Hava durumu</a> · <a href="/doviz-altin/">Döviz ve altın</a> · <a href="/yemek-tarifleri/">Yemek tarifleri</a> · <a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a> · <a href="/dini-gunler/">Dini günler</a> · <a href="/resmi-tatiller/">Resmî tatiller</a> · <a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a> · <a href="/kandil-mesajlari/">Kandil mesajları</a> · <a href="/cuma-mesajlari/">Cuma mesajları</a> · <a href="/hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer><div class="alt"><div><b>Her gün</b><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/akaryakit/">Akaryakıt fiyatları</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/yemek-tarifleri/">Yemek tarifleri</a></div><div><b>Takvim</b><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/dini-gunler/">Dini günler</a><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a></div><div><b>Mesajlar</b><a href="/cuma-mesajlari/">Cuma mesajları</a><a href="/kandil-mesajlari/">Kandil mesajları</a><a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a></div></div><p>buguneoldu.com · Reklamsız, her gün güncellenir · <a href="/hakkinda.html">Hakkında ve gizlilik</a></p></footer>
 </div>
 <script>
 document.querySelectorAll('[data-paylas]').forEach(b => { if (navigator.share) { b.hidden = false; b.onclick = () => navigator.share({ title: document.title, text: b.dataset.metin, url: b.dataset.paylas }).catch(() => {}); } });
