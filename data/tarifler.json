@@ -3038,6 +3038,924 @@
     "sehriyeli-tavuk-corbasi",
     "bulgurlu-yesil-mercimek-corbasi"
    ]
+  },
+  {
+   "slug": "firin-sutlac",
+   "ad": "Fırın sütlaç",
+   "tur": "Tatlı",
+   "ozet": "Üzeri nar gibi kızaran, kıvamı tam yerinde klasik fırın sütlaç.",
+   "sure": 75,
+   "zorluk": "Orta",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 litre süt",
+      "1 çay bardağı pirinç",
+      "2 su bardağı su",
+      "1 su bardağı toz şeker",
+      "2 yemek kaşığı pirinç unu ya da nişasta",
+      "1 adet yumurta sarısı",
+      "1 paket vanilya"
+     ],
+     "yapilis": [
+      "Pirinci yıkayıp 2 su bardağı suda, suyunu iyice çekip yumuşayana kadar 15–20 dakika haşlayın.",
+      "Sütü ekleyin, orta ateşte arada karıştırarak 15 dakika kaynatın.",
+      "Pirinç ununu yarım çay bardağı soğuk sütle açıp karıştırarak tencereye ekleyin.",
+      "Şekeri ilave edip 10 dakika daha pişirin, ocağı kapatıp vanilyayı katın.",
+      "Bir kepçe sütlacı yumurta sarısıyla çırpın, ısıya dayanıklı kâselere paylaştırdığınız sütlacın üzerine gezdirin.",
+      "Kâseleri, yarısına kadar soğuk su dolu tepsiye dizin; 200 °C fırının üst rafında üzeri kızarana kadar 20–25 dakika tutun.",
+      "Oda sıcaklığına inince buzdolabında en az 3 saat dinlendirin."
+     ]
+    }
+   ],
+   "ipucu": "Şekeri pirinç yumuşadıktan sonra ekleyin; erken eklenirse pirinç sert kalır.",
+   "benzer": [
+    "kabak-tatlisi",
+    "gullac",
+    "irmik-helvasi",
+    "asure"
+   ]
+  },
+  {
+   "slug": "irmik-helvasi",
+   "ad": "İrmik helvası",
+   "tur": "Tatlı",
+   "ozet": "Tane tane dökülen, sütlü ve çam fıstıklı irmik helvası.",
+   "sure": 40,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 su bardağı irmik",
+      "125 g tereyağı",
+      "2 yemek kaşığı çam fıstığı",
+      "2 su bardağı süt",
+      "1 su bardağı su",
+      "1,5 su bardağı toz şeker"
+     ],
+     "yapilis": [
+      "Süt, su ve şekeri ayrı bir tencerede şeker eriyene kadar ısıtın.",
+      "Tereyağını geniş tencerede eritip çam fıstığını hafif pembeleşene kadar çevirin.",
+      "İrmiği ekleyin, kısık ateşte durmadan karıştırarak rengi dönene kadar 15–20 dakika kavurun.",
+      "Sıcak şerbeti sıçramaya dikkat ederek yavaşça dökün, bir kez karıştırıp kapağı kapatın.",
+      "Kısık ateşte suyunu çekene kadar 5–7 dakika pişirin.",
+      "Ocaktan alın, kapağın altına kâğıt havlu koyup 15 dakika demlendirin, karıştırarak servis edin."
+     ]
+    }
+   ],
+   "ipucu": "İrmiği acele etmeden kısık ateşte kavurun; lezzeti de rengi de bu adım belirler.",
+   "benzer": [
+    "un-helvasi",
+    "revani",
+    "firin-sutlac"
+   ]
+  },
+  {
+   "slug": "un-helvasi",
+   "ad": "Un helvası",
+   "tur": "Tatlı",
+   "ozet": "Üç temel malzemeyle yapılan, ağızda dağılan geleneksel un helvası.",
+   "sure": 40,
+   "zorluk": "Orta",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 su bardağı un",
+      "150 g tereyağı",
+      "2 yemek kaşığı sıvı yağ",
+      "1,5 su bardağı toz şeker",
+      "2 su bardağı su",
+      "1 yemek kaşığı çam fıstığı ya da ceviz"
+     ],
+     "yapilis": [
+      "Şeker ve suyu şeker eriyene kadar ısıtın, kenara alın.",
+      "Tereyağını ve sıvı yağı geniş tavada eritin, unu ekleyin.",
+      "Kısık ateşte sürekli karıştırarak kokusu çıkıp rengi fındık kabuğuna dönene kadar 20–25 dakika kavurun.",
+      "Son 5 dakikada fıstığı ekleyin.",
+      "Ilık şerbeti azar azar dökerek hızla karıştırın; helva tencereden ayrılınca ocağı kapatın.",
+      "Kapağı kapalı 10 dakika dinlendirin, kaşıkla şekil verip servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Unu yüksek ateşte kavurmayın; dışı yanar, içi çiğ kalır.",
+   "benzer": [
+    "irmik-helvasi",
+    "sekerpare",
+    "un-kurabiyesi"
+   ]
+  },
+  {
+   "slug": "revani",
+   "ad": "Revani",
+   "tur": "Tatlı",
+   "ozet": "Şerbetini tam çeken, yumuşacık irmikli revani.",
+   "sure": 60,
+   "zorluk": "Orta",
+   "kisi": 10,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "3 adet yumurta",
+      "1 su bardağı toz şeker",
+      "1 su bardağı yoğurt",
+      "Yarım su bardağı sıvı yağ",
+      "1 su bardağı irmik",
+      "1 su bardağı un",
+      "1 paket kabartma tozu",
+      "1 adet limonun rendelenmiş kabuğu",
+      "Şerbeti için 2,5 su bardağı şeker",
+      "Şerbeti için 3 su bardağı su",
+      "Şerbeti için 1 tatlı kaşığı limon suyu"
+     ],
+     "yapilis": [
+      "Şerbet için şekeri ve suyu kaynatın, 10 dakika sonra limon suyunu ekleyip 2 dakika daha kaynatın; soğumaya bırakın.",
+      "Yumurta ve şekeri köpürene kadar 5 dakika çırpın.",
+      "Yoğurt, yağ ve limon kabuğunu ekleyin; irmik, un ve kabartma tozunu ilave edip karıştırın.",
+      "Yağlanmış orta boy tepsiye dökün, 180 °C fırında üzeri kızarana kadar 30–35 dakika pişirin.",
+      "Fırından çıkınca 5 dakika bekletin, dilimleyin ve soğuk şerbeti kepçeyle gezdirin.",
+      "En az 2 saat dinlendirip hindistan cevizi ya da fıstıkla servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Tatlı sıcak, şerbet soğuk olsun; revani şerbeti böyle çeker, hamurlaşmaz.",
+   "benzer": [
+    "sekerpare",
+    "irmik-helvasi",
+    "islak-kek"
+   ]
+  },
+  {
+   "slug": "sekerpare",
+   "ad": "Şekerpare",
+   "tur": "Tatlı",
+   "ozet": "Ağızda dağılan, fındıklı bayram klasiği şekerpare.",
+   "sure": 60,
+   "zorluk": "Orta",
+   "kisi": 8,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "125 g oda sıcaklığında tereyağı",
+      "Yarım su bardağı pudra şekeri",
+      "1 adet yumurta (sarısı üzerine)",
+      "2 yemek kaşığı irmik",
+      "1 paket kabartma tozu",
+      "2–2,5 su bardağı un",
+      "Üzeri için bütün fındık",
+      "Şerbeti için 2 su bardağı şeker",
+      "Şerbeti için 2 su bardağı su",
+      "Şerbeti için 1 tatlı kaşığı limon suyu"
+     ],
+     "yapilis": [
+      "Şeker ve suyu 10 dakika kaynatın, limon suyunu ekleyip 2 dakika sonra ocaktan alın ve soğutun.",
+      "Tereyağı, pudra şekeri ve yumurta akını karıştırın; irmik ve kabartma tozunu ekleyin.",
+      "Unu azar azar katıp ele yapışmayan yumuşak bir hamur yoğurun.",
+      "Ceviz büyüklüğünde parçaları yuvarlayıp hafif bastırın, yağlı tepsiye aralıklı dizin.",
+      "Üzerlerine yumurta sarısı sürüp ortalarına birer fındık bastırın.",
+      "180 °C fırında 25–30 dakika, üzeri kızarana kadar pişirin.",
+      "Sıcak tatlının üzerine soğuk şerbeti dökün, en az 2 saat bekletin."
+     ]
+    }
+   ],
+   "ipucu": "Hamura unu bir anda eklemeyin; fazla un şekerpareyi sertleştirir.",
+   "benzer": [
+    "revani",
+    "un-kurabiyesi",
+    "irmik-helvasi"
+   ]
+  },
+  {
+   "slug": "kabak-tatlisi",
+   "ad": "Kabak tatlısı",
+   "tur": "Tatlı",
+   "ozet": "Bal kabağının kendi suyuyla piştiği, tahinli ve cevizli kış tatlısı.",
+   "sure": 60,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ks",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 kg ayıklanmış bal kabağı",
+      "1,5 su bardağı toz şeker",
+      "3 adet karanfil (isteğe bağlı)",
+      "Üzeri için dövülmüş ceviz",
+      "Üzeri için tahin ya da kaymak"
+     ],
+     "yapilis": [
+      "Kabağı kabuğundan ve çekirdeklerinden ayırıp iri dilimleyin.",
+      "Geniş tencereye dizin, aralarına şekeri serpin, kapağı kapalı en az 4 saat (tercihen bir gece) bekletin.",
+      "Karanfili ekleyip kabağın bıraktığı suyla, kapağı kapalı kısık ateşte 35–40 dakika pişirin.",
+      "Kabaklar yumuşayınca kapağı açın, şerbeti koyulaşana kadar 5–10 dakika daha pişirin.",
+      "Soğutup ceviz ve tahinle servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Su eklemeyin; şekerle bekleyen kabak ihtiyacı olan suyu kendisi bırakır.",
+   "benzer": [
+    "firin-sutlac",
+    "asure",
+    "gullac"
+   ]
+  },
+  {
+   "slug": "gullac",
+   "ad": "Güllaç",
+   "tur": "Tatlı",
+   "ozet": "Sütlü, cevizli ve hafif; Ramazan sofrasının vazgeçilmez tatlısı.",
+   "sure": 30,
+   "zorluk": "Kolay",
+   "kisi": 8,
+   "mevsim": "ki",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "10 yaprak güllaç",
+      "1,5 litre süt",
+      "2 su bardağı toz şeker",
+      "1 yemek kaşığı gül suyu (isteğe bağlı)",
+      "1,5 su bardağı dövülmüş ceviz",
+      "Üzeri için nar ve Antep fıstığı"
+     ],
+     "yapilis": [
+      "Sütü şekerle birlikte şeker eriyene kadar ısıtın; parmağınızı yakmayacak sıcaklığa insin, gül suyunu ekleyin.",
+      "İlk güllaç yaprağını parlak yüzü üste gelecek biçimde tepsiye koyun, üzerine bir kepçe süt gezdirin.",
+      "Aynı şekilde 5 yaprağı sütleyerek üst üste dizin.",
+      "Cevizi eşit yayın, kalan 5 yaprağı da sütleyerek kapatın.",
+      "Artan sütün tamamını üzerine dökün.",
+      "Buzdolabında en az 3 saat dinlendirin, nar ve fıstıkla süsleyip servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Süt kaynar dökülürse yapraklar hamurlaşır, soğuk dökülürse sert kalır; ılıktan biraz sıcak olmalı.",
+   "benzer": [
+    "ramazan-pidesi",
+    "firin-sutlac",
+    "kabak-tatlisi"
+   ]
+  },
+  {
+   "slug": "asure",
+   "ad": "Aşure",
+   "tur": "Tatlı",
+   "ozet": "Buğday, bakliyat ve kuru meyvelerle kaynayan bereket tatlısı.",
+   "sure": 120,
+   "zorluk": "Orta",
+   "kisi": 12,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 su bardağı aşurelik buğday",
+      "1 su bardağı haşlanmış nohut",
+      "1 su bardağı haşlanmış kuru fasulye",
+      "2,5 su bardağı toz şeker",
+      "Yarım su bardağı kuru üzüm",
+      "10 adet kuru kayısı",
+      "6 adet kuru incir",
+      "1 adet portakalın kabuğu",
+      "12 su bardağı su",
+      "Üzeri için ceviz, fındık, nar ve tarçın"
+     ],
+     "yapilis": [
+      "Buğdayı yıkayıp bir gece suda bekletin, süzün.",
+      "Buğdayı 12 su bardağı suyla kısık ateşte açılıp yumuşayana kadar 60–75 dakika pişirin.",
+      "Nohut ve fasulyeyi ekleyip 10 dakika kaynatın.",
+      "Doğranmış kayısı, üzüm ve ince doğranmış portakal kabuğunu ekleyip 10 dakika daha pişirin.",
+      "Şekeri katın, 10 dakika kaynatın; inciri en son ekleyip ocağı kapatın.",
+      "Kâselere paylaştırın, soğuyunca süsleyip servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Aşure soğudukça koyulaşır; ocaktan alırken biraz sulu bırakın.",
+   "benzer": [
+    "firin-sutlac",
+    "kabak-tatlisi",
+    "irmik-helvasi"
+   ]
+  },
+  {
+   "slug": "islak-kek",
+   "ad": "Islak kek",
+   "tur": "Tatlı",
+   "ozet": "Kakaolu sosuyla yumuşacık kalan, herkesin sevdiği ıslak kek.",
+   "sure": 50,
+   "zorluk": "Kolay",
+   "kisi": 10,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "3 adet yumurta",
+      "1,5 su bardağı toz şeker",
+      "1 su bardağı sıvı yağ",
+      "1,5 su bardağı süt",
+      "3 yemek kaşığı kakao",
+      "2 su bardağı un",
+      "1 paket kabartma tozu",
+      "1 paket vanilya"
+     ],
+     "yapilis": [
+      "Yumurta ve şekeri köpürene kadar çırpın; yağ, süt ve kakaoyu ekleyip karıştırın.",
+      "Bu karışımdan 1 su bardağı sosu ayırın.",
+      "Kalan karışıma un, kabartma tozu ve vanilyayı ekleyip pürüzsüz olana kadar karıştırın.",
+      "Yağlanmış kalıba döküp 175 °C fırında 30–35 dakika pişirin.",
+      "Ayırdığınız sosu ocakta karıştırarak bir taşım kaynatın.",
+      "Fırından çıkan keki 5 dakika bekletip dilimleyin, sosu üzerine gezdirin."
+     ]
+    }
+   ],
+   "ipucu": "Sosta çiğ yumurta bulunduğu için dökmeden önce mutlaka kaynatın.",
+   "benzer": [
+    "havuclu-kek",
+    "revani",
+    "un-kurabiyesi"
+   ]
+  },
+  {
+   "slug": "havuclu-kek",
+   "ad": "Havuçlu kek",
+   "tur": "Tatlı",
+   "ozet": "Tarçın ve cevizle zenginleşen, günlerce yumuşak kalan havuçlu kek.",
+   "sure": 60,
+   "zorluk": "Kolay",
+   "kisi": 10,
+   "mevsim": "ksi",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "3 adet yumurta",
+      "1 su bardağı toz şeker",
+      "Yarım su bardağı sıvı yağ",
+      "Yarım su bardağı süt",
+      "2 su bardağı rendelenmiş havuç",
+      "1 su bardağı iri dövülmüş ceviz",
+      "2 su bardağı un",
+      "1 paket kabartma tozu",
+      "2 çay kaşığı tarçın"
+     ],
+     "yapilis": [
+      "Havucu ince rendeleyin, suyunu hafifçe sıkın.",
+      "Yumurta ve şekeri 4–5 dakika köpürtün; yağ ve sütü ekleyin.",
+      "Un, kabartma tozu ve tarçını ekleyip kısa süre karıştırın.",
+      "Havuç ve cevizi spatulayla yedirin.",
+      "Yağlanıp unlanmış kalıba dökün, 175 °C fırında 40–45 dakika pişirin.",
+      "Kalıpta 15 dakika bekletip çıkarın."
+     ]
+    }
+   ],
+   "ipucu": "Havucun fazla suyunu sıkın; sulu havuç kekin ortasını hamur bırakır.",
+   "benzer": [
+    "islak-kek",
+    "un-kurabiyesi",
+    "peynirli-pogaca"
+   ]
+  },
+  {
+   "slug": "peynirli-pogaca",
+   "ad": "Peynirli poğaça",
+   "tur": "Hamur işi",
+   "ozet": "Pamuk gibi mayalı hamur, içinde bol peynir ve maydanoz.",
+   "sure": 90,
+   "zorluk": "Orta",
+   "kisi": 8,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 su bardağı ılık süt",
+      "1 su bardağı ılık su",
+      "1 su bardağı sıvı yağ",
+      "1 paket instant maya",
+      "2 yemek kaşığı toz şeker",
+      "1 tatlı kaşığı tuz",
+      "1 adet yumurta (sarısı üzerine)",
+      "6–6,5 su bardağı un",
+      "250 g beyaz peynir",
+      "Yarım demet maydanoz",
+      "Üzeri için çörek otu ve susam"
+     ],
+     "yapilis": [
+      "Süt, su, şeker ve mayayı karıştırıp 5 dakika bekletin.",
+      "Yağ, yumurta akı ve tuzu ekleyin; unu azar azar katıp yumuşak bir hamur yoğurun.",
+      "Üzerini örtüp ılık yerde 45 dakika mayalandırın.",
+      "Peyniri ezip kıyılmış maydanozla karıştırın.",
+      "Hamurdan mandalina büyüklüğünde parçalar alın, açıp harç koyun ve kapatın.",
+      "Tepsiye dizip 15 dakika daha dinlendirin, yumurta sarısı sürüp çörek otu serpin.",
+      "190 °C fırında 20–25 dakika, üzeri kızarana kadar pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Hamur ele hafif yapışacak kadar yumuşak kalsın; fazla un poğaçayı kurutur.",
+   "benzer": [
+    "pisi",
+    "sigara-boregi",
+    "patatesli-borek"
+   ]
+  },
+  {
+   "slug": "pisi",
+   "ad": "Pişi",
+   "tur": "Kahvaltı",
+   "ozet": "Pazar kahvaltısının içi boş, dışı çıtır mayalı hamur kızartması.",
+   "sure": 75,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1,5 su bardağı ılık su",
+      "Yarım su bardağı ılık süt",
+      "1 paket instant maya",
+      "1 yemek kaşığı toz şeker",
+      "1 tatlı kaşığı tuz",
+      "4,5–5 su bardağı un",
+      "Kızartmak için sıvı yağ"
+     ],
+     "yapilis": [
+      "Ilık su, süt, şeker ve mayayı karıştırıp 5 dakika bekletin.",
+      "Un ve tuzu ekleyip yumuşak bir hamur yoğurun.",
+      "Üzerini örtüp 45 dakika mayalandırın.",
+      "Unlu tezgâhta yarım santim kalınlığında açıp kare ya da yuvarlak kesin.",
+      "Kızgın yağda, orta ateşte iki yüzünü de altın rengi olana kadar 1–2'şer dakika kızartın.",
+      "Kâğıt havluya alıp sıcak servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Yağ yeterince kızgın değilse pişi yağ çeker; küçük bir hamur parçasıyla deneyin, hemen yüzeye çıkmalı.",
+   "benzer": [
+    "peynirli-pogaca",
+    "kuymak",
+    "menemen"
+   ]
+  },
+  {
+   "slug": "sigara-boregi",
+   "ad": "Sigara böreği",
+   "tur": "Hamur işi",
+   "ozet": "İnce yufkaya sarılan peynirli, çıtır çıtır sigara böreği.",
+   "sure": 35,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "3 adet yufka",
+      "300 g beyaz peynir",
+      "Yarım demet maydanoz",
+      "1 adet yumurta akı ya da yarım çay bardağı su",
+      "Kızartmak için sıvı yağ"
+     ],
+     "yapilis": [
+      "Peyniri çatalla ezip kıyılmış maydanozla karıştırın.",
+      "Yufkaları üst üste koyup 8'er üçgene kesin.",
+      "Her üçgenin geniş kenarına bir tatlı kaşığı harç koyun, yanlarını içe katlayıp sıkıca sarın.",
+      "Uçlarını yumurta akı ya da suyla yapıştırın.",
+      "Orta kızgınlıktaki yağda çevirerek 3–4 dakika kızartın.",
+      "Kâğıt havluya alıp sıcak servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Çok sulu peynir böreği patlatır; peyniri önceden süzün.",
+   "benzer": [
+    "patatesli-borek",
+    "pirasali-borek",
+    "peynirli-pogaca"
+   ]
+  },
+  {
+   "slug": "patatesli-borek",
+   "ad": "Tepside patatesli börek",
+   "tur": "Hamur işi",
+   "ozet": "Baharatlı patates harcıyla kat kat, altı üstü çıtır tepsi böreği.",
+   "sure": 65,
+   "zorluk": "Orta",
+   "kisi": 8,
+   "mevsim": "ksi",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "5 adet yufka",
+      "5 adet orta boy patates",
+      "1 adet soğan",
+      "3 yemek kaşığı sıvı yağ",
+      "1 tatlı kaşığı pul biber",
+      "Tuz, karabiber",
+      "Sosu için 1 su bardağı süt",
+      "Sosu için yarım su bardağı sıvı yağ",
+      "Sosu için 2 adet yumurta",
+      "Üzeri için susam ve çörek otu"
+     ],
+     "yapilis": [
+      "Patatesleri haşlayıp ezin; soğanı yağda kavurup baharatlarla patatese ekleyin.",
+      "Süt, yağ ve yumurtaları çırpın; üzerine sürmek için yarım çay bardağı ayırın.",
+      "Yağlı tepsiye kenarları taşacak biçimde bir yufka serin, sos gezdirin.",
+      "İki yufkayı parçalayıp soslayarak dizin, patatesli harcı yayın.",
+      "Kalan bir yufkayı da parçalayıp soslayın, son yufkayla üzerini kapatıp taşan kenarları içe katlayın.",
+      "Dilimleyin, ayırdığınız sosu sürüp susam serpin.",
+      "190 °C fırında 35–40 dakika, altı üstü kızarana kadar pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Fırına vermeden önce 15 dakika bekletin; yufka sosu çeker, börek kurumaz.",
+   "benzer": [
+    "pirasali-borek",
+    "sigara-boregi",
+    "peynirli-pogaca"
+   ]
+  },
+  {
+   "slug": "pirasali-borek",
+   "ad": "Pırasalı börek",
+   "tur": "Hamur işi",
+   "ozet": "Kavrulmuş pırasa ve peynirle, kışın en sevilen tepsi böreği.",
+   "sure": 65,
+   "zorluk": "Orta",
+   "kisi": 8,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "5 adet yufka",
+      "4 dal pırasa",
+      "200 g beyaz peynir ya da lor",
+      "3 yemek kaşığı zeytinyağı",
+      "Tuz, karabiber, pul biber",
+      "Sosu için 1 su bardağı yoğurt",
+      "Sosu için yarım su bardağı sıvı yağ",
+      "Sosu için 1 adet yumurta",
+      "Sosu için yarım su bardağı su",
+      "Üzeri için susam"
+     ],
+     "yapilis": [
+      "Pırasaları ince doğrayıp yıkayın, süzün.",
+      "Zeytinyağında suyunu çekene kadar 10–12 dakika kavurun, baharatları ekleyip soğutun ve peyniri katın.",
+      "Yoğurt, yağ, yumurta ve suyu çırpın.",
+      "Yağlı tepsiye bir yufka serip soslayın, iki yufkayı parçalayarak soslu biçimde dizin.",
+      "Pırasalı harcı yayın, kalan yufkaları aynı şekilde soslayarak kapatın.",
+      "Dilimleyip kalan sosu ve susamı ekleyin; 190 °C fırında 35–40 dakika pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Pırasanın suyunu iyice çektirin, yoksa böreğin altı hamur kalır.",
+   "benzer": [
+    "patatesli-borek",
+    "sigara-boregi",
+    "zeytinyagli-pirasa",
+    "pirasa-musakka"
+   ]
+  },
+  {
+   "slug": "kuymak",
+   "ad": "Kuymak (mıhlama)",
+   "tur": "Kahvaltı",
+   "ozet": "Karadeniz sofrasının uzayan peynirli, tereyağlı mısır unu klasiği.",
+   "sure": 20,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "3 yemek kaşığı tereyağı",
+      "3 yemek kaşığı mısır unu",
+      "1,5 su bardağı su",
+      "200 g eriyen peynir (kolot, trabzon ya da tel peyniri)",
+      "Bir tutam tuz"
+     ],
+     "yapilis": [
+      "Tereyağını tavada eritin, mısır ununu ekleyip kısık ateşte 3–4 dakika kavurun.",
+      "Suyu azar azar ekleyip topaklanmaması için sürekli karıştırın, 3 dakika pişirin.",
+      "Rendelenmiş ya da küçük doğranmış peyniri ekleyin.",
+      "Karıştırmadan, kısık ateşte peynir eriyip yağı üste çıkana kadar 5 dakika bekleyin.",
+      "Bir kez alt üst edip sıcakken servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Peyniri ekledikten sonra fazla karıştırmayın; yağının üste çıkması bu sayede olur.",
+   "benzer": [
+    "menemen",
+    "cilbir",
+    "pisi"
+   ]
+  },
+  {
+   "slug": "kisir",
+   "ad": "Kısır",
+   "tur": "Salata ve meze",
+   "ozet": "Nar ekşili, bol yeşillikli, tane tane çay saati kısırı.",
+   "sure": 30,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 su bardağı köftelik ince bulgur",
+      "2 su bardağı sıcak su",
+      "1 yemek kaşığı domates salçası",
+      "1 yemek kaşığı biber salçası",
+      "Yarım su bardağı zeytinyağı",
+      "1 adet kuru soğan",
+      "4 dal taze soğan",
+      "1 demet maydanoz",
+      "5 yaprak marul",
+      "1 adet limonun suyu",
+      "3 yemek kaşığı nar ekşisi",
+      "Tuz, pul biber, kimyon"
+     ],
+     "yapilis": [
+      "Bulgurun üzerine sıcak suyu dökün, kapağını kapatıp 15 dakika şişirin.",
+      "Kuru soğanı zeytinyağında kavurun, salçaları ekleyip 2 dakika çevirin.",
+      "Salçalı karışımı bulgura ekleyip ılıyınca elle yoğurarak yedirin.",
+      "Limon suyu, nar ekşisi ve baharatları ekleyin.",
+      "İnce doğranmış yeşillikleri servisten hemen önce karıştırın."
+     ]
+    }
+   ],
+   "ipucu": "Yeşillikleri bulgur soğuduktan sonra ekleyin; sıcakken eklenirse rengi solar.",
+   "benzer": [
+    "mercimek-koftesi",
+    "patates-salatasi",
+    "haydari"
+   ]
+  },
+  {
+   "slug": "patates-salatasi",
+   "ad": "Patates salatası",
+   "tur": "Salata ve meze",
+   "ozet": "Taze soğan, maydanoz ve limonla hafif, pratik patates salatası.",
+   "sure": 40,
+   "zorluk": "Kolay",
+   "kisi": 5,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "5 adet orta boy patates",
+      "4 dal taze soğan",
+      "Yarım demet maydanoz",
+      "Yarım demet dereotu",
+      "4 yemek kaşığı zeytinyağı",
+      "1 adet limonun suyu",
+      "1 tatlı kaşığı pul biber",
+      "Tuz, karabiber, sumak"
+     ],
+     "yapilis": [
+      "Patatesleri kabuğuyla, bıçak rahat girene kadar 20–25 dakika haşlayın.",
+      "Ilıkken soyup küp doğrayın.",
+      "Zeytinyağı, limon suyu ve baharatları karıştırıp ılık patateslerin üzerine dökün.",
+      "Doğranmış yeşillikleri ekleyip ezmeden karıştırın.",
+      "15 dakika dinlendirip servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Sosu patates ılıkken dökün; soğuk patates sosu çekmez.",
+   "benzer": [
+    "kisir",
+    "haydari",
+    "borulce-salatasi"
+   ]
+  },
+  {
+   "slug": "haydari",
+   "ad": "Haydari",
+   "tur": "Salata ve meze",
+   "ozet": "Süzme yoğurt, sarımsak ve nanenin en serin buluşması.",
+   "sure": 10,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "2 su bardağı süzme yoğurt",
+      "50 g beyaz peynir",
+      "1 diş sarımsak",
+      "2 yemek kaşığı zeytinyağı",
+      "1 tatlı kaşığı kuru nane",
+      "4 dal dereotu",
+      "Tuz"
+     ],
+     "yapilis": [
+      "Peyniri çatalla ince ezin.",
+      "Süzme yoğurdu, ezilmiş sarımsağı ve peyniri pürüzsüz olana kadar karıştırın.",
+      "Zeytinyağını hafifçe ısıtıp ocaktan alın, naneyi ekleyin ve soğutun.",
+      "Naneli yağı ve kıyılmış dereotunu yoğurda katın.",
+      "Tuzunu ayarlayıp buzdolabında 30 dakika dinlendirin."
+     ]
+    }
+   ],
+   "ipucu": "Peynir tuzlu olduğu için tuzu en son, tadına bakarak ekleyin.",
+   "benzer": [
+    "kisir",
+    "patates-salatasi",
+    "saksuka"
+   ]
+  },
+  {
+   "slug": "hamsi-pilaki",
+   "ad": "Hamsi pilaki",
+   "tur": "Balık",
+   "ozet": "Sebzelerin üzerinde kısık ateşte pişen zeytinyağlı hamsi.",
+   "sure": 40,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "k",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "750 g ayıklanmış hamsi",
+      "1 adet soğan",
+      "1 adet havuç",
+      "1 adet patates",
+      "2 adet domates",
+      "3 diş sarımsak",
+      "Yarım demet maydanoz",
+      "5 yemek kaşığı zeytinyağı",
+      "1 adet limon",
+      "1 çay bardağı sıcak su",
+      "Tuz, karabiber"
+     ],
+     "yapilis": [
+      "Hamsileri yıkayıp süzün.",
+      "Zeytinyağında soğan ve sarımsağı çevirin; ince doğranmış havuç ve patatesi ekleyip 5 dakika kavurun.",
+      "Doğranmış domatesi, tuzu ve sıcak suyu ekleyip sebzeler yumuşayana kadar 12–15 dakika pişirin.",
+      "Hamsileri sebzelerin üzerine dizin, limon dilimlerini yerleştirin.",
+      "Kapağı kapalı, kısık ateşte karıştırmadan 8–10 dakika pişirin.",
+      "Maydanoz serpip ılık servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Hamsiyi ekledikten sonra karıştırmayın, tencereyi hafifçe sallayın; balık dağılmaz.",
+   "benzer": [
+    "hamsi-tava-ve-roka-salatasi",
+    "hamsili-pilav",
+    "palamut-bugulama"
+   ]
+  },
+  {
+   "slug": "mercimek-corbasi",
+   "ad": "Süzme mercimek çorbası",
+   "tur": "Çorba",
+   "ozet": "Lokanta usulü, pürüzsüz ve kıvamlı kırmızı mercimek çorbası.",
+   "sure": 40,
+   "zorluk": "Kolay",
+   "kisi": 6,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1,5 su bardağı kırmızı mercimek",
+      "1 adet soğan",
+      "1 adet havuç",
+      "1 adet küçük patates",
+      "1 yemek kaşığı un",
+      "2 yemek kaşığı tereyağı",
+      "7 su bardağı sıcak su",
+      "1 tatlı kaşığı kimyon",
+      "Tuz",
+      "Üzeri için tereyağı ve kırmızı toz biber"
+     ],
+     "yapilis": [
+      "Mercimeği suyu berraklaşana kadar yıkayın.",
+      "Tereyağında doğranmış soğanı kavurun, unu ekleyip 1 dakika çevirin.",
+      "Havuç, patates, mercimek ve sıcak suyu ekleyin.",
+      "Kapağı aralık, orta ateşte 20–25 dakika, sebzeler yumuşayana kadar pişirin.",
+      "Kimyon ve tuzu ekleyip blenderdan geçirin, 3 dakika daha kaynatın.",
+      "Kızdırılmış biberli tereyağı ve limonla servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Koyu gelirse sıcak suyla açın; soğuk su çorbanın tadını düşürür.",
+   "benzer": [
+    "ezogelin-corbasi-ve-peynirli-borek",
+    "yesil-mercimek-yemegi",
+    "bulgurlu-yesil-mercimek-corbasi"
+   ]
+  },
+  {
+   "slug": "domates-soslu-makarna",
+   "ad": "Domates soslu makarna",
+   "tur": "Makarna",
+   "ozet": "Sarımsaklı domates sosuyla 25 dakikada hazır, çocukların favorisi.",
+   "sure": 25,
+   "zorluk": "Kolay",
+   "kisi": 4,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "1 paket (500 g) makarna",
+      "4 adet domates (rendelenmiş) ya da 2 su bardağı domates püresi",
+      "1 yemek kaşığı domates salçası",
+      "3 diş sarımsak",
+      "4 yemek kaşığı zeytinyağı",
+      "1 tatlı kaşığı kuru kekik ya da fesleğen",
+      "Tuz, karabiber",
+      "Üzeri için rendelenmiş kaşar"
+     ],
+     "yapilis": [
+      "Makarnayı bol tuzlu kaynar suda paketteki süreden 1 dakika eksik haşlayın; suyundan 1 çay bardağı ayırıp süzün.",
+      "Zeytinyağında ezilmiş sarımsağı 30 saniye çevirin, salçayı ekleyin.",
+      "Domatesi ve baharatları ekleyip orta ateşte 10–12 dakika koyulaştırın.",
+      "Makarnayı ve ayırdığınız suyu sosa ekleyin, 1–2 dakika birlikte çevirin.",
+      "Kaşarla sıcak servis edin."
+     ]
+    }
+   ],
+   "ipucu": "Makarnanın haşlama suyu nişastalıdır; bir çay bardağı eklemek sosun makarnaya tutunmasını sağlar.",
+   "benzer": [
+    "tavuklu-spagetti",
+    "tavuklu-sebzeli-makarna",
+    "firinda-makarna"
+   ]
+  },
+  {
+   "slug": "ramazan-pidesi",
+   "ad": "Ramazan pidesi",
+   "tur": "Hamur işi",
+   "ozet": "Evde, fırından yeni çıkmış gibi susamlı ve çörek otlu iftar pidesi.",
+   "sure": 120,
+   "zorluk": "Orta",
+   "kisi": 6,
+   "mevsim": "ki",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "4 su bardağı un",
+      "1,5 su bardağı ılık su",
+      "Yarım su bardağı ılık süt",
+      "1 paket instant maya",
+      "1 yemek kaşığı toz şeker",
+      "1,5 tatlı kaşığı tuz",
+      "2 yemek kaşığı sıvı yağ",
+      "Üzeri için 1 yumurta sarısı ve 1 yemek kaşığı yoğurt",
+      "Üzeri için susam ve çörek otu"
+     ],
+     "yapilis": [
+      "Su, süt, şeker ve mayayı karıştırıp 5 dakika bekletin.",
+      "Un, tuz ve yağı ekleyip 10 dakika yoğurun; hamur yumuşak ve hafif yapışkan olmalı.",
+      "Üzerini örtüp 60 dakika mayalandırın.",
+      "Hamuru ikiye bölün, pişirme kâğıdı serili tepside elle yuvarlak açın, 15 dakika dinlendirin.",
+      "Yumurta sarısı ve yoğurdu karıştırıp sürün, parmak uçlarınızla baklava deseni bastırın.",
+      "Susam ve çörek otu serpip 220 °C fırında 15–18 dakika pişirin."
+     ]
+    }
+   ],
+   "ipucu": "Fırının tabanına bir kap sıcak su koyun; buhar pidenin içini yumuşak tutar.",
+   "benzer": [
+    "gullac",
+    "peynirli-pogaca",
+    "mercimek-corbasi"
+   ]
+  },
+  {
+   "slug": "un-kurabiyesi",
+   "ad": "Un kurabiyesi",
+   "tur": "Tatlı",
+   "ozet": "Pudra şekerine bulanan, ağızda dağılan bembeyaz kurabiye.",
+   "sure": 40,
+   "zorluk": "Kolay",
+   "kisi": 8,
+   "mevsim": "ksiy",
+   "kisimlar": [
+    {
+     "malzeme": [
+      "250 g oda sıcaklığında tereyağı ya da margarin",
+      "1 su bardağı pudra şekeri",
+      "Yarım su bardağı sıvı yağ",
+      "3 yemek kaşığı nişasta",
+      "1 paket vanilya",
+      "4–4,5 su bardağı un",
+      "Üzeri için pudra şekeri"
+     ],
+     "yapilis": [
+      "Yumuşak tereyağını pudra şekeriyle 5 dakika, rengi açılana kadar çırpın.",
+      "Sıvı yağ, nişasta ve vanilyayı ekleyin.",
+      "Unu azar azar katıp ele yapışmayan yumuşak bir hamur yapın.",
+      "Rulo yapıp verev kesin ya da ceviz büyüklüğünde yuvarlayın.",
+      "160 °C fırında, rengi dönmeden 18–20 dakika pişirin.",
+      "Tamamen soğuyunca bol pudra şekeri serpin."
+     ]
+    }
+   ],
+   "ipucu": "Kurabiyeler fırından çıkınca yumuşaktır; tepside soğumadan ellemeyin, dağılır.",
+   "benzer": [
+    "sekerpare",
+    "havuclu-kek",
+    "un-helvasi"
+   ]
   }
  ]
 }

@@ -1,0 +1,74 @@
+/* Bütün sayfaların ortak görünüm katmanı: şablonların kendi stilinden sonra yüklenir.
+   Arama penceresi, telefonda alt menü, "bunlara da bak" kartları ve tarif sayfası düzeni burada. */
+@view-transition{navigation:auto}
+:root{color-scheme:light dark}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 420px at 85% -120px,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg);background-repeat:no-repeat;min-height:100vh}
+.card,.ph{border-radius:20px;box-shadow:0 1px 2px rgba(10,20,40,.04),0 10px 28px -18px rgba(10,20,40,.28)}
+.brand i{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--accent),#B25CFF)}
+.menu a{transition:background .15s,border-color .15s,transform .15s}
+.menu a[aria-current]{background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#B25CFF));border-color:transparent;color:#fff}
+.gk a,.tarif,.ilce a,.more{transition:transform .16s ease,box-shadow .16s ease,outline-color .16s}
+@media (hover:hover){.gk a:hover,.tarif:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(10,20,40,.5)}.gk a img,.tarif img{transition:transform .35s ease}.gk a:hover img{transform:scale(1.05)}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Arama düğmesi (menünün üstünde) */
+.araclik{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:500 16px 'Hanken Grotesk',system-ui,sans-serif;cursor:text;text-align:left}
+.araclik:hover{border-color:var(--accent)}
+.araclik svg,.altmenu svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Arama penceresi */
+.arapen{border:0;padding:0;margin:8vh auto auto;width:min(640px,calc(100vw - 24px));max-height:80vh;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.arapen::backdrop{background:rgba(6,12,22,.6);backdrop-filter:blur(4px)}
+.arapen form{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.arapen input{flex:1;min-width:0;min-height:46px;border:0;background:none;color:inherit;font:500 18px 'Hanken Grotesk',system-ui,sans-serif;outline:0}
+.arapen form button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.arason{max-height:calc(80vh - 74px);overflow:auto;padding:8px}
+.arason b.g{display:block;padding:10px 12px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.arason a{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.arason a small{color:var(--mute);font-weight:500;white-space:nowrap}
+.arason a:hover,.arason a.sec{background:var(--chip)}
+.arason p{padding:10px 12px;margin:0;color:var(--mute)}
+
+/* Telefonda alt menü */
+.altmenu{display:none}
+@media (max-width:759px){
+  .altmenu{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .altmenu a,.altmenu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border:0;background:none;border-radius:12px;color:var(--mute);font:600 11.5px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+  .altmenu [aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  body{padding-bottom:74px}
+}
+
+/* Bunlara da bak */
+.gk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gk a{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none}
+.gk img{width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;display:block}
+.gk b{padding:9px 12px 11px;font-weight:600;font-size:14.5px;line-height:1.25;position:relative;background:var(--chip)}
+@media (max-width:640px){.gk{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* Tarif sayfası */
+.ikili{display:grid;grid-template-columns:minmax(220px,2fr) 3fr;gap:28px;align-items:start}
+.ikili .mlz{position:sticky;top:16px}
+@media (max-width:700px){.ikili{grid-template-columns:1fr;gap:8px}.ikili .mlz{position:static}}
+.trf .mlz ul{list-style:none;padding:0;margin:8px 0 0}
+.trf .mlz li{margin:0;border-top:1px solid var(--soft)}
+.trf .mlz li:first-child{border-top:0}
+.trf .mlz label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.trf .mlz input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.trf .mlz input:checked+span{color:var(--mute);text-decoration:line-through}
+.trf .adm ol{list-style:none;counter-reset:a;padding:0;margin:12px 0 0;display:grid;gap:16px}
+.trf .adm li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;margin:0;line-height:1.6;font-size:17px}
+.trf .adm li::before{content:counter(a);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#B25CFF))}
+.mutfak{display:flex;flex-wrap:wrap;gap:10px}
+.mutfak button,.mutfak a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+.mutfak [aria-pressed=true]{background:var(--okBg);color:var(--ok);border-color:transparent}
+.mutfak [hidden]{display:none}
+.siradaki{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;color:inherit;text-decoration:none}
+.siradaki img,.siradaki svg{width:150px;height:112px;object-fit:cover;border-radius:14px}
+.siradaki b{display:block;font-size:22px;line-height:1.2}.siradaki small{color:var(--mute)}
+@media (max-width:480px){.siradaki{grid-template-columns:110px 1fr;gap:14px}.siradaki img,.siradaki svg{width:110px;height:84px}.siradaki b{font-size:19px}}
+
+/* Tarif listesi */
+.tsuz{display:flex;gap:10px;flex-wrap:wrap}
+.tsuz input{flex:1 1 220px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px 'Hanken Grotesk',sans-serif}
+.tsuz button{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(120deg,var(--accent),#B25CFF);color:#fff;font:700 15px 'Hanken Grotesk',sans-serif;cursor:pointer}

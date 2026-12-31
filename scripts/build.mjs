@@ -3,6 +3,7 @@
 // - Yalnızca eczane verisi olan ilçeler (data/eczane.json ya da data/manual.json) için /nobetci-eczane/{il}/{ilce}.html üretilir.
 // - nobetci-eczane/ klasörü her seferinde baştan üretilir (verisi kaldırılan ilçenin sayfası da kalkar).
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { SITE_URL } from './config.mjs';
 import { ODA_SAYFASI } from './sources/eczane-oda.mjs';
 
@@ -58,6 +59,19 @@ const ogEtiket = (yol, gorsel) => { const f = ogYol(yol, gorsel), [w, h] = f && 
 // Üst menü: açık olan bölüm işaretlenir (bağlantı listesi index.html'dekiyle aynıdır)
 const MENU = [['nobetci-eczane','Nöbetçi eczane'], ['doviz-altin','Döviz ve altın'], ['hava-durumu','Hava durumu'], ['namaz-vakitleri','Namaz vakitleri'], ['akaryakit','Akaryakıt'], ['yemek-tarifleri','Yemek tarifleri'], ['kac-gun-kaldi','Kaç gün kaldı?'], ['2027-takvimi','2027 takvimi'], ['cuma-mesajlari','Mesajlar']];
 const menu = yol => { const b = yol.split('/')[0], s = /-kac-gun-kaldi$/.test(b) ? 'kac-gun-kaldi' : /-mesajlari$/.test(b) ? 'cuma-mesajlari' : b; return `<nav class="menu" aria-label="Bölümler">${MENU.map(([x, a]) => `<a href="/${x}/"${x === s ? ' aria-current="true"' : ''}>${a}</a>`).join('')}</nav><script>(function () { const m = document.querySelector('.menu'), a = m.querySelector('[aria-current]'); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - 16; })();</script>`; };
+// Ortak görünüm dosyalarının sürümü: içerik değişince adres de değişir, tarayıcı eskisini kullanmaz
+const SURUM = createHash('sha1').update(fs.readFileSync(P('gorsel/site.css'))).update(fs.readFileSync(P('gorsel/site.js'))).digest('hex').slice(0, 8);
+// "Bunlara da bak": her sayfanın sonunda başka bölümlerden görselli kartlar. Seçim sayfa adresine bağlıdır, günden güne değişmez.
+const DAHA = [['nobetci-eczane', 'Nöbetçi eczaneler', 'eczane'], ['doviz-altin', 'Dolar ve altın bugün', 'doviz'], ['hava-durumu', 'Hava durumu', 'hava'], ['namaz-vakitleri', 'Namaz vakitleri', 'namaz'], ['akaryakit', 'Akaryakıt fiyatları', 'akaryakit'], ['cuma-mesajlari', 'Resimli cuma mesajları', 'cuma-mesajlari'], ['kandil-mesajlari', 'Kandil mesajları', 'kandil-mesajlari'], ['ramazana-kac-gun-kaldi', 'Ramazana kaç gün kaldı?', 'kacgun'], ['2027-takvimi', '2027 takvimi (PDF)', 'takvim'], ['ramazan-imsakiyesi', 'Ramazan imsakiyesi', 'imsakiye'], ['resmi-tatiller', 'Resmî tatiller', 'tatil']];
+const DAHA_TARIF = (() => { const f = readJSON('data/tarif-foto.json', {}); return (readJSON('data/tarifler.json', { tarifler: [] }).tarifler || []).filter(t => f[t.slug]?.kucuk).map(t => [t.slug, t.ad, f[t.slug].kucuk]); })();
+const daha = yol => {
+  const b = yol.split('/')[0], n = createHash('sha1').update(yol).digest().readUInt32BE(0), l = DAHA.filter(x => x[0] !== b), tarif = b !== 'yemek-tarifleri';
+  const sec = Array.from({ length: tarif ? 4 : 6 }, (_, i) => l[(n + i * 3) % l.length]).filter((x, i, a) => a.indexOf(x) === i);
+  const kart = (u, ad, g) => `<a href="/${u}/"><img src="/${g}" alt="" width="480" height="252" loading="lazy"><b>${esc(ad)}</b></a>`;
+  const tr = tarif && DAHA_TARIF.length ? [0, 1].map(i => DAHA_TARIF[(n + i * 41) % DAHA_TARIF.length]) : [];
+  return `<section class="card"><h2 class="lbl" style="margin:0">Bunlara da bak</h2><div class="gk">${sec.map(([u, ad, g]) => kart(u, ad, `gorsel/kucuk/${g}.jpg`)).join('')}${tr.map(([s, ad, g]) => kart('yemek-tarifleri/' + s, ad + ' tarifi', g)).join('')}</div></section>`;
+};
+const ortak = (html, yol) => html.replaceAll('{{SURUM}}', SURUM).replace('{{DAHA}}', () => daha(yol));
 const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', noindex = false, gorsel }) => {
   const html = sablonSayfa
     .replaceAll('{{BASLIK}}', esc(baslik)).replaceAll('{{ACIKLAMA}}', esc(aciklama))
@@ -65,7 +79,7 @@ const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', n
     .replace('{{JSONLD}}', () => (noindex ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" content="max-image-preview:large">\n') + ld).replace('{{OGRESIM}}', () => ogEtiket(yol, gorsel))
     .replace('{{MENU}}', () => menu(yol)).replace('{{CRUMB}}', () => crumb).replace('{{GOVDE}}', () => govde).replace('{{SCRIPT}}', () => script);
   fs.mkdirSync(new URL('.', P(yol)), { recursive: true });
-  fs.writeFileSync(P(yol), html);
+  fs.writeFileSync(P(yol), ortak(html, yol));
 };
 
 // Türkçe ekler: Ankara'da / İzmir'de / Muş'ta ; Ankara'nın / İzmir'in / Muş'un
@@ -188,7 +202,7 @@ const uyari = [];
         .replace('{{LISTE}}', () => kart)
         .replace('{{DIGER}}', () => digerHtml);
       fs.mkdirSync(P(`nobetci-eczane/${il.slug}/`), { recursive: true });
-      fs.writeFileSync(P(yol), html);
+      fs.writeFileSync(P(yol), ortak(html, yol));
       sayfalar.push({ yol, tarih });
     }
     ilOzet[ilSlug] = { tarih, kaynak, kaynakHtml, ilceler };
@@ -589,7 +603,7 @@ ${paylas('Bugünün döviz ve altın fiyatları:', `${SITE_URL}/doviz-altin/`)}
 const trSayfalari = [];
 {
   const MEVSIM = { k: 'Kış', i: 'İlkbahar', y: 'Yaz', s: 'Sonbahar' };
-  const mevsimYazi = m => [...String(m || '')].map(c => MEVSIM[c]).filter(Boolean).join(', ');
+  const mevsimYazi = m => String(m || '').length === 4 ? 'Her mevsim' : [...String(m || '')].map(c => MEVSIM[c]).filter(Boolean).join(', ');
   const tarifler = (readJSON('data/tarifler.json', { tarifler: [] }).tarifler || [])
     .filter(t => isObj(t) && /^[a-z0-9-]+$/.test(str(t.slug)) && str(t.ad) && Array.isArray(t.kisimlar) && t.kisimlar.length);
   const ay = +today.slice(5, 7), ses = ay === 12 || ay <= 2 ? 'k' : ay <= 5 ? 'i' : ay <= 8 ? 'y' : 's';
@@ -597,7 +611,7 @@ const trSayfalari = [];
   const KUCUK = Object.fromEntries(Object.entries(fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {}).filter(([, f]) => f.kucuk && fs.existsSync(P(f.kucuk))).map(([s, f]) => [s, f.kucuk]));
   // Fotoğrafı olmayan tarifin kartında sade tabak çizimi durur
   const TABAK = '<svg class="tabak" viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36"/><circle cx="80" cy="60" r="24"/><path d="M26 30v16a6 6 0 0 0 12 0V30M32 30v60M132 90V30c-8 4-11 14-11 26h11"/></svg>';
-  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/">${KUCUK[t.slug] ? `<img src="/${KUCUK[t.slug]}" alt="" width="400" height="300" loading="lazy">` : TABAK}<b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
+  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/" data-m="${esc(t.kisimlar.flatMap(k => k.malzeme || []).map(m => str(m).replace(/[\d.,–]+|\([^)]*\)|\b(su|çay|yemek|tatlı|kaşığı|bardağı|adet|paket|orta|boy|için|üzeri|sosu|yarım|demet|dal|diş)\b/gi, " ").replace(/ +/g, " ").trim()).join(" "))}">${KUCUK[t.slug] ? `<img src="/${KUCUK[t.slug]}" alt="" width="400" height="300" loading="lazy">` : TABAK}<b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
   const STIL = `<style>.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags span{background:var(--chip,#EEF1F6);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .trf h3{font-size:17px;margin:14px 0 4px}.trf ul,.trf ol{margin:6px 0 0;padding-left:22px;line-height:1.6}.trf li{margin:4px 0}.trf ol li::marker{font-weight:700}
 .ipucu{background:var(--chip,#EEF1F6);border-radius:12px;padding:12px 14px;margin:0}
@@ -605,6 +619,21 @@ const trSayfalari = [];
 .tarif{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#DDE2EA);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
 .tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.tabak{width:calc(100% + 24px);margin:-10px -12px 6px;aspect-ratio:4/3;background:var(--chip,#EEF1F6);border-radius:11px 11px 0 0;fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 .tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
+  // Türler: yeni tariflerde "tur" alanı yazar, eskilerde addan bulunur. Her türün kendi liste sayfası vardır.
+  const TURLER = [
+    ['corba-tarifleri', 'Çorba', 'Çorba tarifleri', /corba/, 'Mercimekten tarhanaya, kışın içinizi ısıtacak ev çorbaları. Hepsi kolay bulunan malzemelerle, adım adım.'],
+    ['balik-tarifleri', 'Balık', 'Balık tarifleri', /levrek|hamsi|palamut|istavrit/, 'Tava, buğulama, pilaki ve fırın: mevsiminde balığı kurutmadan pişirmenin yolları.'],
+    ['makarna-pilav-tarifleri', 'Makarna', 'Makarna ve pilav tarifleri', /makarna|spagetti|manti|pilav/, 'Çabuk hazırlanan makarnalar, tane tane pilavlar ve tek tabakta doyuran öğünler.'],
+    ['kahvaltilik-tarifler', 'Kahvaltı', 'Kahvaltılık tarifler', /menemen|cilbir|tost/, 'Hafta sonu sofrası için sıcak kahvaltılıklar: yumurtalılar, peynirliler ve hamur kızartmaları.'],
+    ['salata-ve-meze-tarifleri', 'Salata ve meze', 'Salata ve meze tarifleri', /salata|mercimek-koftesi|fellah|saksuka|patlican-begendi/, 'Çay saatine, misafire ve yemeğin yanına: pratik salatalar, yoğurtlu mezeler ve soğuk tabaklar.'],
+    ['et-ve-tavuk-yemekleri', 'Et ve tavuk', 'Et ve tavuk yemekleri', /tavuk|kofte|kuzu|tas-kebabi|ali-nazik|hunkar/, 'Köfte, güveç, kapama ve kebap: etin yumuşak kalması için süreler ve püf noktalarıyla.'],
+    ['sebze-yemekleri', 'Sebze', 'Sebze ve zeytinyağlı yemekleri', /./, 'Etli, kıymalı ve zeytinyağlı sebze yemekleri; her mevsimin tezgâhına göre.'],
+    ['tatli-tarifleri', 'Tatlı', 'Tatlı tarifleri', null, 'Sütlü tatlılardan helvaya, kekten kurabiyeye: şerbeti, kıvamı ve pişme süresi tam verilen tatlılar.'],
+    ['hamur-isi-tarifleri', 'Hamur işi', 'Hamur işi tarifleri', null, 'Börek ve poğaça: yufka kurutmadan, hamur sertleştirmeden evde yapmanın yolları.'],
+  ];
+  const turu = t => str(t.tur) || TURLER.find(x => x[3]?.test(t.slug))[1];
+  const turSlug = t => (TURLER.find(x => x[1] === turu(t)) || [])[0];
+  const IFTAR = ['mercimek-corbasi', 'ezogelin-corbasi-ve-peynirli-borek', 'yayla-corbasi-ve-kiymali-pide', 'ramazan-pidesi', 'karniyarik', 'hunkar-begendi', 'tas-kebabi', 'izmir-kofte', 'etli-nohut-ve-bulgur-pilavi', 'zeytinyagli-yaprak-sarma', 'sigara-boregi', 'haydari', 'gullac', 'firin-sutlac', 'kabak-tatlisi'];
   // Fotoğraflar: Wikimedia Commons, serbest lisanslı; yazar ve lisans sayfada yazar (data/tarif-foto.json)
   const SSS = readJSON('data/tarif-sss.json', {}); // tarif sayfasındaki soru-cevaplar: aramada sorulan sorulardan seçildi
   const FOTO = fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {};
@@ -614,6 +643,7 @@ const trSayfalari = [];
     const cok = t.kisimlar.length > 1;
     const malz = t.kisimlar.flatMap(k => (k.malzeme || []).map(str).filter(Boolean));
     const adim = t.kisimlar.flatMap(k => (k.yapilis || []).map(str).filter(Boolean));
+    const ayni = tarifler.filter(x => turu(x) === turu(t)), sonraki = ayni.length > 1 ? ayni[(ayni.indexOf(t) + 1) % ayni.length] : null;
     const sira = tarifler.filter(x => str(x.mevsim).includes(ses)), bi = sira.indexOf(t);
     const yakin = (t.benzer || []).map(s => tarifler.find(x => x.slug === s)).filter(Boolean);
     const benzer = [...sira.slice(bi + 1), ...sira.slice(0, Math.max(bi, 0))].filter(x => x !== t && !yakin.includes(x)).slice(0, 6);
@@ -623,23 +653,44 @@ const trSayfalari = [];
       aciklama: `${t.ad} nasıl yapılır? ${str(t.ozet)} ${[t.sure && t.sure + ' dakika', t.kisi && t.kisi + ' kişilik'].filter(Boolean).join(', ')}; malzemeler ve adım adım yapılışı.`,
       crumb: '<a href="/">Ana sayfa</a> › <a href="/yemek-tarifleri/">Yemek tarifleri</a> › ' + esc(t.ad),
       ld: jsonld({ '@graph': [kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`], [t.ad, url]]), {
-        '@type': 'Recipe', name: t.ad, description: str(t.ozet), recipeCuisine: 'Türk mutfağı', recipeCategory: 'Ana yemek',
+        '@type': 'Recipe', name: t.ad, description: str(t.ozet), recipeCuisine: 'Türk mutfağı', recipeCategory: turu(t), keywords: `${t.ad} tarifi, ${t.ad} nasıl yapılır, ${turu(t).toLocaleLowerCase('tr')}`,
         ...(t.sure ? { totalTime: `PT${t.sure}M` } : {}), ...(t.kisi ? { recipeYield: `${t.kisi} kişilik` } : {}),
         author: { '@type': 'Organization', name: 'Bugün Ne Oldu' }, ...(ft ? { image: [`${SITE_URL}/${ft.dosya}`] } : {}),
         recipeIngredient: malz, recipeInstructions: adim.map(x => ({ '@type': 'HowToStep', text: x })) }] }),
       script: PAYLAS_BETIK,
-      govde: `${STIL}<header><h1 class="disp">${esc(t.ad)} tarifi</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}</div></header>
+      govde: `${STIL}<header><h1 class="disp">${esc(t.ad)} tarifi</h1><div class="sub"><span>${esc(str(t.ozet))}</span></div><div class="tags">${etiket(t)}${mevsimYazi(t.mevsim) ? `<span>${esc(mevsimYazi(t.mevsim))}</span>` : ''}${turSlug(t) ? `<a href="/yemek-tarifleri/${turSlug(t)}/" style="font-size:13px;font-weight:600;padding:4px 4px">${esc(turu(t))} tarifleri →</a>` : ''}</div></header>
 ${ft ? `<figure class="foto"><img src="/${ft.dosya}" alt="${esc(ft.alt)}" width="${ft.w}" height="${ft.h}" fetchpriority="high"><figcaption>Fotoğraf: <a href="${esc(ft.sayfa)}" rel="noopener">${esc(ft.yazar)}</a>, Wikimedia Commons, ${ft.lisansUrl ? `<a href="${esc(ft.lisansUrl)}" rel="noopener">${esc(ft.lisans)}</a>` : esc(ft.lisans)} (kırpıldı)${ft.not ? ` · ${esc(ft.not)}` : ''}</figcaption></figure>` : ''}
-${t.kisimlar.map(k => `<section class="card trf"><h2>${esc((cok && str(k.ad)) || t.ad)} malzemeleri</h2><ul>${(k.malzeme || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><h2>${esc((cok && str(k.ad)) || t.ad)} nasıl yapılır?</h2><ol>${(k.yapilis || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`).join('\n')}
+<div class="mutfak"><button type="button" id="ekran" aria-pressed="false" hidden>Ekran kapanmasın</button><a id="alisveris" data-ad="${esc(t.ad)}" href="https://wa.me/?text=${encodeURIComponent(`${t.ad} malzemeleri: ${malz.join(', ')} ${url}`)}" target="_blank" rel="noopener">Alışveriş listesini gönder</a></div>
+${t.kisimlar.map(k => `<section class="card trf"><div class="ikili"><div class="mlz"><h2>${esc((cok && str(k.ad)) || t.ad)} malzemeleri</h2><ul>${(k.malzeme || []).map(x => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul></div><div class="adm"><h2>${esc((cok && str(k.ad)) || t.ad)} nasıl yapılır?</h2><ol>${(k.yapilis || []).map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol></div></div></section>`).join('\n')}
 ${str(t.ipucu) ? `<section class="card"><p class="ipucu"><b>İpucu:</b> ${esc(t.ipucu)}</p></section>` : ''}
 ${SSS[t.slug]?.length ? `<section class="card trf"><h2 class="lbl" style="margin:0">${esc(t.ad)} hakkında sorulanlar</h2>${SSS[t.slug].map(([s, c]) => `<h3>${esc(s)}</h3><p style="margin:0;line-height:1.6">${esc(c)}</p>`).join('')}</section>` : ''}
 ${paylas(`${t.ad} tarifi:`, url)}
+${sonraki ? `<section class="card"><h2 class="lbl" style="margin:0">Sıradaki tarif</h2><a class="siradaki" href="/yemek-tarifleri/${sonraki.slug}/">${KUCUK[sonraki.slug] ? `<img src="/${KUCUK[sonraki.slug]}" alt="" width="400" height="300" loading="lazy">` : TABAK}<span><b>${esc(sonraki.ad)} →</b><small>${esc(str(sonraki.ozet))}</small></span></a></section>` : ''}
 ${yakin.length ? `<section class="card"><h2 class="lbl" style="margin:0">Benzer tarifler</h2><div class="tarifler">${yakin.map(kart).join('')}</div></section>` : ''}
 ${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim başka ne pişirilir?</h2><div class="tarifler">${benzer.map(kart).join('')}</div><a href="/yemek-tarifleri/" style="font-weight:600;text-decoration:none;display:inline-block;margin-top:12px">Tüm tarifler →</a></section>` : ''}`,
     });
     trSayfalari.push({ yol: `yemek-tarifleri/${t.slug}/`, resim: ft?.dosya });
   }
   if (tarifler.length) {
+    const turler = [...TURLER.map(([slug, ad, baslik, , giris]) => ({ slug, baslik, giris, l: tarifler.filter(t => turu(t) === ad) })),
+      { slug: 'iftar-yemekleri', baslik: 'İftar yemekleri', giris: 'Ramazan sofrası için çorbadan tatlıya iftar önerileri: hafif bir çorbayla başlayın, bir ana yemek ve sütlü bir tatlıyla tamamlayın.', l: IFTAR.map(s => tarifler.find(t => t.slug === s)).filter(Boolean) }].filter(x => x.l.length >= 3);
+    const turBaglanti = haric => `<div class="ilce">${turler.filter(x => x.slug !== haric).map(x => `<a href="/yemek-tarifleri/${x.slug}/">${esc(x.baslik)}</a>`).join('')}</div>`;
+    for (const x of turler) {
+      const url = `${SITE_URL}/yemek-tarifleri/${x.slug}/`, ilk = x.l.find(t => FOTO[t.slug]);
+      sayfaYaz(`yemek-tarifleri/${x.slug}/index.html`, {
+        gorsel: ilk ? FOTO[ilk.slug] : undefined,
+        baslik: `${x.baslik.split(' ').map(k => k === 've' ? k : k[0].toLocaleUpperCase('tr') + k.slice(1)).join(' ')}: ${x.l.length} Kolay Ev Tarifi`,
+        aciklama: `${x.l.slice(0, 5).map(t => t.ad).join(', ')} ve daha fazlası. ${x.giris}`,
+        crumb: '<a href="/">Ana sayfa</a> › <a href="/yemek-tarifleri/">Yemek tarifleri</a> › ' + esc(x.baslik),
+        ld: jsonld({ '@graph': [kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`], [x.baslik, url]]), { '@type': 'ItemList', name: x.baslik, itemListElement: x.l.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/yemek-tarifleri/${t.slug}/` })) }] }),
+        script: PAYLAS_BETIK,
+        govde: `${STIL}<header><h1 class="disp">${esc(x.baslik)}</h1><div class="sub"><span>${esc(x.giris)}</span></div></header>
+<section class="card"><h2 class="lbl" style="margin:0">${x.l.length} tarif</h2><div class="tarifler">${x.l.map(kart).join('')}</div></section>
+${paylas(x.baslik + ':', url)}
+<section class="card"><h2 class="lbl" style="margin:0">Diğer tarif bölümleri</h2>${turBaglanti(x.slug)}</section>`,
+      });
+      trSayfalari.push({ yol: `yemek-tarifleri/${x.slug}/`, resim: null });
+    }
     const simdi = tarifler.filter(t => str(t.mevsim).includes(ses)), diger = tarifler.filter(t => !str(t.mevsim).includes(ses));
     sayfaYaz('yemek-tarifleri/index.html', {
       baslik: 'Bugün Ne Pişirsem? Mevsim Yemekleri ve Ev Tarifleri · Bugün Ne Oldu',
@@ -647,8 +698,10 @@ ${benzer.length ? `<section class="card"><h2 class="lbl" style="margin:0">Bu mev
       crumb: '<a href="/">Ana sayfa</a> › Yemek tarifleri',
       ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Yemek tarifleri', `${SITE_URL}/yemek-tarifleri/`]])),
       govde: `${STIL}<header><h1 class="disp">Yemek tarifleri</h1><div class="sub"><span>Bugün ne pişirsem? Mevsimine göre ev yemekleri, malzemeleri ve yapılışıyla.</span></div></header>
-<section class="card"><h2 class="lbl" style="margin:0">Bu mevsim (${esc(MEVSIM[ses])})</h2><div class="tarifler">${simdi.map(kart).join('')}</div></section>
-${diger.length ? `<section class="card"><h2 class="lbl" style="margin:0">Diğer mevsimler</h2><div class="tarifler">${diger.map(kart).join('')}</div></section>` : ''}`,
+<div class="tsuz"><input type="search" id="tarifAra" placeholder="Evdeki malzeme ya da yemek adı: patates, kıyma, sütlaç…" aria-label="Tariflerde ara" autocomplete="off"><button type="button" id="tarifSec">Benim yerime seç</button></div>
+<p class="info" id="tarifYok" hidden>Bu aramaya uyan tarif yok. Başka bir malzeme yazmayı deneyin.</p>
+<section class="card"><h2 class="lbl" style="margin:0">Bölümler</h2>${turBaglanti()}</section>
+${turler.filter(x => x.slug !== 'iftar-yemekleri').map(x => ({ ...x, l: [...x.l].sort((p, q) => str(q.mevsim).includes(ses) - str(p.mevsim).includes(ses)) })).map(x => `<section class="card tkat"><h2 class="disp"><a href="/yemek-tarifleri/${x.slug}/">${esc(x.baslik)}</a></h2><div class="tarifler">${x.l.map(kart).join('')}</div></section>`).join('\n')}`,
     });
   }
 }
@@ -978,6 +1031,17 @@ ${paylas(`${b.h1}:`, url)}
 
 // ---- sitemap.xml (dizin) ve sitemap-{bölüm}.xml ----
 // Bölümlere ayrılır: Search Console hangi bölümün dizine alındığını ayrı ayrı gösterir.
+// Site içi arama dizini (gorsel/site.js okur): sayfalar, iller ve eczane sayfası olan ilçeler
+{
+  const tr = readJSON('data/tarifler.json', { tarifler: [] }).tarifler || [];
+  const sayfa = [...MENU.filter(x => x[0] !== 'cuma-mesajlari').map(([s, a]) => [a, `/${s}/`, 'Bölüm', { 'doviz-altin': 'dolar euro sterlin gram çeyrek altın bitcoin kur' }[s] || '']),
+    ['Cuma mesajları', '/cuma-mesajlari/', 'Mesaj', 'hayırlı cumalar resimli'], ['Kandil mesajları', '/kandil-mesajlari/', 'Mesaj', 'miraç berat mevlid regaib kandili resimli'], ['Yılbaşı mesajları', '/yilbasi-mesajlari/', 'Mesaj', 'yeni yıl resimli mutlu yıllar'],
+    ['Bugün günlerden ne?', '/bugun-ne-gunu/', 'Takvim', 'tarih hicri'], ['Ramazana kaç gün kaldı?', '/ramazana-kac-gun-kaldi/', 'Takvim', 'oruç'], ['Ramazan Bayramına kaç gün kaldı?', '/ramazan-bayramina-kac-gun-kaldi/', 'Takvim', 'tatil'], ['Kurban Bayramına kaç gün kaldı?', '/kurban-bayramina-kac-gun-kaldi/', 'Takvim', 'tatil'], ['Yılbaşına kaç gün kaldı?', '/yilbasina-kac-gun-kaldi/', 'Takvim', ''], ['Dini günler ve kandiller', '/dini-gunler/', 'Takvim', 'ramazan bayram'], ['Resmî tatiller', '/resmi-tatiller/', 'Takvim', 'bayram tatili'], ['Ramazan imsakiyesi', '/ramazan-imsakiyesi/', 'Takvim', 'iftar sahur'],
+    ...tr.map(t => [`${t.ad} tarifi`, `/yemek-tarifleri/${t.slug}/`, 'Tarif', 'yemek nasıl yapılır'])];
+  const no = Object.fromEntries(iller.map((x, i) => [x.slug, i]));
+  const ilceler = Object.keys(gorulen).map(k => k.split('/')).map(([i, c]) => [iller[no[i]]?.ilceler.find(x => x.slug === c)?.ad, c, no[i]]).filter(x => x[0]);
+  fs.writeFileSync(P('gorsel/arama.json'), JSON.stringify({ sayfalar: sayfa, iller: iller.map(x => [x.ad, x.slug]), ilceler }) + '\n');
+}
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, freq: 'hourly', pr: '1.0' },
   { loc: `${SITE_URL}/hakkinda.html`, lastmod: null, freq: 'monthly', pr: '0.3' },

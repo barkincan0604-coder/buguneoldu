@@ -31,7 +31,7 @@ const bugunNe = `Bugün günlerden <b>${gun}</b>, ${tarih}. Hicri takvime göre 
 // Mevsimin tarifleri: ana sayfadan tek tek tarif sayfalarına bağlantı
 let tarif = []; try { tarif = JSON.parse(fs.readFileSync(new URL('../data/tarifler.json', import.meta.url), 'utf8')).tarifler; } catch {}
 const ay = +bugun.slice(5, 7), ses = ay === 12 || ay <= 2 ? 'k' : ay <= 5 ? 'i' : ay <= 8 ? 'y' : 's';
-const mevsimlik = tarif.filter(t => String(t.mevsim).includes(ses)).sort((x, y) => x.mevsim.length - y.mevsim.length).slice(0, 14);
+const mevsimlik = tarif.filter(t => String(t.mevsim).includes(ses) && !t.tur).sort((x, y) => x.mevsim.length - y.mevsim.length).slice(0, 14);
 
 let h = fs.readFileSync(dosya, 'utf8');
 const yer = (re, y, ad) => { if (!re.test(h)) throw new Error('index.html içinde bulunamadı: ' + ad); h = h.replace(re, () => y); };
@@ -48,18 +48,20 @@ if (haber.length) {
   yer(/<div class="src" id="s-news"><\/div>/, `<div class="src" id="s-news">Kaynak: ${[...new Set(haber.map(x => esc(x.kaynak)))].join(' · ')} · Fotoğraflar temsilîdir: <a href="hakkinda.html#foto">Wikimedia Commons, künye</a></div>`, 'haber kaynağı');
   yer(/<div class="hlist" id="newsList"><\/div>/, `<div class="hlist" id="newsList">${haber.map(x => haberSatiri(x, saat(x.zaman), esc, goruldu)).join('')}</div>`, 'haber listesi');
 }
-// Cuma günleri sayfanın en üstünde resimli cuma mesajı: resim ve söz her hafta sırayla değişir (data/mesajlar.json)
-if (hg === 5) try {
-  const M = JSON.parse(fs.readFileSync(new URL('../data/mesajlar.json', import.meta.url), 'utf8'))['cuma-mesajlari'];
-  const hafta = Math.floor(D(bugun) / 6048e5), no = hafta % M.kartlar.length, resim = `gorsel/mesaj/cuma-mesajlari-${no + 1}.jpg`;
+// Kandil ve cuma günleri sayfanın en üstünde resimli mesaj: resim ve söz her hafta sırayla değişir (data/mesajlar.json)
+const mesajGunu = kn && kalan(kn[0]) === 0 ? 'kandil-mesajlari' : hg === 5 ? 'cuma-mesajlari' : null;
+h = h.replace(/(gorsel\/site\.(?:css|js)\?v=)1/g, `$1${bugun.replaceAll('-', '')}${new Date().getUTCHours()}`); // yeni sürüm eski önbelleğe takılmasın
+if (mesajGunu) try {
+  const M = JSON.parse(fs.readFileSync(new URL('../data/mesajlar.json', import.meta.url), 'utf8'))[mesajGunu], kandil = kn ? (/Kadir/.test(kn[1]) ? 'Kadir Geceniz' : `${kn[1]}niz`) : '';
+  const hafta = Math.floor(D(bugun) / 6048e5), no = hafta % M.kartlar.length, resim = `gorsel/mesaj/${mesajGunu}-${no + 1}.jpg`;
   const duz = s => s.replace(/\s+/g, ' ').toLocaleLowerCase('tr'), ilkSatir = duz(M.kartlar[no].split('\n')[0]).replace(/[^\p{L} ]/gu, '');
-  const sozler = M.gruplar[0][1], sira = sozler.map((_, i) => sozler[(hafta + i) % sozler.length]);
+  const sozler = M.gruplar[0][1].map(s => s.replaceAll('{kandil}', kandil)), sira = sozler.map((_, i) => sozler[(hafta + i) % sozler.length]);
   const soz = sira.find(s => ilkSatir === 'hayırlı cumalar' ? s.length > 40 : !duz(s).includes(ilkSatir)) || sira[0]; // resimdeki söz yanında yinelenmesin
   if (!fs.existsSync(new URL('../' + resim, import.meta.url))) throw new Error('resim yok: ' + resim);
-  const adres = 'https://buguneoldu.com/cuma-mesajlari/';
-  yer(/<!--CUMA-->/, `<section class="card cuma" id="cuma" data-gun="${bugun}"><a href="cuma-mesajlari/"><img src="${resim}" alt="${esc(M.kartlar[no].replace(/\n/g, ' '))}" width="1080" height="1080"></a>
-<div><h2 class="lbl" style="margin:0">Bugünün cuma mesajı</h2><p class="disp">${esc(soz)}</p>
-<div class="cdug"><button type="button" class="yesil" id="cumaResim" hidden>Resmi gönder</button><a class="yesil" id="cumaWa" href="https://wa.me/?text=${encodeURIComponent(soz + ' ' + adres)}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="cuma-mesajlari/">Bütün cuma mesajları</a></div></div></section>
+  const adres = `https://buguneoldu.com/${mesajGunu}/`;
+  yer(/<!--CUMA-->/, `<section class="card cuma" id="cuma" data-gun="${bugun}"><a href="${mesajGunu}/"><img src="${resim}" alt="${esc(M.kartlar[no].replace(/\n/g, ' '))}" width="1080" height="1080"></a>
+<div><h2 class="lbl" style="margin:0">${mesajGunu[0] === 'c' ? 'Bugünün cuma mesajı' : `Bu akşam ${esc(kn[1])}`}</h2><p class="disp">${esc(soz)}</p>
+<div class="cdug"><button type="button" class="yesil" id="cumaResim" hidden>Resmi gönder</button><a class="yesil" id="cumaWa" href="https://wa.me/?text=${encodeURIComponent(soz + ' ' + adres)}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="${mesajGunu}/">Bütün ${mesajGunu[0] === 'c' ? 'cuma' : 'kandil'} mesajları</a></div></div></section>
 <script>
 (function () {
   const k = document.getElementById('cuma'), b = document.getElementById('cumaResim'), yol = '${resim}';
@@ -77,9 +79,10 @@ yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">
 <div class="gk">${kartlar.map(([u, ad, g]) => `<a href="${u}/"><img src="gorsel/kucuk/${g}.jpg" alt="" width="480" height="252" loading="lazy"><b>${esc(ad)}</b></a>`).join('')}</div>
 ${para || mac.length || th ? `<p class="ek">${para ? `Bugün ${para}. ` : ''}${mac.length ? `Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}. ` : ''}${th ? `Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}` : ''}</p>` : ''}</section>`, 'özet yeri');
 let foto = {}; try { foto = JSON.parse(fs.readFileSync(new URL('../data/tarif-foto.json', import.meta.url), 'utf8')); } catch {}
+const yeniler = tarif.filter(t => t.tur && foto[t.slug]?.kucuk && String(t.mevsim).includes(ses)), tatli = [0, 1, 2, 3].map(i => yeniler[(yilGunu * 4 + i) % yeniler.length]).filter((t, i, l) => t && l.indexOf(t) === i); // her gün değişen dört tarif: tatlı, hamur işi, meze…
 const fotolu = mevsimlik.filter(t => foto[t.slug]?.kucuk), fotosuz = mevsimlik.filter(t => !foto[t.slug]?.kucuk);
 yer(/<!--TARIF-->/, mevsimlik.length ? `<section class="card ozet"><h2 class="lbl" style="margin:0">Bu mevsimin yemekleri</h2>
-<div class="gk">${fotolu.map(t => `<a href="yemek-tarifleri/${t.slug}/"><img src="${foto[t.slug].kucuk}" alt="" width="400" height="300" loading="lazy"><b>${esc(t.ad)} tarifi</b></a>`).join('')}</div>
+<div class="gk">${tatli.map(t => `<a href="yemek-tarifleri/${t.slug}/"><img src="${foto[t.slug].kucuk}" alt="" width="400" height="300" loading="lazy"><b>${esc(t.ad)} tarifi</b></a>`).join('')}${fotolu.map(t => `<a href="yemek-tarifleri/${t.slug}/"><img src="${foto[t.slug].kucuk}" alt="" width="400" height="300" loading="lazy"><b>${esc(t.ad)} tarifi</b></a>`).join('')}</div>
 <p>${fotosuz.map(t => `<a href="yemek-tarifleri/${t.slug}/">${esc(t.ad)} tarifi</a> · `).join('')}<a href="yemek-tarifleri/"><b>Tüm tarifler</b></a></p></section>` : '', 'tarif yeri');
 fs.writeFileSync(dosya, h);
 console.log(`Ana sayfa özeti yazıldı: ${tarih}, ${haber.length} haber, ${mac.length} maç.`);
