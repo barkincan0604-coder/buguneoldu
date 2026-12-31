@@ -58,8 +58,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 .upd{font-size:14px;color:var(--mute)}
 .upd:empty::before{content:"Güncellendi: bugün 00:00";visibility:hidden}
 /* Veri gelene kadar tarif kartı, il listesi ve alt bilgi gizli: kartlar gelince aşağı itilip sayfayı kaydırmasınlar */
-body.bekle #c-ck,body.bekle .illist,body.bekle .ozet,body.bekle footer{display:none}
-.ozet ul{margin:0;padding-left:20px}.ozet li{margin:6px 0}.ozet p{margin:0}.ozet a{color:var(--accent)}
+body.bekle #c-ck,body.bekle .illist,body.bekle .illist~.ozet,body.bekle .grid~.ozet,body.bekle footer{display:none}
+.gk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ozet .gk a{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--chip);color:var(--ink);text-decoration:none}
+.gk a:hover{outline:2px solid var(--accent)}
+.gk img{width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;display:block}
+.gk b{padding:9px 12px 11px;font-weight:600;font-size:14.5px;line-height:1.25}
+@media (max-width:640px){.gk{grid-template-columns:1fr 1fr;gap:10px}}
+.ozet .ek{font-size:14px;color:var(--mute)}.ozet p{margin:0}.ozet a{color:var(--accent)}
 select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;max-width:100%}
 .nojs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
 </style>
@@ -112,6 +118,33 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 <div class="src" id="s-wx"></div>
 </section>
 </section>
+
+<style>
+.haber{margin:0}
+.hlist{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 20px}
+.hb{display:flex;align-items:center;gap:14px;padding:8px;margin:0 -8px;border-radius:14px;color:inherit;text-decoration:none;min-width:0}
+.hb:hover{background:var(--chip)}
+.hb .hg{flex:none;width:76px;height:64px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--k1),var(--k2));position:relative;overflow:hidden}
+.hb .hg::before,.hb .hg::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.1}
+.hb .hg::before{width:76px;height:76px;right:-26px;top:-34px}.hb .hg::after{width:54px;height:54px;left:-20px;bottom:-24px}
+.hb svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.hb b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-weight:600;font-size:16px;line-height:1.3}
+.hb small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
+.hb:first-child{grid-column:1/-1}
+.hb:first-child .hg{width:132px;height:96px}.hb:first-child svg{width:50px;height:50px}
+.hb:first-child b{font:700 clamp(20px,3vw,28px)/1.18 'Bricolage Grotesque','Hanken Grotesk',sans-serif;letter-spacing:-.02em}
+.hdaha{display:none}
+@media (max-width:1000px){.hlist{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.haber{padding:18px}.hlist{grid-template-columns:1fr}.hb:first-child .hg{width:92px;height:84px}.hb:first-child svg{width:42px;height:42px}
+.hlist:not(.acik) .hb:nth-child(n+6){display:none}.hdaha{display:inline-flex;align-items:center}}
+</style>
+<section class="card haber" id="c-news" aria-labelledby="h-news" hidden>
+<div class="head"><h2 class="lbl" id="h-news" style="margin:0">Günün gündemi</h2><small>Son 24 saat</small></div>
+<div class="hlist" id="newsList"></div>
+<button type="button" class="btn hdaha" id="newsNext" hidden>Diğer haberler</button>
+<div class="src" id="s-news"></div>
+</section>
+<!--OZET-->
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
@@ -201,13 +234,6 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 </section>
 </div>
 <div class="col">
-<section class="card" id="c-news" aria-labelledby="h-news" hidden>
-<h2 class="lbl" id="h-news" style="margin:0">Günün gündemi</h2>
-<a class="disp big" id="newsTitle" href="#" target="_blank" rel="noopener"></a>
-<div class="nmeta" id="newsMeta"></div>
-<button type="button" class="btn" id="newsNext" hidden>Sonraki haber</button>
-<div class="src" id="s-news"></div>
-</section>
 <section class="card" id="c-pray" aria-labelledby="h-pray" hidden>
 <div class="head"><h2 class="lbl" id="h-pray" style="margin:0">Namaz vakitleri · <span class="cityName"></span></h2><small id="hijri"></small></div>
 <div class="cd" id="nextPray"></div>
@@ -245,7 +271,6 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 <style>
 .canli{color:#e5484d;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.05em}
 .nmeta{color:var(--mute);font-size:13px;margin-top:6px}
-#c-news .btn{margin-top:14px}
 .lgh{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 .mk .st{width:58px;flex:none;font-weight:800;font-size:13px;text-align:center;padding:6px 0;border-radius:8px;color:#fff}
 .mk .p{flex:1 1 0;min-width:0}
@@ -309,7 +334,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding
 footer p{margin:16px 0 0;font-size:13px}
 footer p a{color:inherit}
 </style>
-<!--OZET-->
+<!--TARIF-->
 <details class="card illist"><summary>İllere göre nöbetçi eczaneler <span class="lbl" style="margin-left:auto;margin-right:12px">81 il</span></summary><div class="iller"><a href="nobetci-eczane/adana/">Adana</a><a href="nobetci-eczane/adiyaman/">Adıyaman</a><a href="nobetci-eczane/afyonkarahisar/">Afyonkarahisar</a><a href="nobetci-eczane/agri/">Ağrı</a><a href="nobetci-eczane/aksaray/">Aksaray</a><a href="nobetci-eczane/amasya/">Amasya</a><a href="nobetci-eczane/ankara/">Ankara</a><a href="nobetci-eczane/antalya/">Antalya</a><a href="nobetci-eczane/ardahan/">Ardahan</a><a href="nobetci-eczane/artvin/">Artvin</a><a href="nobetci-eczane/aydin/">Aydın</a><a href="nobetci-eczane/balikesir/">Balıkesir</a><a href="nobetci-eczane/bartin/">Bartın</a><a href="nobetci-eczane/batman/">Batman</a><a href="nobetci-eczane/bayburt/">Bayburt</a><a href="nobetci-eczane/bilecik/">Bilecik</a><a href="nobetci-eczane/bingol/">Bingöl</a><a href="nobetci-eczane/bitlis/">Bitlis</a><a href="nobetci-eczane/bolu/">Bolu</a><a href="nobetci-eczane/burdur/">Burdur</a><a href="nobetci-eczane/bursa/">Bursa</a><a href="nobetci-eczane/canakkale/">Çanakkale</a><a href="nobetci-eczane/cankiri/">Çankırı</a><a href="nobetci-eczane/corum/">Çorum</a><a href="nobetci-eczane/denizli/">Denizli</a><a href="nobetci-eczane/diyarbakir/">Diyarbakır</a><a href="nobetci-eczane/duzce/">Düzce</a><a href="nobetci-eczane/edirne/">Edirne</a><a href="nobetci-eczane/elazig/">Elazığ</a><a href="nobetci-eczane/erzincan/">Erzincan</a><a href="nobetci-eczane/erzurum/">Erzurum</a><a href="nobetci-eczane/eskisehir/">Eskişehir</a><a href="nobetci-eczane/gaziantep/">Gaziantep</a><a href="nobetci-eczane/giresun/">Giresun</a><a href="nobetci-eczane/gumushane/">Gümüşhane</a><a href="nobetci-eczane/hakkari/">Hakkari</a><a href="nobetci-eczane/hatay/">Hatay</a><a href="nobetci-eczane/igdir/">Iğdır</a><a href="nobetci-eczane/isparta/">Isparta</a><a href="nobetci-eczane/istanbul/">İstanbul</a><a href="nobetci-eczane/izmir/">İzmir</a><a href="nobetci-eczane/kahramanmaras/">Kahramanmaraş</a><a href="nobetci-eczane/karabuk/">Karabük</a><a href="nobetci-eczane/karaman/">Karaman</a><a href="nobetci-eczane/kars/">Kars</a><a href="nobetci-eczane/kastamonu/">Kastamonu</a><a href="nobetci-eczane/kayseri/">Kayseri</a><a href="nobetci-eczane/kirikkale/">Kırıkkale</a><a href="nobetci-eczane/kirklareli/">Kırklareli</a><a href="nobetci-eczane/kirsehir/">Kırşehir</a><a href="nobetci-eczane/kilis/">Kilis</a><a href="nobetci-eczane/kocaeli/">Kocaeli</a><a href="nobetci-eczane/konya/">Konya</a><a href="nobetci-eczane/kutahya/">Kütahya</a><a href="nobetci-eczane/malatya/">Malatya</a><a href="nobetci-eczane/manisa/">Manisa</a><a href="nobetci-eczane/mardin/">Mardin</a><a href="nobetci-eczane/mersin/">Mersin</a><a href="nobetci-eczane/mugla/">Muğla</a><a href="nobetci-eczane/mus/">Muş</a><a href="nobetci-eczane/nevsehir/">Nevşehir</a><a href="nobetci-eczane/nigde/">Niğde</a><a href="nobetci-eczane/ordu/">Ordu</a><a href="nobetci-eczane/osmaniye/">Osmaniye</a><a href="nobetci-eczane/rize/">Rize</a><a href="nobetci-eczane/sakarya/">Sakarya</a><a href="nobetci-eczane/samsun/">Samsun</a><a href="nobetci-eczane/siirt/">Siirt</a><a href="nobetci-eczane/sinop/">Sinop</a><a href="nobetci-eczane/sivas/">Sivas</a><a href="nobetci-eczane/sanliurfa/">Şanlıurfa</a><a href="nobetci-eczane/sirnak/">Şırnak</a><a href="nobetci-eczane/tekirdag/">Tekirdağ</a><a href="nobetci-eczane/tokat/">Tokat</a><a href="nobetci-eczane/trabzon/">Trabzon</a><a href="nobetci-eczane/tunceli/">Tunceli</a><a href="nobetci-eczane/usak/">Uşak</a><a href="nobetci-eczane/van/">Van</a><a href="nobetci-eczane/yalova/">Yalova</a><a href="nobetci-eczane/yozgat/">Yozgat</a><a href="nobetci-eczane/zonguldak/">Zonguldak</a></div></details>
 <footer><div class="alt"><div><b>Her gün</b><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/akaryakit/">Akaryakıt fiyatları</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/yemek-tarifleri/">Yemek tarifleri</a></div><div><b>Takvim</b><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/dini-gunler/">Dini günler</a><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a></div><div><b>Mesajlar</b><a href="/cuma-mesajlari/">Cuma mesajları</a><a href="/kandil-mesajlari/">Kandil mesajları</a><a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a></div></div><p>buguneoldu.com · Reklamsız, her gün güncellenir · <a href="/hakkinda.html">Hakkında ve gizlilik</a></p></footer>
 
@@ -445,23 +470,46 @@ function renderGlobal() {
     setSrc('s-para', srcs);
   });
 
+  /*HABER-BASI*/
+  // Haber satırı: ajans fotoğrafları telifli olduğu için konuya göre kendi çizimimiz gösterilir.
+  // scripts/anasayfa.mjs aynı işlevi bu dosyadan okuyup listeyi düz HTML olarak da yazar.
+  function haberSatiri(x, saat, esc) {
+    const KONU = [ // [sözcük, bağlantıdaki bölüm, renkler, çizim]; ilk uyan alınır
+      [/kaza(?![nk])|otobüs|devril|çarpış/, null, '#B4532A,#E08A3C', '<path d="M3 15v-3l2.2-5h13.6l2.2 5v3zM3 12h18M3 15v3h3v-3M18 15v3h3v-3M7 9.5h10"/>'],
+      [/yangın|alev(?!i)|patlama/, null, '#A92B1E,#F0782F', '<path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.3-4 2.5-5 .3 2 1 3 2 3.5C10 9 10.5 6 12 3z"/>'],
+      [/deprem|sarsıntı|artçı/, null, '#6B4A2B,#B98246', '<path d="M2 12h4l2-6 3 13 3-10 2 5 1-2h5"/>'],
+      [/meteoroloji|sağanak|kar yağış|fırtına|kuvvetli yağış|hava durumu|buzlanma|don uyarı|sel felaket/, /hava-durumu/, '#2C5F9E,#6FB1E0', '<path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1A3.5 3.5 0 0 1 17 15zM8 18l-1 2M12 18l-1 2M16 18l-1 2"/>'],
+      [/yılbaşı|yeni yıl/, null, '#5B2A86,#C2559D', '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>'],
+      [/süper lig|futbol|basketbol|voleybol|maçı|şampiyon|milli takım|galatasaray|fenerbahçe|beşiktaş|trabzonspor/, /\/spor/, '#176B45,#3FB27A', '<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 3v5M20.5 9.5l-4.7 1.3M17.5 19l-3.2-3.8M6.5 19l3.2-3.8M3.5 9.5l4.7 1.3"/>'],
+      [/petrol|doğal gaz|elektrik|enerji|akaryakıt|sayaç|epdk/, null, '#7A5A00,#D9A520', '<path d="M13 2 5 14h6l-1 8 9-13h-6z"/>'],
+      [/savunma|füze|insansız|\bsiha|\biha\b|kubbe|savaş uçağı|\btsk\b|\bmsb\b/, /\/savunma/, '#2E4636,#6A8F6D', '<path d="M12 3l8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>'],
+      [/mahkeme|\bdava|yargı|savcı|tutuklan|iddianame/, null, '#4A3A66,#8D74B8', '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>'],
+      [/gözaltı|operasyon|polis|jandarma|kaçakçı|uyuşturucu/, null, '#1D3B66,#4C7EC0', '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'],
+      [/hastane|sağlık|entübe|grip|aşı(?![a-zçğıöşü])|tedavi/, /\/saglik/, '#9E2F55,#E3708F', '<path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 8 1.7C20 15 12 20 12 20zM7.5 12H10l1.2-2.5 1.8 5 1.2-2.5h2.3"/>'],
+      [/öğrenci|okul|üniversite|sınav|öğretmen|\bmeb\b/, /\/egitim/, '#1F5F7A,#4FA9C4', '<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>'],
+      [/ekonomi|enflasyon|faiz|asgari ücret|\bzam\b|dolar|borsa|ihracat|emekli|vergi/, /\/ekonomi/, '#0F5B4F,#35A58B', '<path d="M4 20h16M6 16v-4M11 16V8M16 16v-6M5 8l5-4 4 3 6-4"/>'],
+      [/yapay zeka|teknoloji|uydu(?![ğrkm])|uzay|robot|siber/, /\/bilim|\/teknoloji/, '#2F3A8F,#6C7BE8', '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'],
+      [/sergi|film|konser|müze|tiyatro|festival|sanat/, /\/kultur|\/yasam/, '#7A2E6B,#C76BB0', '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><path d="M7.5 12h.01M9 8h.01M13.5 7h.01M17 10h.01"/>'],
+      [/uçak|havalimanı|\btren(?!d)|metro(?!pol)|köprü|otoyol|trafik/, null, '#23557F,#5B9BD0', '<path d="M12 3c1 0 1.5 1.5 1.5 3v4l7 4v2l-7-2v4l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-4l-7 2v-2l7-4V6c0-1.5.5-3 1.5-3z"/>'],
+      [/cumhurbaşkan|bakanlı|bakan |meclis|\btbmm|erdoğan|\bparti/, /\/politika/, '#8A1F2B,#CF5560', '<path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/>'],
+      [/israil|gazze|suriye|\biran|\babd\b|rusya|ukrayna|avrupa birliği/, /\/dunya/, '#22466F,#4E8FB8', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+    ];
+    const b = x.baslik.toLocaleLowerCase('tr'), l = String(x.link);
+    const k = KONU.find(k => k[0].test(b)) || KONU.find(k => k[1] && k[1].test(l)) || [0, 0, '#34445C,#6F86A6', '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/>'];
+    const [r1, r2] = k[2].split(',');
+    return `<a class="hb" href="${esc(l)}" target="_blank" rel="noopener"><span class="hg" style="--k1:${r1};--k2:${r2}" aria-hidden="true"><svg viewBox="0 0 24 24">${k[3]}</svg></span><span><b>${esc(x.baslik)}</b><small>${esc([saat, x.kaynak].filter(Boolean).join(' · '))}</small></span></a>`;
+  }
+  /*HABER-SONU*/
   card('c-news', () => {
     const g = D.gundem;
     if (!isObj(g) || ageH(g.alindi) > 36) return false;
     const saatOf = zaman => { const z = new Date(zaman); return isNaN(z) ? '' : (isoTR(z) === TODAY ? '' : fmtDate(isoTR(z)) + ' ') + z.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit', timeZone: TZ}); };
-    // Liste varsa sırayla gezilir (yemek kartındaki gibi); eski veride tek başlık
     const liste = (arr(g.liste).length ? arr(g.liste) : [{baslik: g.baslik, link: g.link, zaman: g.zaman, kaynak: g.kaynak?.ad}]).filter(x => str(x?.baslik) && url(x?.link));
     if (!liste.length) return false;
-    let i = 0;
-    const goster = () => {
-      const x = liste[i];
-      $('newsTitle').textContent = x.baslik; $('newsTitle').href = url(x.link);
-      $('newsMeta').textContent = [liste.length > 1 ? `${i + 1}/${liste.length}` : '', saatOf(x.zaman), str(x.kaynak)].filter(Boolean).join(' · ');
-      setSrc('s-news', [{ad: str(x.kaynak) || str(g.kaynak?.ad), url: url(x.link)}]);
-    };
-    $('newsNext').hidden = liste.length < 2;
-    $('newsNext').onclick = () => { i = (i + 1) % liste.length; goster(); };
-    goster();
+    $('newsList').innerHTML = liste.map(x => haberSatiri(x, saatOf(x.zaman), esc)).join('');
+    $('newsNext').hidden = liste.length < 6;
+    $('newsNext').onclick = () => { $('newsList').classList.add('acik'); $('newsNext').hidden = true; };
+    setSrc('s-news', [...new Set(liste.map(x => str(x.kaynak)).filter(Boolean))].map(ad => ({ad})));
   });
 
   card('c-spor', () => {
@@ -662,8 +710,8 @@ function renderCity(slug) {
 
 // Yerleşim: geniş ekranda kartlar iki sütuna "duvar" gibi dizilir — her kart sırayla kısa kalan
 // sütuna girer, böylece kart altlarında boşluk kalmaz. Dar ekranda tek sütun, aşağıdaki sırayla.
-const SIRA_GENIS = ['c-para', 'c-news', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tv', 'c-tarih', 'c-mk', 'c-zd', 'c-ck'];
-const SIRA_DAR = ['c-para', 'c-fuel', 'c-ecz', 'c-news', 'c-pray', 'c-spor', 'c-tarih', 'c-tv', 'c-mk', 'c-zd', 'c-ck'];
+const SIRA_GENIS = ['c-para', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tv', 'c-tarih', 'c-mk', 'c-zd', 'c-ck'];
+const SIRA_DAR = ['c-para', 'c-fuel', 'c-ecz', 'c-pray', 'c-spor', 'c-tarih', 'c-tv', 'c-mk', 'c-zd', 'c-ck'];
 let duzenGenis = null;
 function yerlestir(zorla) {
   let d = $('duzen');

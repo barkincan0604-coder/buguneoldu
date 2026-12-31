@@ -13,7 +13,7 @@ const tl = (n, k) => n.toLocaleString('tr-TR', { minimumFractionDigits: k, maxim
 const taze = s => s?.alindi && Date.now() - new Date(s.alindi) < 24 * 36e5;
 const kur = k => taze(T.doviz) ? T.doviz.kurlar?.find(x => x.kod === k)?.deger : null, gram = taze(T.altin) ? T.altin.satirlar?.find(x => x.kod === 'gram-altin')?.deger : null;
 const para = [kur('USD') && `dolar ${tl(kur('USD'), 2)}`, kur('EUR') && `euro ${tl(kur('EUR'), 2)}`, gram && `gram altın ${tl(gram, 0)}`].filter(Boolean).join(', ');
-const haber = taze(T.gundem) ? (T.gundem.liste || []).filter(x => x?.baslik && url(x.link)).slice(0, 5) : [];
+const haber = taze(T.gundem) ? (T.gundem.liste || []).filter(x => x?.baslik && url(x.link)).slice(0, 7) : [];
 const mac = T.superlig?.tarih === bugun ? (T.superlig.maclar || []).filter(m => m.tarih === bugun) : [];
 const th = T.tarihte?.tarih === bugun ? T.tarihte : null;
 
@@ -39,12 +39,23 @@ yer(/<title>[^<]*<\/title>/, `<title>Bugün Ne Oldu, Bugün Ne Günü? ${tarih} 
 yer(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(`Bugün ${tarih} ${gun}.${para ? ` Bugün ${para}.` : ''} Günün haberleri, ${mac.length ? 'Süper Lig maçları, ' : ''}hava durumu, namaz vakitleri ve nöbetçi eczaneler tek sayfada.`)}">`, 'açıklama');
 yer(/(<div class="disp day" id="day">)[^<]*/, `<div class="disp day" id="day">${gun}`, 'gün');
 yer(/(<div class="disp date" id="date">)[^<]*/, `<div class="disp date" id="date">${tarih}`, 'tarih');
+// Haber kartı düz HTML olarak da yazılır (satırın çizimi index.html'deki haberSatiri işlevidir); tarayıcı güncel veriyle yeniler
+if (haber.length) {
+  const haberSatiri = new Function(h.match(/\/\*HABER-BASI\*\/([\s\S]*?)\/\*HABER-SONU\*\//)[1] + 'return haberSatiri;')();
+  const saat = z => { const d = new Date(z), o = { timeZone: 'Europe/Istanbul' }; return !z || isNaN(d) ? '' : (new Intl.DateTimeFormat('en-CA', o).format(d) === bugun ? '' : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', ...o }) + ' ') + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', ...o }); };
+  yer(/(id="c-news" aria-labelledby="h-news") hidden>/, 'id="c-news" aria-labelledby="h-news">', 'haber kartı');
+  yer(/<div class="hlist" id="newsList"><\/div>/, `<div class="hlist" id="newsList">${haber.map(x => haberSatiri(x, saat(x.zaman), esc)).join('')}</div>`, 'haber listesi');
+}
+// Haberlerin altındaki kutu: gün bilgisi ve günün bağlantıları, küçük görselli kartlarla (gorsel/kucuk)
+const kartlar = [...kutlama.map(([u, ad]) => [u, ad, u]), ['bugun-ne-gunu', 'Bugün günlerden ne?', 'gun'], ['ramazana-kac-gun-kaldi', 'Ramazana kaç gün kaldı?', 'kacgun'], ['2027-takvimi', '2027 takvimi (PDF)', 'takvim']];
 yer(/<!--OZET-->/, `<section class="card ozet"><h2 class="lbl" style="margin:0">Bugün ne oldu? ${tarih} ${gun}</h2>
 <p>${bugunNe}</p>
-${haber.length ? `<ul>${haber.map(x => `<li><a href="${url(x.link)}" target="_blank" rel="noopener">${esc(x.baslik)}</a></li>`).join('')}</ul>` : ''}
-${para ? `<p>Bugün ${para}.</p>` : ''}${mac.length ? `<p>Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}.</p>` : ''}${th ? `<p>Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}</p>` : ''}
-<p>${kutlama.map(([u, a]) => `<a href="${u}/"><b>${esc(a)}</b></a> · `).join('')}<a href="bugun-ne-gunu/">Bugün günlerden ne, hangi özel güne kaç gün var?</a> · <a href="ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a> · <a href="2027-takvimi/">2027 takvimi (PDF)</a></p>
-<div class="src">Haber başlıkları: ${esc(T.gundem?.kaynak?.ad)}</div></section>${mevsimlik.length ? `
-<section class="card ozet"><h2 class="lbl" style="margin:0">Bu mevsimin yemekleri</h2><p style="line-height:2">${mevsimlik.map(t => `<a href="yemek-tarifleri/${t.slug}/">${esc(t.ad)} tarifi</a>`).join(' · ')} · <a href="yemek-tarifleri/"><b>Tüm tarifler</b></a></p></section>` : ''}`, 'özet yeri');
+<div class="gk">${kartlar.map(([u, ad, g]) => `<a href="${u}/"><img src="gorsel/kucuk/${g}.jpg" alt="" width="480" height="252" loading="lazy"><b>${esc(ad)}</b></a>`).join('')}</div>
+${para || mac.length || th ? `<p class="ek">${para ? `Bugün ${para}. ` : ''}${mac.length ? `Süper Lig'de bugün: ${mac.map(m => `${esc(m.ev)} – ${esc(m.deplasman)}${m.saat ? ` (${esc(m.saat)})` : ''}`).join(', ')}. ` : ''}${th ? `Tarihte bugün, ${esc(th.yil)}: ${esc(th.metin)}` : ''}</p>` : ''}</section>`, 'özet yeri');
+let foto = {}; try { foto = JSON.parse(fs.readFileSync(new URL('../data/tarif-foto.json', import.meta.url), 'utf8')); } catch {}
+const fotolu = mevsimlik.filter(t => foto[t.slug]?.kucuk), fotosuz = mevsimlik.filter(t => !foto[t.slug]?.kucuk);
+yer(/<!--TARIF-->/, mevsimlik.length ? `<section class="card ozet"><h2 class="lbl" style="margin:0">Bu mevsimin yemekleri</h2>
+<div class="gk">${fotolu.map(t => `<a href="yemek-tarifleri/${t.slug}/"><img src="${foto[t.slug].kucuk}" alt="" width="400" height="300" loading="lazy"><b>${esc(t.ad)} tarifi</b></a>`).join('')}</div>
+<p>${fotosuz.map(t => `<a href="yemek-tarifleri/${t.slug}/">${esc(t.ad)} tarifi</a> · `).join('')}<a href="yemek-tarifleri/"><b>Tüm tarifler</b></a></p></section>` : '', 'tarif yeri');
 fs.writeFileSync(dosya, h);
 console.log(`Ana sayfa özeti yazıldı: ${tarih}, ${haber.length} haber, ${mac.length} maç.`);
