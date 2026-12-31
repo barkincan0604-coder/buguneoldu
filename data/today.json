@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T09:31:16.116Z",
+ "updatedAt": "2026-12-31T09:42:16.261Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.51
    }
   ],
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 50711,
-  "try": 2628553,
-  "degisim": 4.15,
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "usd": 50862,
+  "try": 2635998,
+  "degisim": 4.54,
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "hava": {
   "kaynak": {
@@ -2397,17 +2397,23 @@
     ]
    }
   },
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "TÜGVA Ankara'dan Gazze'ye destek yürüyüşü öncesi Atakule'ye Filistin kefiyesi",
-  "link": "https://www.aa.com.tr/tr/gundem/tugva-ankaradan-gazzeye-destek-yuruyusu-oncesi-atakuleye-filistin-kefiyesi/4176760",
-  "zaman": "2026-12-31T09:18:41.000Z",
+  "baslik": "İsrailli komutandan \"Filistinlilerin canlı kalkan yapıldığını Genelkurmay Başkanı dahil herkes biliyordu\" itirafı",
+  "link": "https://www.aa.com.tr/tr/dunya/israilli-komutandan-filistinlilerin-canli-kalkan-yapildigini-genelkurmay-baskani-dahil-herkes-biliyordu-itirafi/4176812",
+  "zaman": "2026-12-31T09:33:45.000Z",
   "liste": [
+   {
+    "baslik": "İsrailli komutandan \"Filistinlilerin canlı kalkan yapıldığını Genelkurmay Başkanı dahil herkes biliyordu\" itirafı",
+    "link": "https://www.aa.com.tr/tr/dunya/israilli-komutandan-filistinlilerin-canli-kalkan-yapildigini-genelkurmay-baskani-dahil-herkes-biliyordu-itirafi/4176812",
+    "zaman": "2026-12-31T09:33:45.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
    {
     "baslik": "TÜGVA Ankara'dan Gazze'ye destek yürüyüşü öncesi Atakule'ye Filistin kefiyesi",
     "link": "https://www.aa.com.tr/tr/gundem/tugva-ankaradan-gazzeye-destek-yuruyusu-oncesi-atakuleye-filistin-kefiyesi/4176760",
@@ -2433,12 +2439,6 @@
     "kaynak": "TRT Haber"
    },
    {
-    "baslik": "Hindistan'da çığ düşen köyde 60'tan fazla kişinin yaşamını yitirmiş olabileceği bildirildi",
-    "link": "https://www.aa.com.tr/tr/dunya/hindistanda-cig-dusen-koyde-60tan-fazla-kisinin-yasamini-yitirmis-olabilecegi-bildirildi-/4176686",
-    "zaman": "2026-12-31T08:54:24.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "TOLUN F Bayraktar TB3'ten ilk atışını yaptı",
     "link": "https://www.trthaber.com/haber/gundem/tolun-f-bayraktar-tb3ten-ilk-atisini-yapti-968590.html",
     "zaman": "2026-12-31T08:35:00.000Z",
@@ -2451,7 +2451,7 @@
     "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "namaz": {
   "kaynak": {
@@ -2518,7 +2518,7 @@
      "05:52",
      "07:22",
      "12:16",
-     "14:39",
+     "14:38",
      "17:00",
      "18:24"
     ],
@@ -2580,7 +2580,7 @@
      "06:33",
      "08:03",
      "12:57",
-     "15:20",
+     "15:19",
      "17:41",
      "19:06"
     ]
@@ -2652,7 +2652,7 @@
      "06:50",
      "08:17",
      "13:17",
-     "15:46",
+     "15:45",
      "18:07",
      "19:29"
     ]
@@ -2680,7 +2680,7 @@
      "06:37",
      "08:10",
      "12:59",
-     "15:16",
+     "15:15",
      "17:37",
      "19:04"
     ],
@@ -2698,7 +2698,7 @@
      "05:57",
      "07:24",
      "12:23",
-     "14:52",
+     "14:51",
      "17:13",
      "18:35"
     ],
@@ -2950,7 +2950,7 @@
      "07:00",
      "08:34",
      "13:22",
-     "15:39",
+     "15:38",
      "18:00",
      "19:27"
     ],
@@ -3022,7 +3022,7 @@
      "06:42",
      "08:12",
      "13:06",
-     "15:29",
+     "15:28",
      "17:50",
      "19:15"
     ],
@@ -3048,7 +3048,7 @@
      "06:11",
      "07:37",
      "12:39",
-     "15:10",
+     "15:09",
      "17:31",
      "18:52"
     ]
@@ -3058,7 +3058,7 @@
      "06:12",
      "07:44",
      "12:34",
-     "14:54",
+     "14:53",
      "17:15",
      "18:41"
     ],
@@ -3228,7 +3228,7 @@
      "06:36",
      "08:08",
      "12:58",
-     "15:17",
+     "15:16",
      "17:38",
      "19:05"
     ]
@@ -3274,7 +3274,7 @@
      "06:31",
      "08:04",
      "12:53",
-     "15:11",
+     "15:10",
      "17:32",
      "18:59"
     ],
@@ -3354,7 +3354,7 @@
      "06:27",
      "07:56",
      "12:52",
-     "15:17",
+     "15:16",
      "17:38",
      "19:02"
     ]
@@ -3372,7 +3372,7 @@
      "06:11",
      "07:37",
      "12:40",
-     "15:12",
+     "15:11",
      "17:33",
      "18:53"
     ]
@@ -3390,7 +3390,7 @@
      "06:46",
      "08:17",
      "13:09",
-     "15:29",
+     "15:28",
      "17:50",
      "19:16"
     ]
@@ -3436,7 +3436,7 @@
      "06:09",
      "07:37",
      "12:35",
-     "15:02",
+     "15:01",
      "17:23",
      "18:45"
     ],
@@ -3490,7 +3490,7 @@
      "06:21",
      "07:47",
      "12:49",
-     "15:21",
+     "15:20",
      "17:42",
      "19:03"
     ],
@@ -3508,7 +3508,7 @@
      "06:47",
      "08:13",
      "13:14",
-     "15:45",
+     "15:44",
      "18:06",
      "19:27"
     ],
@@ -3876,7 +3876,7 @@
      "06:48",
      "08:20",
      "13:11",
-     "15:32",
+     "15:31",
      "17:53",
      "19:19"
     ]
@@ -3918,7 +3918,7 @@
     ]
    }
   },
-  "alindi": "2026-12-31T02:31:06.602Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "tarihte": {
   "kaynak": {
@@ -3930,7 +3930,7 @@
   "yil": 1892,
   "metin": "Deutsche Bank'ın da katılımcısı olduğu grubun yaptığı demiryolu Ankara'ya ulaştı.",
   "link": "https://tr.wikipedia.org/wiki/Deutsche_Bank",
-  "alindi": "2026-12-31T02:31:06.602Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "altin": {
   "kaynak": {
@@ -3953,7 +3953,7 @@
     "degisim": 1.37
    }
   ],
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5260,7 +5260,7 @@
     }
    }
   },
-  "alindi": "2026-12-31T02:31:06.602Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "avrupa": {
   "kaynak": {
@@ -5270,7 +5270,7 @@
   "tarih": "2026-12-31",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "superlig": {
   "kaynak": {
@@ -5281,7 +5281,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2026-12-31T09:31:16.116Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "tv": {
   "kaynak": {
@@ -5320,13 +5320,6 @@
     "kaynak_url": "https://www.startv.com.tr/yayin-akisi"
    },
    {
-    "kanal": "Kanal D",
-    "saat": "20:00",
-    "ad": "Karakuyu",
-    "tur": "",
-    "kaynak_url": "https://www.kanald.com.tr/yayin-akisi"
-   },
-   {
     "kanal": "TV8",
     "saat": "20:00",
     "ad": "O Ses Türkiye",
@@ -5334,11 +5327,47 @@
     "kaynak_url": "https://www.tv8.com.tr/yayin-akisi?tarih=2026-12-31"
    }
   ],
-  "alindi": "2026-12-31T08:31:18.086Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  },
  "market": {
   "tarih": "2026-12-31",
   "liste": [
+   {
+    "market": "BİM",
+    "urun": "Banvit Çıtır Tavuk Parçaları 700 g",
+    "fiyat": 215,
+    "gun": "29 Aralık aktüeli · stoklarla sınırlı",
+    "baslangic": "2026-12-29",
+    "bitis": "2027-01-04",
+    "kaynak_url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx?Bim_AktuelTarihKey=1744"
+   },
+   {
+    "market": "BİM",
+    "urun": "Yörsan %0,5 Yağlı Süt 1 L",
+    "fiyat": 44.5,
+    "gun": "29 Aralık aktüeli · stoklarla sınırlı",
+    "baslangic": "2026-12-29",
+    "bitis": "2027-01-04",
+    "kaynak_url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx?Bim_AktuelTarihKey=1744"
+   },
+   {
+    "market": "BİM",
+    "urun": "Sümeli Tam Yağlı Taze Kaşar Peyniri 400 g",
+    "fiyat": 259,
+    "gun": "29 Aralık aktüeli · stoklarla sınırlı",
+    "baslangic": "2026-12-29",
+    "bitis": "2027-01-04",
+    "kaynak_url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx?Bim_AktuelTarihKey=1744"
+   },
+   {
+    "market": "BİM",
+    "urun": "Dost Tam Yağlı Yumuşak Süzme Peynir 900 g",
+    "fiyat": 199,
+    "gun": "29 Aralık aktüeli · stoklarla sınırlı",
+    "baslangic": "2026-12-29",
+    "bitis": "2027-01-04",
+    "kaynak_url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx?Bim_AktuelTarihKey=1744"
+   },
    {
     "market": "ŞOK",
     "urun": "Milka Çilekli Çikolata 300 g",
@@ -5351,11 +5380,11 @@
    },
    {
     "market": "ŞOK",
-    "urun": "Lio Naturel Sızma Zeytinyağı 5 Lt",
-    "fiyat": 990,
-    "eski_fiyat": 1390,
-    "kaynak_url": "https://www.sokmarket.com.tr/lio-naturel-sizma-zeytinyagi-5-lt-p-900098",
-    "gun": "%29 indirim · bugünkü fiyat",
+    "urun": "Perwoll Sıvı Deterjan Renkliler 2.7 Lt",
+    "fiyat": 270,
+    "eski_fiyat": 449,
+    "kaynak_url": "https://www.sokmarket.com.tr/perwoll-sivi-deterjan-renkliler-2-7-lt-p-1229",
+    "gun": "%40 indirim · bugünkü fiyat",
     "baslangic": "2026-12-31",
     "bitis": "2026-12-31"
    },
@@ -5372,10 +5401,14 @@
   ],
   "kaynaklar": [
    {
+    "ad": "BİM Aktüel",
+    "url": "https://www.bim.com.tr/Categories/100/aktuel-urunler.aspx"
+   },
+   {
     "ad": "ŞOK İndirimli Ürünler",
     "url": "https://www.sokmarket.com.tr/indirimli-urunler-cms-pl1"
    }
   ],
-  "alindi": "2026-12-31T02:31:06.602Z"
+  "alindi": "2026-12-31T09:42:16.261Z"
  }
 }
