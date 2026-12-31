@@ -23,6 +23,7 @@ const EDEVLET = 'https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulam
 const resmiListe = (il, ek = 'na') => ODA_SAYFASI[il.slug]
   ? `<a href="${ODA_SAYFASI[il.slug].url}" rel="noopener">${esc(ODA_SAYFASI[il.slug].ad)} nöbet sayfası${ek}</a>`
   : `<a href="${EDEVLET}" rel="noopener">e-Devlet nöbetçi eczane sorgulaması${ek}</a>`;
+const resmiDugme = il => `<div class="share"><a class="ana" href="${ODA_SAYFASI[il.slug]?.url || EDEVLET}" target="_blank" rel="noopener">${ODA_SAYFASI[il.slug] ? 'Bugünkü listeyi odanın sitesinde aç' : "Bugünkü listeyi e-Devlet'te aç"}</a></div>`;
 // JSON-LD (Google için yapısal veri); </script> kaçışı
 const jsonld = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const kirinti = adimlar => ({ '@type': 'BreadcrumbList', itemListElement: adimlar.map(([ad, url], i) => ({ '@type': 'ListItem', position: i + 1, name: ad, item: url })) });
@@ -54,12 +55,15 @@ const nobetBetigi = (tarih, tarihYazi) => `<script>
 const OG_BOLUM = { 'nobetci-eczane': 'eczane', 'namaz-vakitleri': 'namaz', 'hava-durumu': 'hava', 'doviz-altin': 'doviz', akaryakit: 'akaryakit', 'yemek-tarifleri': 'tarif', 'ramazan-imsakiyesi': 'imsakiye', 'dini-gunler': 'dini', 'resmi-tatiller': 'tatil', 'kac-gun-kaldi': 'kacgun', 'bugun-ne-gunu': 'gun' };
 const ogYol = (yol, gorsel) => [gorsel?.dosya, `gorsel/og/${OG_BOLUM[yol.split('/')[0].replace(/^.+-kac-gun-kaldi$/, 'kac-gun-kaldi')] || (/-takvimi\//.test(yol) ? 'takvim' : '')}.jpg`].find(f => f && fs.existsSync(P(f)));
 const ogEtiket = (yol, gorsel) => { const f = ogYol(yol, gorsel), [w, h] = f && f === gorsel?.dosya ? [gorsel.w, gorsel.h] : [1200, 630]; return `<meta property="og:image" content="${SITE_URL}/${f || 'og.png'}">\n<meta property="og:image:width" content="${w}">\n<meta property="og:image:height" content="${h}">`; };
+// Üst menü: açık olan bölüm işaretlenir (bağlantı listesi index.html'dekiyle aynıdır)
+const MENU = [['nobetci-eczane','Nöbetçi eczane'], ['doviz-altin','Döviz ve altın'], ['hava-durumu','Hava durumu'], ['namaz-vakitleri','Namaz vakitleri'], ['akaryakit','Akaryakıt'], ['yemek-tarifleri','Yemek tarifleri'], ['kac-gun-kaldi','Kaç gün kaldı?'], ['2027-takvimi','2027 takvimi'], ['cuma-mesajlari','Mesajlar']];
+const menu = yol => { const b = yol.split('/')[0], s = /-kac-gun-kaldi$/.test(b) ? 'kac-gun-kaldi' : /-mesajlari$/.test(b) ? 'cuma-mesajlari' : b; return `<nav class="menu" aria-label="Bölümler">${MENU.map(([x, a]) => `<a href="/${x}/"${x === s ? ' aria-current="true"' : ''}>${a}</a>`).join('')}</nav><script>(function () { const m = document.querySelector('.menu'), a = m.querySelector('[aria-current]'); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - 16; })();</script>`; };
 const sayfaYaz = (yol, { baslik, aciklama, crumb, govde, ld = '', script = '', noindex = false, gorsel }) => {
   const html = sablonSayfa
     .replaceAll('{{BASLIK}}', esc(baslik)).replaceAll('{{ACIKLAMA}}', esc(aciklama))
     .replaceAll('{{URL}}', `${SITE_URL}/${yol.replace(/index\.html$/, '')}`).replaceAll('{{SITE}}', SITE_URL)
     .replace('{{JSONLD}}', () => (noindex ? '<meta name="robots" content="noindex">\n' : '<meta name="robots" content="max-image-preview:large">\n') + ld).replace('{{OGRESIM}}', () => ogEtiket(yol, gorsel))
-    .replace('{{CRUMB}}', () => crumb).replace('{{GOVDE}}', () => govde).replace('{{SCRIPT}}', () => script);
+    .replace('{{MENU}}', () => menu(yol)).replace('{{CRUMB}}', () => crumb).replace('{{GOVDE}}', () => govde).replace('{{SCRIPT}}', () => script);
   fs.mkdirSync(new URL('.', P(yol)), { recursive: true });
   fs.writeFileSync(P(yol), html);
 };
@@ -177,6 +181,7 @@ const uyari = [];
         .replaceAll('{{TARIH}}', tarih)
         .replaceAll('{{KAYNAK}}', kaynakHtml)
         .replace('{{JSONLD}}', () => ld)
+        .replace('{{MENU}}', () => menu(yol))
         .replace('{{OGRESIM}}', () => ogEtiket(yol))
         .replace('{{BILGI}}', () => kaynakBilgi(kaynak) + BILGI_SON)
         .replace('{{PAYLAS}}', () => paylas(`Bugün ${bulunma(ilce.ad)} nöbetçi eczaneler:`, `${SITE_URL}/${yol}`) + PAYLAS_BETIK)
@@ -213,7 +218,7 @@ for (const k of Object.keys(gorulen)) {
     noindex: !yakinda(k),
     ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Nöbetçi eczaneler', `${SITE_URL}/nobetci-eczane/`], [il.ad, `${SITE_URL}/nobetci-eczane/${is}/`], [ilce.ad, `${SITE_URL}/${yol}`]])),
     govde: `<header><h1 class="disp">${esc(ilce.ad)} nöbetçi eczaneler</h1></header>
-<section class="card"><p class="info">${esc(ilce.ad)} için ${esc(tarihYazi(today))} nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p></section>
+<section class="card"><p class="info">${esc(ilce.ad)} için ${esc(tarihYazi(today))} nöbet listesi şu an elimizde yok; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz. Liste yayımlanınca bu sayfa kendiliğinden güncellenir.</p>${resmiDugme(il)}</section>
 <section class="card"><h2 class="lbl" style="margin:0">${diger.length ? `${esc(il.ad)} ilinde bugün listesi olan ilçeler` : `${esc(il.ad)}`}</h2>${diger.length ? `<div class="ilce">${diger.map(x => `<a href="${esc(x.slug)}.html">${esc(x.ad)}</a>`).join('')}</div>` : ''}<a href="./" style="font-weight:600;text-decoration:none">Tüm ${esc(il.ad)} nöbetçi eczaneleri →</a>${l ? `<div class="ilce">${l}</div>` : ''}</section>`,
   });
   bosIlce++;
@@ -231,7 +236,8 @@ for (const il of iller) {
       baslik: `${il.ad} Nöbetçi Eczaneler · Bugün Ne Oldu`, aciklama: `${il.ad} nöbetçi eczaneler.`, crumb, noindex: !il.ilceler.some(x => yakinda(`${il.slug}/${x.slug}`)),
       ld: jsonld(kirintiLD),
       govde: `<header><h1 class="disp">${esc(il.ad)} nöbetçi eczaneler</h1></header>
-<section class="card"><p class="info">${esc(tamlayan(il.ad))} bugünkü nöbet listesini şu an otomatik olarak alamıyoruz; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz.</p></section>`,
+<section class="card"><p class="info">${esc(tamlayan(il.ad))} bugünkü nöbet listesini şu an otomatik olarak alamıyoruz; tahmini liste göstermiyoruz. Resmî liste için ${resmiListe(il)} bakabilir ya da 112'yi arayabilirsiniz.</p>${resmiDugme(il)}</section>
+${ilBaglantiKarti(il, 'eczane')}`,
     });
     continue;
   }
@@ -243,9 +249,11 @@ for (const il of iller) {
 ${list.map(p => { const tel = str(p.tel), dig = tel.replace(/[^\d+]/g, ''); return `<div class="row"><div><b>${esc(p.ad)}</b><div class="addr">${esc(str(p.adres) || `${ilce.ad} / ${il.ad}`)}</div>${str(p.not) ? `<div class="not">${esc(p.not)}</div>` : ''}</div>${dig ? `<a class="tel" href="tel:${esc(dig)}">${esc(tel)}</a>` : ''}</div>`; }).join('\n')}
 <a class="more" href="${esc(ilce.slug)}.html">${esc(ilce.ad)} sayfası: yol tarifi ve ayrıntılar →</a>
 </section>`).join('\n');
+  // İlçelerin beşte birinden azı yayımlandıysa liste eksiktir: başlıkta sayı verilmez, sayfada uyarılır
+  const eksik = ilceler.length / il.ilceler.length < 0.2;
   const verisiz = il.ilceler.filter(x => !ilceler.some(y => y.ilce.slug === x.slug));
   sayfaYaz(yol, {
-    baslik: `${il.ad} Nöbetçi Eczane: ${ty} (${toplam} Eczane)`,
+    baslik: `${il.ad} Nöbetçi Eczane: ${ty}${eksik ? '' : ` (${toplam} Eczane)`}`,
     aciklama: `${il.ad} nöbetçi eczane listesi, ${ty}: ${ilceler.length} ilçede ${toplam} eczane, adres ve telefon. Her gün güncellenir.`,
     crumb, script: nobetBetigi(tarih, esc(ty)) + PAYLAS_BETIK,
     ld: jsonld({ '@graph': [kirintiLD, { '@type': 'ItemList', name: `${il.ad} nöbetçi eczaneler (${tarih})`,
@@ -253,6 +261,7 @@ ${list.map(p => { const tel = str(p.tel), dig = tel.replace(/[^\d+]/g, ''); retu
     govde: `<div class="stale" id="stale" hidden></div>
 <header><h1 class="disp">${esc(il.ad)} nöbetçi eczaneler</h1>
 <div class="sub"><span class="badge" id="state">Nöbette</span><span>${esc(ty)} nöbet listesi · ${ilceler.length} ilçede ${toplam} eczane</span></div></header>
+${eksik ? `<div class="stale"><b>Bu liste eksik olabilir.</b> Resmî kaynakta bugün ${il.ilceler.length} ilçeden yalnızca ${ilceler.length} tanesinin kaydı var. Diğer ilçeler için ${resmiListe(il)} bakın.</div>` : ''}
 <section class="card" aria-labelledby="h-ilc"><h2 class="lbl" id="h-ilc" style="margin:0">İlçeler</h2>
 <div class="ilce">${ilceler.slice().sort((a, b) => a.ilce.ad.localeCompare(b.ilce.ad, 'tr')).map(x => `<a href="${esc(x.ilce.slug)}.html">${esc(x.ilce.ad)}</a>`).join('')}</div>
 ${verisiz.length ? `<p class="info" style="font-size:13px">Bugün listesi olmayan ilçeler: ${verisiz.map(x => esc(x.ad)).join(', ')}. Bu ilçeler için resmî listeye ${resmiListe(il, 'ndan')} bakabilirsiniz.</p>` : ''}
@@ -586,13 +595,15 @@ const trSayfalari = [];
   const ay = +today.slice(5, 7), ses = ay === 12 || ay <= 2 ? 'k' : ay <= 5 ? 'i' : ay <= 8 ? 'y' : 's';
   const etiket = t => [t.sure && `${t.sure} dk`, str(t.zorluk), t.kisi && `${t.kisi} kişilik`].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   const KUCUK = Object.fromEntries(Object.entries(fs.existsSync(P('data/tarif-foto.json')) ? readJSON('data/tarif-foto.json', {}) : {}).filter(([, f]) => f.kucuk && fs.existsSync(P(f.kucuk))).map(([s, f]) => [s, f.kucuk]));
-  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/">${KUCUK[t.slug] ? `<img src="/${KUCUK[t.slug]}" alt="" width="400" height="300" loading="lazy">` : ''}<b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
+  // Fotoğrafı olmayan tarifin kartında sade tabak çizimi durur
+  const TABAK = '<svg class="tabak" viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36"/><circle cx="80" cy="60" r="24"/><path d="M26 30v16a6 6 0 0 0 12 0V30M32 30v60M132 90V30c-8 4-11 14-11 26h11"/></svg>';
+  const kart = t => `<a class="tarif" href="/yemek-tarifleri/${t.slug}/">${KUCUK[t.slug] ? `<img src="/${KUCUK[t.slug]}" alt="" width="400" height="300" loading="lazy">` : TABAK}<b>${esc(t.ad)}</b><small>${esc([t.sure && t.sure + ' dk', str(t.zorluk)].filter(Boolean).join(' · '))}</small></a>`;
   const STIL = `<style>.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tags span{background:var(--chip,#EEF1F6);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .trf h3{font-size:17px;margin:14px 0 4px}.trf ul,.trf ol{margin:6px 0 0;padding-left:22px;line-height:1.6}.trf li{margin:4px 0}.trf ol li::marker{font-weight:700}
 .ipucu{background:var(--chip,#EEF1F6);border-radius:12px;padding:12px 14px;margin:0}
 .tarifler{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 5px)),1fr));gap:10px;margin-top:10px}
 .tarif{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#DDE2EA);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
-.tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+.tarif img{width:calc(100% + 24px);margin:-10px -12px 6px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:11px 11px 0 0}.tabak{width:calc(100% + 24px);margin:-10px -12px 6px;aspect-ratio:4/3;background:var(--chip,#EEF1F6);border-radius:11px 11px 0 0;fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.foto{margin:0}.foto img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;display:block}.foto figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 .tarif:hover{border-color:var(--accent,#1F43E0)}.tarif small{color:var(--mute,#5B6675)}</style>`;
   // Fotoğraflar: Wikimedia Commons, serbest lisanslı; yazar ve lisans sayfada yazar (data/tarif-foto.json)
   const SSS = readJSON('data/tarif-sss.json', {}); // tarif sayfasındaki soru-cevaplar: aramada sorulan sorulardan seçildi
@@ -878,7 +889,8 @@ if (TK) {
       sss: [[`${yb.slice(0, 4)} yılbaşı hangi güne denk geliyor?`, `1 Ocak ${yb.slice(0, 4)}, ${ybGun} günü. Yılbaşı gecesi ${gunluk(ekleGun(yb, -1))}.`],
         ['Yılbaşı resmî tatil mi?', `Evet, 1 Ocak resmî tatildir.${ybEk}`],
         ['31 Aralık tatil mi?', 'Hayır. 31 Aralık resmî tatil değildir; yalnızca 1 Ocak tatildir.']],
-      ek: '<a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a>' },
+      ek: '<a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a>',
+      bugun: today.endsWith('-01-01') ? `Bugün yılbaşı, ${gunluk(today)}. Mutlu yıllar! Bir sonraki ` : '' },
   ];
   for (const x of tekler) {
     if (!x.t) continue;
@@ -897,7 +909,7 @@ if (TK) {
 </script>`,
       govde: `<header><h1 class="disp">${x.kime} kaç gün kaldı?</h1></header>
 <section class="card"><div class="tiles"><div class="tile"><span>${esc(x.ad)}</span><b data-kalan="${x.t}">${gecti ? 'geçti' : yazi(n)}</b><small>${gunluk(x.t)}</small></div></div>
-<p class="info">${gecti ? `${yilX} ${esc(x.ad)} ${gunluk(x.t)} günü başladı. Gelecek yılın tarihi resmî takvimden eklenecek.` : n ? `<span class="gunluk">${x.kime} <b>${n} gün</b> kaldı.${hafta}</span> ${esc(x.ad)} ${gunluk(x.t)} günü.` : `${esc(x.ad)} bugün başlıyor.`}</p></section>
+<p class="info">${gecti ? `${yilX} ${esc(x.ad)} ${gunluk(x.t)} günü başladı. Gelecek yılın tarihi resmî takvimden eklenecek.` : n ? `<span class="gunluk">${x.bugun ? x.bugun + 'yılbaşına' : x.kime} <b>${n} gün</b> kaldı.${hafta}</span> ${esc(x.ad)} ${gunluk(x.t)} günü.` : `${esc(x.ad)} bugün başlıyor.`}</p></section>
 <section class="card"><h2 class="lbl" style="margin:0">${yilX} ${esc(x.ad)} tarihleri</h2><table class="tbl"><thead><tr><th>Gün</th><th>Tarih</th><th>Kalan</th></tr></thead><tbody>${x.satir.map(([a, t]) => `<tr><td>${esc(a)}</td><td>${D(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short', timeZone: 'UTC' })}</td><td data-kalan="${t}">${fark(t) < 0 ? 'geçti' : yazi(fark(t))}</td></tr>`).join('')}</tbody></table>
 <div class="src">Kaynak: ${x.ad === 'Yılbaşı' ? '2429 sayılı Kanun (resmî tatiller)' : `<a href="${esc(TK.kaynakDini.url)}" rel="noopener">${esc(TK.kaynakDini.ad)}</a>, resmî tatiller 2429 sayılı Kanun`}</div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Sık sorulanlar</h2>${x.sss.map(([s, c]) => `<div><h3 style="margin:0 0 4px;font-size:17px">${esc(s)}</h3><p class="info">${esc(c)}</p></div>`).join('')}</section>

@@ -48,6 +48,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Hanken Grote
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .brand i{width:14px;height:14px;background:var(--accent);border-radius:4px}
 .brand b{font-weight:800;font-size:26px}
+.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.menu a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.menu a:hover{border-color:var(--accent)}
+@media (min-width:760px){.menu{flex-wrap:wrap;margin:0;padding:0}}
 .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .upd{font-size:14px;color:var(--mute)}
 .upd:empty::before{content:"Güncellendi: bugün 00:00";visibility:hidden}
@@ -65,6 +71,7 @@ select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(-
 <select id="city" aria-label="Şehir seç"><option value="ankara">Ankara</option></select></label>
 </div>
 </header>
+<nav class="menu" aria-label="Bölümler"><a href="/nobetci-eczane/">Nöbetçi eczane</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/akaryakit/">Akaryakıt</a><a href="/yemek-tarifleri/">Yemek tarifleri</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/cuma-mesajlari/">Mesajlar</a></nav>
 <noscript><div class="nojs">Bu sayfa güncel verileri göstermek için JavaScript kullanır.</div></noscript>
 
 <style>
@@ -294,12 +301,17 @@ a.big:hover{text-decoration:underline;text-decoration-thickness:2px}
 </div>
 
 <style>
-footer{font-size:13px;color:var(--mute);text-align:center;padding-top:6px}
-footer a{color:inherit}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.alt b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.alt a{display:block;padding:6px 0;color:var(--mute);text-decoration:none}
+.alt a:hover{color:var(--accent);text-decoration:underline}
+footer p{margin:16px 0 0;font-size:13px}
+footer p a{color:inherit}
 </style>
 <!--OZET-->
 <details class="card illist"><summary>İllere göre nöbetçi eczaneler <span class="lbl" style="margin-left:auto;margin-right:12px">81 il</span></summary><div class="iller"><a href="nobetci-eczane/adana/">Adana</a><a href="nobetci-eczane/adiyaman/">Adıyaman</a><a href="nobetci-eczane/afyonkarahisar/">Afyonkarahisar</a><a href="nobetci-eczane/agri/">Ağrı</a><a href="nobetci-eczane/aksaray/">Aksaray</a><a href="nobetci-eczane/amasya/">Amasya</a><a href="nobetci-eczane/ankara/">Ankara</a><a href="nobetci-eczane/antalya/">Antalya</a><a href="nobetci-eczane/ardahan/">Ardahan</a><a href="nobetci-eczane/artvin/">Artvin</a><a href="nobetci-eczane/aydin/">Aydın</a><a href="nobetci-eczane/balikesir/">Balıkesir</a><a href="nobetci-eczane/bartin/">Bartın</a><a href="nobetci-eczane/batman/">Batman</a><a href="nobetci-eczane/bayburt/">Bayburt</a><a href="nobetci-eczane/bilecik/">Bilecik</a><a href="nobetci-eczane/bingol/">Bingöl</a><a href="nobetci-eczane/bitlis/">Bitlis</a><a href="nobetci-eczane/bolu/">Bolu</a><a href="nobetci-eczane/burdur/">Burdur</a><a href="nobetci-eczane/bursa/">Bursa</a><a href="nobetci-eczane/canakkale/">Çanakkale</a><a href="nobetci-eczane/cankiri/">Çankırı</a><a href="nobetci-eczane/corum/">Çorum</a><a href="nobetci-eczane/denizli/">Denizli</a><a href="nobetci-eczane/diyarbakir/">Diyarbakır</a><a href="nobetci-eczane/duzce/">Düzce</a><a href="nobetci-eczane/edirne/">Edirne</a><a href="nobetci-eczane/elazig/">Elazığ</a><a href="nobetci-eczane/erzincan/">Erzincan</a><a href="nobetci-eczane/erzurum/">Erzurum</a><a href="nobetci-eczane/eskisehir/">Eskişehir</a><a href="nobetci-eczane/gaziantep/">Gaziantep</a><a href="nobetci-eczane/giresun/">Giresun</a><a href="nobetci-eczane/gumushane/">Gümüşhane</a><a href="nobetci-eczane/hakkari/">Hakkari</a><a href="nobetci-eczane/hatay/">Hatay</a><a href="nobetci-eczane/igdir/">Iğdır</a><a href="nobetci-eczane/isparta/">Isparta</a><a href="nobetci-eczane/istanbul/">İstanbul</a><a href="nobetci-eczane/izmir/">İzmir</a><a href="nobetci-eczane/kahramanmaras/">Kahramanmaraş</a><a href="nobetci-eczane/karabuk/">Karabük</a><a href="nobetci-eczane/karaman/">Karaman</a><a href="nobetci-eczane/kars/">Kars</a><a href="nobetci-eczane/kastamonu/">Kastamonu</a><a href="nobetci-eczane/kayseri/">Kayseri</a><a href="nobetci-eczane/kirikkale/">Kırıkkale</a><a href="nobetci-eczane/kirklareli/">Kırklareli</a><a href="nobetci-eczane/kirsehir/">Kırşehir</a><a href="nobetci-eczane/kilis/">Kilis</a><a href="nobetci-eczane/kocaeli/">Kocaeli</a><a href="nobetci-eczane/konya/">Konya</a><a href="nobetci-eczane/kutahya/">Kütahya</a><a href="nobetci-eczane/malatya/">Malatya</a><a href="nobetci-eczane/manisa/">Manisa</a><a href="nobetci-eczane/mardin/">Mardin</a><a href="nobetci-eczane/mersin/">Mersin</a><a href="nobetci-eczane/mugla/">Muğla</a><a href="nobetci-eczane/mus/">Muş</a><a href="nobetci-eczane/nevsehir/">Nevşehir</a><a href="nobetci-eczane/nigde/">Niğde</a><a href="nobetci-eczane/ordu/">Ordu</a><a href="nobetci-eczane/osmaniye/">Osmaniye</a><a href="nobetci-eczane/rize/">Rize</a><a href="nobetci-eczane/sakarya/">Sakarya</a><a href="nobetci-eczane/samsun/">Samsun</a><a href="nobetci-eczane/siirt/">Siirt</a><a href="nobetci-eczane/sinop/">Sinop</a><a href="nobetci-eczane/sivas/">Sivas</a><a href="nobetci-eczane/sanliurfa/">Şanlıurfa</a><a href="nobetci-eczane/sirnak/">Şırnak</a><a href="nobetci-eczane/tekirdag/">Tekirdağ</a><a href="nobetci-eczane/tokat/">Tokat</a><a href="nobetci-eczane/trabzon/">Trabzon</a><a href="nobetci-eczane/tunceli/">Tunceli</a><a href="nobetci-eczane/usak/">Uşak</a><a href="nobetci-eczane/van/">Van</a><a href="nobetci-eczane/yalova/">Yalova</a><a href="nobetci-eczane/yozgat/">Yozgat</a><a href="nobetci-eczane/zonguldak/">Zonguldak</a></div></details>
-<footer>buguneoldu.com · Reklamsız, kaydırmadan okunan sabah sayfası · <a href="nobetci-eczane/">Nöbetçi eczaneler</a> · <a href="akaryakit/">Akaryakıt fiyatları</a> · <a href="namaz-vakitleri/">Namaz vakitleri</a> · <a href="hava-durumu/">Hava durumu</a> · <a href="doviz-altin/">Döviz ve altın</a> · <a href="bugun-ne-gunu/">Bugün günlerden ne?</a> · <a href="yemek-tarifleri/">Yemek tarifleri</a> · <a href="ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a> · <a href="dini-gunler/">Dini günler</a> · <a href="resmi-tatiller/">Resmî tatiller</a> · <a href="yilbasi-mesajlari/">Yılbaşı mesajları</a> · <a href="kandil-mesajlari/">Kandil mesajları</a> · <a href="cuma-mesajlari/">Cuma mesajları</a> · <a href="hakkinda.html">Hakkında ve gizlilik</a></footer>
+<footer><div class="alt"><div><b>Her gün</b><a href="/nobetci-eczane/">Nöbetçi eczaneler</a><a href="/doviz-altin/">Döviz ve altın</a><a href="/akaryakit/">Akaryakıt fiyatları</a><a href="/hava-durumu/">Hava durumu</a><a href="/namaz-vakitleri/">Namaz vakitleri</a><a href="/yemek-tarifleri/">Yemek tarifleri</a></div><div><b>Takvim</b><a href="/bugun-ne-gunu/">Bugün günlerden ne?</a><a href="/kac-gun-kaldi/">Kaç gün kaldı?</a><a href="/ramazana-kac-gun-kaldi/">Ramazana kaç gün kaldı?</a><a href="/2027-takvimi/">2027 takvimi</a><a href="/resmi-tatiller/">Resmî tatiller</a><a href="/dini-gunler/">Dini günler</a><a href="/ramazan-imsakiyesi/">Ramazan imsakiyesi 2027</a></div><div><b>Mesajlar</b><a href="/cuma-mesajlari/">Cuma mesajları</a><a href="/kandil-mesajlari/">Kandil mesajları</a><a href="/yilbasi-mesajlari/">Yılbaşı mesajları</a></div></div><p>buguneoldu.com · Reklamsız, her gün güncellenir · <a href="/hakkinda.html">Hakkında ve gizlilik</a></p></footer>
 
 </div>
 <script>
