@@ -677,7 +677,7 @@ function renderCity(slug) {
     $('wxTm').textContent = yaOk ? `${deg(ya.max)} / ${deg(ya.min)}` : ''; show('wxTmC', yaOk);
     setSrc('s-wx', [D.hava.kaynak]);
     wx = {t: w.t, durum};
-    $('wxIl').href = `hava-durumu/${encodeURIComponent(slug)}/`; $('wxIl').textContent = `${il.ad} hava durumu ve günlük tahmin`;
+    $('wxIl').href = `hava-durumu/${encodeURIComponent(slug)}/`; $('wxIl').textContent = `${il.ad} saatlik ve 15 günlük hava durumu`;
   });
 
   card('c-pray', () => {

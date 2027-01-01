@@ -448,50 +448,149 @@ ${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const
 
 // ---- hava durumu: /hava-durumu/ ve /hava-durumu/{il}/ ----
 const hvSayfalari = [];
+// Ayrıntı: 16 gün + 48 saat (data/hava-detay.json). 14 saatten eskiyse sayfalar yalnızca 3 günlük tahminle çıkar.
+const HD_ = readJSON('data/hava-detay.json', {});
+const HD = HD_.alindi && (Date.now() - new Date(HD_.alindi)) < 14 * 36e5 ? HD_ : null;
+const gunEkle = (t, n) => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const haftaGunu = t => new Date(t + 'T12:00:00Z').getUTCDay();
+const gunYaz = (t, o) => new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' });
+const HAVA_YARIN = gunEkle(today, 1);
+const karli = k => (k >= 71 && k <= 77) || k === 85 || k === 86;
+const yagisli = k => k >= 51;
+// Bugünden başlayan gün listesi; ilk günlerde yarım saatte bir yenilenen değerler önceliklidir
+const havaGunleri = (slug, w) => {
+  const m = new Map();
+  for (const g of HD?.iller?.[slug]?.gunler || []) m.set(g[0], { tarih: g[0], kod: g[1], max: g[2], min: g[3], yagis: g[4], mm: g[5], kar: g[6], ruzgar: g[7], dogus: g[8], batis: g[9] });
+  for (const g of w?.gunler || []) if (typeof g?.max === 'number' && typeof g?.min === 'number') m.set(g.tarih, { ...m.get(g.tarih), ...g });
+  return [...m.values()].filter(g => g.tarih >= today).sort((a, c) => a.tarih < c.tarih ? -1 : 1).slice(0, 15);
+};
+const IKON = {
+  gunes: '<circle cx="12" cy="12" r="4.5" fill="#F7B733" stroke="none"/><path stroke="#F7B733" d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',
+  ay: '<path fill="#B9C4F5" stroke="none" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+  parcali: '<circle cx="9" cy="8.5" r="3.6" fill="#F7B733" stroke="none"/><path fill="#AEBBCB" stroke="none" d="M8 19a4 4 0 0 1-.3-8 5.2 5.2 0 0 1 9.9 1.1A3.5 3.5 0 0 1 17.5 19z"/>',
+  aybulut: '<path fill="#B9C4F5" stroke="none" d="M12.5 8A5 5 0 0 1 6 3.2 5.2 5.2 0 1 0 12.5 8z"/><path fill="#AEBBCB" stroke="none" d="M8 19a4 4 0 0 1-.3-8 5.2 5.2 0 0 1 9.9 1.100A3.5 3.5 0 0 1 17.5 19z"/>',
+  bulut: '<path fill="#AEBBCB" stroke="none" d="M7 18.500a4.5 4.5 0 0 1-.3-9 5.8 5.8 0 0 1 11 1.200A4 4 0 0 1 17.5 18.500z"/>',
+  sis: '<path stroke="#AEBBCB" d="M4 8h16M6 12h12M4 16h16"/>',
+  yagmur: '<path fill="#AEBBCB" stroke="none" d="M7 14.500a4 4 0 0 1-.2-8 5.2 5.2 0 0 1 9.9 1A3.6 3.6 0 0 1 17 14.500z"/><path stroke="#4F9BF0" d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/>',
+  kar: '<path fill="#AEBBCB" stroke="none" d="M7 14.500a4 4 0 0 1-.2-8 5.2 5.2 0 0 1 9.9 1A3.6 3.6 0 0 1 17 14.500z"/><path stroke="#7CC4F5" stroke-width="2.6" d="M8 17.500h.01M12 19.500h.01M16 17.500h.01M9.5 21.500h.01M14.5 21.500h.01"/>',
+  firtina: '<path fill="#8FA0B5" stroke="none" d="M7 14.500a4 4 0 0 1-.2-8 5.2 5.2 0 0 1 9.9 1A3.6 3.6 0 0 1 17 14.500z"/><path fill="#F7B733" stroke="none" d="M12.5 12.500l-3.5 5h2.500l-1 4 4-5.500H12z"/>',
+};
+const ikon = (k, gunduz = true) => `<svg class="hi" viewBox="0 0 24 24" aria-hidden="true">${IKON[k === 0 ? (gunduz ? 'gunes' : 'ay') : k <= 2 ? (gunduz ? 'parcali' : 'aybulut') : k === 3 ? 'bulut' : k <= 48 ? 'sis' : karli(k) ? 'kar' : k >= 95 ? 'firtina' : k >= 51 ? 'yagmur' : 'bulut']}</svg>`;
+const yuzde = y => typeof y === 'number' ? '%' + y : '—';
+const gunEtiket = t => t === today ? 'Bugün' : t === HAVA_YARIN ? 'Yarın' : gunYaz(t, { weekday: 'long' });
+// Gün satırları: simge, yağış ihtimali ve haftanın sıcaklık aralığındaki yerini gösteren çubuk
+const gunListesi = gunler => {
+  const lo = Math.min(...gunler.map(g => g.min)), hi = Math.max(...gunler.map(g => g.max)), ar = Math.max(1, hi - lo);
+  return `<div class="hgl">${gunler.map(g => `<div class="hg1"><span><b>${gunEtiket(g.tarih)}</b><small>${gunYaz(g.tarih, { day: 'numeric', month: 'long' })}</small></span>${ikon(g.kod)}<span class="hd">${esc(wmo(g.kod, true) || '—')}<small>Yağış ${yuzde(g.yagis)}${g.kar >= 0.5 ? ` · ${String(Math.round(g.kar)||1)} cm kar` : ''}</small></span><span class="hmin">${derece(g.min)}</span><i class="hc"><i style="left:${Math.round((g.min - lo) / ar * 100)}%;right:${Math.round((hi - g.max) / ar * 100)}%"></i></i><b class="hmax">${derece(g.max)}</b></div>`).join('')}</div>`;
+};
+const SAAT_BETIK = `<script>(function () { try { const s = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Istanbul' }).slice(0, 13).replace(' ', 'T'), l = [...document.querySelectorAll('.hs [data-s]')]; if (l.some(x => x.dataset.s >= s)) l.forEach(x => { if (x.dataset.s < s) x.hidden = true; }); } catch {} })();</script>`;
+const kucuk = s => s.toLocaleLowerCase('tr');
+const gunCumle = t => t === today ? 'bugün' : t === HAVA_YARIN ? 'yarın' : gunYaz(t, { day: 'numeric', month: 'long', weekday: 'long' });
+const karGunleri = gunler => gunler.filter(g => karli(g.kod) && g.kar >= 0.5);
+const serpinti = gunler => gunler.find(g => karli(g.kod));
+const karYok = gunler => { const g = serpinti(gunler); return g ? `Belirgin kar görünmüyor; ${gunCumle(g.tarih)} hafif kar serpintisi ihtimali var (yağış ihtimali ${yuzde(g.yagis)}).` : `Şehir merkezinde önümüzdeki ${gunler.length} gün için kar görünmüyor.`; };
+const haftaSonu = haftaGunu(today) === 0 ? [today] : [gunEkle(today, 6 - haftaGunu(today)), gunEkle(today, 7 - haftaGunu(today))];
+const kisMevsimi = [11, 12, 1, 2, 3].includes(+today.slice(5, 7));
+const kesin = y => typeof y === 'number' && y >= 60 ? 'bekleniyor' : 'ihtimali var';
+const havaSSS = (ad, gunler) => {
+  const B = bulunma(ad), ya = gunler.find(g => g.tarih === HAVA_YARIN), hs = gunler.filter(g => haftaSonu.includes(g.tarih)), kar = karGunleri(gunler), yag = gunler.filter(g => yagisli(g.kod) && (g.yagis ?? 0) >= 30), s = [];
+  if (ya) s.push([`${B} yarın hava nasıl olacak?`, `${gunYaz(ya.tarih, { day: 'numeric', month: 'long', weekday: 'long' })} günü ${kucuk(wmo(ya.kod, true) || 'değişken')} hava bekleniyor. En yüksek ${derece(ya.max)}, en düşük ${derece(ya.min)}, yağış ihtimali ${yuzde(ya.yagis)}.`]);
+  if (hs.length && gunler.length > 3) s.push([`${B} hafta sonu hava nasıl?`, hs.map(g => `${gunYaz(g.tarih, { weekday: 'long' })} ${kucuk(wmo(g.kod, true) || 'değişken')}, ${derece(g.max)} / ${derece(g.min)}, yağış ihtimali ${yuzde(g.yagis)}`).join('. ') + '.']);
+  if (gunler.length > 3 && (kisMevsimi || kar.length)) s.push([`${B} kar yağacak mı?`, kar.length ? `Tahmine göre ilk kar ${gunCumle(kar[0].tarih)} görünüyor: yaklaşık ${Math.round(kar[0].kar) || 1} cm, yağış ihtimali ${yuzde(kar[0].yagis)}.${kar.length > 1 ? ` Önümüzdeki ${gunler.length} günde toplam ${kar.length} gün kar görünüyor.` : ''}${kar[0].tarih > gunEkle(today, 6) ? ' Bir haftadan uzak günler değişebilir.' : ''}` : `${karYok(gunler)} Yüksek kesimlerde durum farklı olabilir.`]);
+  if (gunler.length > 3) s.push([`${B} ne zaman yağış var?`, yag.length ? `${yag.slice(0, 3).map(g => `${gunCumle(g.tarih)} (${kucuk(wmo(g.kod, true))}, %${g.yagis})`).join(', ')}${yag.length > 3 ? ' ve sonrasında başka günler' : ''}.`.replace(/^./, c => c.toLocaleUpperCase('tr')) : `Önümüzdeki ${gunler.length} günde belirgin bir yağış görünmüyor.`]);
+  return s;
+};
+const sssKarti = (baslik, s) => s.length ? `<section class="card"><h2 class="lbl" style="margin:0">${esc(baslik)}</h2>${s.map(([q, a]) => `<h3 class="hq">${esc(q)}</h3><p class="info">${esc(a)}</p>`).join('')}</section>` : '';
+let havaOzel = [];
 if (HV) {
   const kaynakH = `<a href="${esc(HV.kaynak?.url || 'https://open-meteo.com/')}" rel="noopener">${esc(HV.kaynak?.ad || 'Open-Meteo')}</a>`;
   const saat = new Date(HV.alindi).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
-  const gunAdi = t => t === today ? 'Bugün' : new Date(t + 'T12:00:00Z').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  const bilgiH = 'Tahminler, Open-Meteo hava modeli verisinden il merkezi için alınır ve gün içinde yarım saatte bir yenilenir. Yağış değeri, gün içinde yağış görülme olasılığıdır. İlçelerde ve yüksek kesimlerde değerler farklı olabilir.';
+  const bilgiH = 'Tahminler, Open-Meteo hava modeli verisinden il merkezi için alınır. Anlık değerler gün içinde yarım saatte bir, saatlik ve 15 günlük tahmin üç saatte bir yenilenir. İlk 3 gün en güvenilir bölümdür; bir haftadan sonrası kesin tahmin değil, genel gidiş olarak okunmalıdır. İlçelerde ve yüksek kesimlerde değerler farklı olabilir. Resmî uyarılar için Meteoroloji Genel Müdürlüğü\'nü izleyin.';
   const varIller = iller.filter(il => havaVar(il.slug));
+  const G = Object.fromEntries(varIller.map(il => [il.slug, havaGunleri(il.slug, HV.iller[il.slug])]));
+  const uzun = varIller.length > 70 && varIller.every(il => G[il.slug].length > 7);
+  const karListe = uzun ? varIller.map(il => ({ il, kar: karGunleri(G[il.slug]) })).filter(x => x.kar.length).sort((a, c) => a.kar[0].tarih < c.kar[0].tarih ? -1 : a.kar[0].tarih > c.kar[0].tarih ? 1 : c.kar[0].kar - a.kar[0].kar) : [];
+  havaOzel = uzun ? [['yarin', 'Yarın hava nasıl olacak?'], ['hafta-sonu', 'Hafta sonu hava durumu'], ...(karListe.length ? [['kar-yagisi', 'Kar ne zaman yağacak?']] : [])] : [];
+  const ozelKart = haric => { const l = [...(haric ? [['', '81 il hava durumu']] : []), ...havaOzel.filter(x => x[0] !== haric)]; return l.length ? `<section class="card"><h2 class="lbl" style="margin:0">Hava durumu sayfaları</h2><div class="ilce">${l.map(([s, a]) => `<a href="/hava-durumu/${s ? s + '/' : ''}">${a}</a>`).join('')}</div></section>` : ''; };
+  const simdi = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 13);
   for (const il of varIller) {
-    const w = HV.iller[il.slug], i = w.gunler.findIndex(g => g?.tarih === today), bu = w.gunler[i];
-    const gunler = w.gunler.slice(i).filter(g => g && /^\d{4}-\d\d-\d\d$/.test(g.tarih) && typeof g.max === 'number' && typeof g.min === 'number');
-    const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true);
+    const w = HV.iller[il.slug], gunler = G[il.slug], bu = gunler[0], ya = gunler[1], ad = il.ad, n = gunler.length;
+    const durum = wmo(w.kod, w.gunduz) || wmo(bu.kod, true), saatler = (HD?.iller?.[il.slug]?.saatler || []).filter(s => s[0] >= simdi).slice(0, 30);
+    const ilk3 = gunler.slice(0, 3), yagis3 = ilk3.filter(g => yagisli(g.kod) && (g.yagis ?? 0) >= 30);
+    const ek = [Number.isFinite(w.his) ? `<span>Hissedilen <b>${derece(w.his)}</b></span>` : '', Number.isFinite(w.nem) ? `<span>Nem <b>%${w.nem}</b></span>` : '', Number.isFinite(w.ruzgar) ? `<span>Rüzgâr <b>${w.ruzgar} km/sa</b></span>` : '', bu.dogus && bu.batis ? `<span>Gün doğumu <b>${bu.dogus}</b></span><span>Gün batımı <b>${bu.batis}</b></span>` : ''].join('');
     sayfaYaz(`hava-durumu/${il.slug}/index.html`, {
-      baslik: `${il.ad} Hava Durumu: Bugün, Yarın, ${gunler.length > 3 ? '3 ve ' : ''}${gunler.length} Günlük Tahmin`,
-      aciklama: `${il.ad} hava durumu: şu an ${derece(w.t)}${durum ? ', ' + durum.toLocaleLowerCase('tr') : ''}. Bugün en yüksek ${derece(bu.max)}, en düşük ${derece(bu.min)}${typeof bu.yagis === 'number' ? `, yağış ihtimali %${bu.yagis}` : ''}. ${gunler.length} günlük tahmin.`,
-      crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › ${esc(il.ad)}`,
-      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [il.ad, `${SITE_URL}/hava-durumu/${il.slug}/`]])),
-      script: PAYLAS_BETIK,
-      govde: `<header><h1 class="disp">${esc(il.ad)} hava durumu</h1>
+      baslik: n > 7 ? `${ad} Hava Durumu: 3 Günlük, ${n} Günlük ve Saatlik` : `${ad} Hava Durumu: Bugün, Yarın, ${n} Günlük Tahmin`,
+      aciklama: `${ad} hava durumu şu an ${derece(w.t)}${durum ? ', ' + kucuk(durum) : ''}. Bugün ${derece(bu.max)} / ${derece(bu.min)}${ya ? `, yarın ${derece(ya.max)} / ${derece(ya.min)} ${kucuk(wmo(ya.kod, true))}` : ''}. Saatlik, 3 günlük${n > 7 ? ` ve ${n} günlük` : ''} tahmin.`,
+      crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › ${esc(ad)}`,
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [ad, `${SITE_URL}/hava-durumu/${il.slug}/`]])),
+      script: PAYLAS_BETIK + (saatler.length ? SAAT_BETIK : ''),
+      govde: `<header><h1 class="disp">${esc(ad)} hava durumu</h1>
 <div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saat)} itibarıyla</span></div></header>
-<section class="card"><div class="tiles"><div class="tile"><span>Şu an</span><b>${derece(w.t)}</b><small>${esc(durum)}</small></div><div class="tile"><span>Bugün</span><b>${derece(bu.max)} / ${derece(bu.min)}</b><small>en yüksek / en düşük</small></div><div class="tile"><span>Yağış ihtimali</span><b>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</b><small>bugün</small></div></div>
-<div class="src">Kaynak: ${kaynakH} · il merkezi</div></section>
-${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${gunler.length} günlük tahmin</h2><table class="tbl"><thead><tr><th>Gün</th><th>Durum</th><th>En yüksek</th><th>En düşük</th><th>Yağış</th></tr></thead><tbody>
-${gunler.map(g => `<tr><td>${esc(gunAdi(g.tarih))}</td><td style="white-space:normal">${esc(wmo(g.kod, true) || '—')}</td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${typeof g.yagis === 'number' ? '%' + g.yagis : '—'}</td></tr>`).join('\n')}
-</tbody></table></section>` : ''}
-${paylas(`${il.ad} hava durumu bugün:`, `${SITE_URL}/hava-durumu/${il.slug}/`)}
+<section class="card hava${w.gunduz ? '' : ' gece'}"><div class="hust">${ikon(w.kod, w.gunduz)}<div><b class="hb1 disp">${derece(w.t)}</b><span>${esc(durum)}</span></div><div class="hyan"><b>${derece(bu.max)} / ${derece(bu.min)}</b><small>bugün en yüksek / en düşük</small><b>${yuzde(bu.yagis)}</b><small>yağış ihtimali</small></div></div>
+${ek ? `<div class="hek">${ek}</div>` : ''}
+<p class="info">${esc(`${bulunma(ad)} bugün ${kucuk(wmo(bu.kod, true) || 'değişken')} hava var, sıcaklık ${derece(bu.min)} ile ${derece(bu.max)} arasında.${ya ? ` Yarın ${kucuk(wmo(ya.kod, true) || 'değişken')}, en yüksek ${derece(ya.max)}.` : ''} ${yagis3.length ? `3 gün içinde yağış ${kesin(Math.max(...yagis3.map(g => g.yagis)))}: ${yagis3.map(g => gunCumle(g.tarih)).join(', ')}.` : '3 gün içinde belirgin yağış görünmüyor.'}`)}</p></section>
+${ilk3.length > 1 ? `<section class="card"><h2>${esc(ad)} için ${ilk3.length} günlük hava durumu</h2><div class="h3g">${ilk3.map(g => `<div><b>${gunEtiket(g.tarih)}</b><small>${gunYaz(g.tarih, { day: 'numeric', month: 'long' })}</small>${ikon(g.kod)}<strong>${derece(g.max)} <em>${derece(g.min)}</em></strong><span>${esc(wmo(g.kod, true) || '—')}</span><small>Yağış ${yuzde(g.yagis)}</small></div>`).join('')}</div></section>` : ''}
+${saatler.length > 5 ? `<section class="card"><h2>${esc(ad)} saatlik hava durumu</h2><div class="hs" tabindex="0" aria-label="Saatlik tahmin, yana kaydırın">${saatler.map(s => `<div data-s="${s[0]}"><small>${s[0].slice(11)}:00</small>${ikon(s[3], s[0].slice(11) >= (bu.dogus || '07').slice(0, 2) && s[0].slice(11) <= (bu.batis || '18').slice(0, 2))}<b>${derece(s[1])}</b><small>${yuzde(s[2])}</small></div>`).join('')}</div><div class="src">Alttaki yüzde, o saatteki yağış ihtimalidir.</div></section>` : ''}
+${n > 3 ? `<section class="card"><h2>${esc(ad)} ${n} günlük hava durumu</h2>${gunListesi(gunler)}<div class="src">Bir haftadan sonraki günler değişebilir, genel gidiş olarak okuyun. Kaynak: ${kaynakH} · il merkezi</div></section>` : `<div class="src">Kaynak: ${kaynakH} · il merkezi</div>`}
+${paylas(`${ad} hava durumu bugün:`, `${SITE_URL}/hava-durumu/${il.slug}/`)}
+${sssKarti(`${ad} hava durumu: merak edilenler`, havaSSS(ad, gunler))}
 ${ilceKarti(il, 'hava')}
+${ozelKart('')}
 ${ilBaglantiKarti(il, 'hava')}
 <section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
     });
     hvSayfalari.push({ yol: `hava-durumu/${il.slug}/`, tarih: today });
   }
+  const alfabe = [...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  const ozelSayfa = (slug, h1, baslik, aciklama, alt, govde) => {
+    sayfaYaz(`hava-durumu/${slug}/index.html`, {
+      baslik, aciklama, script: PAYLAS_BETIK,
+      crumb: `<a href="/">Ana sayfa</a> › <a href="/hava-durumu/">Hava durumu</a> › ${esc(h1)}`,
+      ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`], [h1, `${SITE_URL}/hava-durumu/${slug}/`]])),
+      govde: `<header><h1 class="disp">${esc(h1)}</h1><div class="sub"><span>${esc(alt)}</span></div></header>
+${govde}
+${paylas(h1, `${SITE_URL}/hava-durumu/${slug}/`)}
+${ozelKart(slug)}
+<section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
+    });
+    hvSayfalari.push({ yol: `hava-durumu/${slug}/`, tarih: today });
+  };
+  const ilAd = Object.fromEntries(varIller.map(il => [il.slug, il]));
+  const buyuk = ['istanbul', 'ankara', 'izmir', 'bursa', 'antalya', 'konya'].map(s => ilAd[s]).filter(Boolean);
+  const gunTablosu = t => `<table class="tbl ht"><thead><tr><th>İl</th><th>Durum</th><th>Gündüz</th><th>Gece</th><th>Yağış</th></tr></thead><tbody>${alfabe.map(il => { const g = G[il.slug].find(x => x.tarih === t); return g ? `<tr><td><a href="/hava-durumu/${il.slug}/">${esc(il.ad)}</a></td><td>${ikon(g.kod)}<span>${esc(wmo(g.kod, true) || '—')}</span></td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${yuzde(g.yagis)}</td></tr>` : ''; }).join('')}</tbody></table>`;
+  const genel = t => { const l = varIller.map(il => ({ il, g: G[il.slug].find(x => x.tarih === t) })).filter(x => x.g), s = [...l].sort((a, c) => c.g.max - a.g.max), so = [...l].sort((a, c) => a.g.min - c.g.min), kr = l.filter(x => karli(x.g.kod)).length, yg = l.filter(x => yagisli(x.g.kod) && !karli(x.g.kod)).length; return `En sıcak il ${s[0].il.ad} (${derece(s[0].g.max)}), en soğuk il ${so[0].il.ad} (${derece(so[0].g.min)}). ${yg || kr ? `${[yg ? `${yg} ilde yağmur` : '', kr ? `${kr} ilde kar` : ''].filter(Boolean).join(', ')} görünüyor.` : 'İl merkezlerinde yağış görünmüyor.'}`; };
+  if (uzun) {
+    const yz = gunYaz(HAVA_YARIN, { day: 'numeric', month: 'long', weekday: 'long' });
+    ozelSayfa('yarin', 'Yarın hava nasıl olacak?', `Yarın Hava Nasıl Olacak? ${yz}, 81 İl`, `Yarın (${yz}) hava durumu: ${genel(HAVA_YARIN)} 81 ilin gündüz ve gece sıcaklığı, yağış ihtimali.`, `${yz} · 81 il merkezi`,
+      `<section class="card"><p class="info">${esc(genel(HAVA_YARIN))}</p></section>${sssKarti('Büyük şehirlerde yarın', buyuk.map(il => { const g = G[il.slug][1]; return [`${bulunma(il.ad)} yarın hava nasıl?`, `${wmo(g.kod, true)}, en yüksek ${derece(g.max)}, en düşük ${derece(g.min)}, yağış ihtimali ${yuzde(g.yagis)}.`]; }))}<section class="card"><h2>81 ilde yarınki hava</h2>${gunTablosu(HAVA_YARIN)}</section>`);
+    const hsY = haftaSonu.map(t => gunYaz(t, { day: 'numeric', month: 'long' })).join(' ve ');
+    ozelSayfa('hafta-sonu', 'Hafta sonu hava durumu', `Hafta Sonu Hava Durumu: ${hsY}, 81 İl`, `Hafta sonu hava nasıl olacak? ${gunYaz(haftaSonu[0], { weekday: 'long' })}: ${genel(haftaSonu[0])} 81 il için tahmin.`, `${hsY} · 81 il merkezi`,
+      haftaSonu.map(t => `<section class="card"><h2>${gunYaz(t, { weekday: 'long' })}, ${gunYaz(t, { day: 'numeric', month: 'long' })}</h2><p class="info">${esc(genel(t))}</p>${gunTablosu(t)}</section>`).join(''));
+  }
+  if (karListe.length) {
+    const sinir = gunEkle(today, 6), yakin = karListe.filter(x => x.kar[0].tarih <= sinir), uzak = karListe.filter(x => x.kar[0].tarih > sinir);
+    const tablo = l => `<table class="tbl ht"><thead><tr><th>İl</th><th>İlk kar</th><th>Miktar</th><th>İhtimal</th></tr></thead><tbody>${l.map(({ il, kar }) => `<tr><td><a href="/hava-durumu/${il.slug}/">${esc(il.ad)}</a></td><td>${gunYaz(kar[0].tarih, { day: 'numeric', month: 'short', weekday: 'short' })}</td><td>${Math.round(kar[0].kar) || 1} cm</td><td>${yuzde(kar[0].yagis)}</td></tr>`).join('')}</tbody></table>`;
+    ozelSayfa('kar-yagisi', 'Kar ne zaman yağacak?', `Kar Ne Zaman Yağacak? İl İl Kar Tahmini (${gunYaz(today, { day: 'numeric', month: 'long' })})`, `${yakin.length ? `Bu hafta ${yakin.length} il merkezinde kar görünüyor: ${yakin.slice(0, 4).map(x => x.il.ad).join(', ')}${yakin.length > 4 ? ' ve diğerleri' : ''}.` : 'Bu hafta il merkezlerinde belirgin kar görünmüyor.'} İstanbul, Ankara ve 81 il için kar tahmini, günü ve miktarı.`, `${tarihYazi(today)} · saat ${saat} itibarıyla · 15 günlük tahmin`,
+      `<section class="card"><h2>Önümüzdeki 7 günde kar görünen iller</h2>${yakin.length ? tablo(yakin) : '<p class="info">İl merkezlerinde belirgin kar görünmüyor. Yüksek kesimlerde durum farklı olabilir.</p>'}</section>
+${sssKarti('Büyük şehirlerde kar', buyuk.map(il => { const k = karGunleri(G[il.slug]); return [`${bulunma(il.ad)} kar ne zaman yağacak?`, k.length ? `İlk kar ${gunCumle(k[0].tarih)} görünüyor: yaklaşık ${Math.round(k[0].kar) || 1} cm, yağış ihtimali ${yuzde(k[0].yagis)}.${k[0].tarih > sinir ? ' Bir haftadan uzak olduğu için değişebilir.' : ''}` : karYok(G[il.slug])]; }))}
+${uzak.length ? `<section class="card"><h2>Sonraki hafta kar ihtimali olan iller</h2><p class="info">Bir haftadan uzak tahminler sık değişir; bu listeyi kesin bilgi olarak almayın.</p>${tablo(uzak)}</section>` : ''}`);
+  }
   const sicak = [...varIller].sort((a, b) => HV.iller[b.slug].t - HV.iller[a.slug].t);
   sayfaYaz('hava-durumu/index.html', {
-    baslik: 'Hava Durumu Bugün · 81 İl Sıcaklık ve Tahmin · Bugün Ne Oldu',
-    aciklama: `81 ilde bugünün hava durumu (${tarihYazi(today)}): anlık sıcaklık, en yüksek ve en düşük değerler, yağış ihtimali.`,
+    baslik: uzun ? 'Hava Durumu: 81 İl 3 Günlük, 15 Günlük ve Saatlik Tahmin' : 'Hava Durumu Bugün · 81 İl Sıcaklık ve Tahmin · Bugün Ne Oldu',
+    aciklama: `81 ilde bugünün hava durumu (${tarihYazi(today)}): ${genel(today)} Saatlik, yarın, hafta sonu ve 15 günlük tahmin.`,
     crumb: '<a href="/">Ana sayfa</a> › Hava durumu',
     ld: jsonld(kirinti([['Ana sayfa', `${SITE_URL}/`], ['Hava durumu', `${SITE_URL}/hava-durumu/`]])),
     govde: `<header><h1 class="disp">Hava durumu</h1><div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saat)} itibarıyla · 81 il merkezi</span></div></header>
-${sicak.length ? `<section class="card"><h2 class="lbl" style="margin:0">Şu an en sıcak ve en soğuk iller</h2><div class="tiles"><div class="tile"><span>En sıcak</span><b>${derece(HV.iller[sicak[0].slug].t)}</b><small><a href="${sicak[0].slug}/">${esc(sicak[0].ad)}</a></small></div><div class="tile"><span>En soğuk</span><b>${derece(HV.iller[sicak.at(-1).slug].t)}</b><small><a href="${sicak.at(-1).slug}/">${esc(sicak.at(-1).ad)}</a></small></div></div></section>` : ''}
-<section class="card"><table class="tbl"><thead><tr><th>İl</th><th>Şu an</th><th>Bugün</th><th>Yağış</th></tr></thead><tbody>
-${[...varIller].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map(il => { const w = HV.iller[il.slug], bu = w.gunler.find(g => g?.tarih === today); return `<tr><td><a href="${il.slug}/">${esc(il.ad)}</a></td><td>${derece(w.t)}</td><td>${derece(bu.max)} / ${derece(bu.min)}</td><td>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</td></tr>`; }).join('\n')}
+<section class="card"><h2 class="lbl" style="margin:0">Şu an en sıcak ve en soğuk iller</h2><div class="tiles"><div class="tile"><span>En sıcak</span><b>${derece(HV.iller[sicak[0].slug].t)}</b><small><a href="${sicak[0].slug}/">${esc(sicak[0].ad)}</a></small></div><div class="tile"><span>En soğuk</span><b>${derece(HV.iller[sicak.at(-1).slug].t)}</b><small><a href="${sicak.at(-1).slug}/">${esc(sicak.at(-1).ad)}</a></small></div></div></section>
+${ozelKart('').replace('Hava durumu sayfaları', 'Yarın, hafta sonu ve kar')}
+<section class="card"><h2>İl il hava durumu</h2><p class="info">İle dokununca saatlik${uzun ? ', 3 günlük ve 15 günlük' : ' ve 3 günlük'} tahmin açılır.</p><table class="tbl ht"><thead><tr><th>İl</th><th>Şu an</th><th>Bugün</th><th>Yağış</th></tr></thead><tbody>
+${alfabe.map(il => { const w = HV.iller[il.slug], bu = G[il.slug][0]; return `<tr><td><a href="${il.slug}/">${esc(il.ad)}</a></td><td>${ikon(w.kod, w.gunduz)}${derece(w.t)}</td><td>${derece(bu.max)} / ${derece(bu.min)}</td><td>${yuzde(bu.yagis)}</td></tr>`; }).join('\n')}
 </tbody></table><div class="src">Kaynak: ${kaynakH}</div></section>
 <section class="card"><h2 class="lbl" style="margin:0">Tahminler nereden geliyor?</h2><p class="info">${bilgiH}</p></section>`,
   });
 }
+
 
 // ---- ilçe sayfaları: /namaz-vakitleri/{il}/{ilce}/ ve /hava-durumu/{il}/{ilce}/ ----
 const ilceNmSayfalari = [], ilceHvSayfalari = [];
@@ -553,9 +652,7 @@ ${ilceKarti(il, 'namaz', ilce.slug)}
 <div class="sub"><span>${esc(tarihYazi(today))} · saat ${esc(saatH)} itibarıyla</span><span>${esc(il.ad)}</span></div></header>
 <section class="card"><div class="tiles"><div class="tile"><span>Şu an</span><b>${derece(w.t)}</b><small>${esc(durum)}</small></div><div class="tile"><span>Bugün</span><b>${derece(bu.max)} / ${derece(bu.min)}</b><small>en yüksek / en düşük</small></div><div class="tile"><span>Yağış ihtimali</span><b>${typeof bu.yagis === 'number' ? '%' + bu.yagis : '—'}</b><small>bugün</small></div></div>
 <div class="src">Kaynak: ${kaynakH} · ${esc(ad)} ilçe merkezi</div></section>
-${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${gunler.length} günlük tahmin</h2><table class="tbl"><thead><tr><th>Gün</th><th>Durum</th><th>En yüksek</th><th>En düşük</th><th>Yağış</th></tr></thead><tbody>
-${gunler.map(g => `<tr><td>${esc(gunAdi(g.tarih))}</td><td style="white-space:normal">${esc(wmo(g.kod, true) || '—')}</td><td>${derece(g.max)}</td><td>${derece(g.min)}</td><td>${typeof g.yagis === 'number' ? '%' + g.yagis : '—'}</td></tr>`).join('\n')}
-</tbody></table></section>` : ''}
+${gunler.length > 1 ? `<section class="card"><h2 class="lbl" style="margin:0">${gunler.length} günlük tahmin</h2>${gunListesi(gunler)}</section>` : ''}
 ${paylas(`${ad} hava durumu bugün:`, `${SITE_URL}/${yol}`)}
 ${digerLink('hava')}
 ${ilceKarti(il, 'hava', ilce.slug)}
@@ -1037,6 +1134,7 @@ ${paylas(`${b.h1}:`, url)}
   const sayfa = [...MENU.filter(x => x[0] !== 'cuma-mesajlari').map(([s, a]) => [a, `/${s}/`, 'Bölüm', { 'doviz-altin': 'dolar euro sterlin gram çeyrek altın bitcoin kur' }[s] || '']),
     ['Cuma mesajları', '/cuma-mesajlari/', 'Mesaj', 'hayırlı cumalar resimli'], ['Kandil mesajları', '/kandil-mesajlari/', 'Mesaj', 'miraç berat mevlid regaib kandili resimli'], ['Yılbaşı mesajları', '/yilbasi-mesajlari/', 'Mesaj', 'yeni yıl resimli mutlu yıllar'],
     ['Bugün günlerden ne?', '/bugun-ne-gunu/', 'Takvim', 'tarih hicri'], ['Ramazana kaç gün kaldı?', '/ramazana-kac-gun-kaldi/', 'Takvim', 'oruç'], ['Ramazan Bayramına kaç gün kaldı?', '/ramazan-bayramina-kac-gun-kaldi/', 'Takvim', 'tatil'], ['Kurban Bayramına kaç gün kaldı?', '/kurban-bayramina-kac-gun-kaldi/', 'Takvim', 'tatil'], ['Yılbaşına kaç gün kaldı?', '/yilbasina-kac-gun-kaldi/', 'Takvim', ''], ['Dini günler ve kandiller', '/dini-gunler/', 'Takvim', 'ramazan bayram'], ['Resmî tatiller', '/resmi-tatiller/', 'Takvim', 'bayram tatili'], ['Ramazan imsakiyesi', '/ramazan-imsakiyesi/', 'Takvim', 'iftar sahur'],
+    ...havaOzel.map(([s, a]) => [a, `/hava-durumu/${s}/`, 'Hava', 'hava durumu tahmin kar yağmur 15 günlük']),
     ...tr.map(t => [`${t.ad} tarifi`, `/yemek-tarifleri/${t.slug}/`, 'Tarif', 'yemek nasıl yapılır'])];
   const no = Object.fromEntries(iller.map((x, i) => [x.slug, i]));
   const ilceler = Object.keys(gorulen).map(k => k.split('/')).map(([i, c]) => [iller[no[i]]?.ilceler.find(x => x.slug === c)?.ad, c, no[i]]).filter(x => x[0]);

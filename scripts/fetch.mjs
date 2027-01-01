@@ -11,6 +11,7 @@
 // Veride (zaman damgaları hariç) değişiklik yoksa dosyalara dokunulmaz, böylece boş commit oluşmaz.
 
 import fs from 'node:fs';
+import { havaDetay } from './hava-detay.mjs';
 import { ALTIN_KAYNAGI, BIST_KAYNAGI, USER_AGENT } from './config.mjs';
 import { akaryakit as akaryakitKaynagi } from './sources/akaryakit.mjs';
 import { eczane as eczaneKaynagi } from './sources/eczane.mjs';
@@ -189,7 +190,7 @@ async function hava() {
     const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
       latitude: grp.map(x => x.lat).join(','),
       longitude: grp.map(x => x.lon).join(','),
-      current: 'temperature_2m,weather_code,is_day',
+      current: 'temperature_2m,weather_code,is_day,apparent_temperature,relative_humidity_2m,wind_speed_10m',
       daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
       timezone: 'Europe/Istanbul',
       forecast_days: '3',
@@ -202,6 +203,7 @@ async function hava() {
       if (typeof c?.temperature_2m !== 'number') throw new Error('Open-Meteo: ' + grp[k].slug + ' için veri yok');
       byIl[grp[k].slug] = {
         t: Math.round(c.temperature_2m), kod: c.weather_code, gunduz: c.is_day === 1, zaman: c.time,
+        his: Math.round(c.apparent_temperature ?? NaN), nem: Math.round(c.relative_humidity_2m ?? NaN), ruzgar: Math.round(c.wind_speed_10m ?? NaN),
         gunler: d.time.map((t, n) => ({
           tarih: t, kod: d.weather_code[n],
           max: Math.round(d.temperature_2m_max[n]), min: Math.round(d.temperature_2m_min[n]),
@@ -443,7 +445,7 @@ async function ilceHava() {
       latitude: grp.map(x => x.k[0]).join(','), longitude: grp.map(x => x.k[1]).join(','),
       current: 'temperature_2m,weather_code,is_day',
       daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
-      timezone: 'Europe/Istanbul', forecast_days: '3',
+      timezone: 'Europe/Istanbul', forecast_days: '7',
     }), { type: 'json', retries: 3, timeout: 40000 });
     const arr = Array.isArray(j) ? j : [j];
     if (arr.length !== grp.length) throw new Error('Open-Meteo ilçe: eksik yanıt');
@@ -488,6 +490,11 @@ async function ilceNamaz() {
   return { kaynak: { ad: 'Aladhan (Diyanet yöntemi)', url: 'https://aladhan.com/' }, iller: yeni };
 }
 
+const detayPrev = readJSON('data/hava-detay.json', {});
+let detayOut = detayPrev;
+if (!detayPrev.alindi || (now - new Date(detayPrev.alindi)) / 36e5 >= 2.75)
+  try { detayOut = await havaDetay(iller, get); console.log('✓ hava ayrıntı'); } catch (e) { errors.push('hava ayrıntı: ' + e.message); console.error('✗ hava ayrıntı: ' + e.message); }
+
 if (ilceListe.length) {
   const havaYas = ilceHavaPrev.alindi ? (now - new Date(ilceHavaPrev.alindi)) / 36e5 : Infinity;
   if (havaYas >= 5.75) try { ilceHavaOut = await ilceHava(); console.log('✓ ilçe hava'); } catch (e) { errors.push('ilçe hava: ' + e.message); console.error('✗ ilçe hava: ' + e.message); }
@@ -513,7 +520,7 @@ if (JSON.stringify(eczOut) !== JSON.stringify(eczPrev)) {
   }, null, 1) + '\n');
   degisti = true;
 }
-for (const [f, yeni, eski] of [['data/ilce-hava.json', ilceHavaOut, ilceHavaPrev], ['data/ilce-namaz.json', ilceNamazOut, ilceNamazPrev]])
+for (const [f, yeni, eski] of [['data/hava-detay.json', detayOut, detayPrev], ['data/ilce-hava.json', ilceHavaOut, ilceHavaPrev], ['data/ilce-namaz.json', ilceNamazOut, ilceNamazPrev]])
   if (JSON.stringify(yeni) !== JSON.stringify(eski)) { fs.writeFileSync(P(f), JSON.stringify(yeni)); degisti = true; }
 if (JSON.stringify(history) !== JSON.stringify(hist)) {
   fs.writeFileSync(P('data/history.json'), JSON.stringify(history, null, 1) + '\n');
