@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T12:01:35.345Z",
+ "updatedAt": "2027-01-02T12:31:12.095Z",
  "doviz": {
   "kaynak": {
    "ad": "TCMB",
@@ -28,7 +28,7 @@
     "degisim": -0.1
    }
   ],
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "bitcoin": {
   "kaynak": {
@@ -36,10 +36,10 @@
    "url": "https://www.coingecko.com/tr/coins/bitcoin",
    "not": "24 saatlik değişim"
   },
-  "usd": 47136,
-  "try": 2441369,
-  "degisim": -4.64,
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "usd": 47054,
+  "try": 2437108,
+  "degisim": -4.72,
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "hava": {
   "kaynak": {
@@ -51,9 +51,9 @@
     "t": 15,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 60,
+    "nem": 61,
     "ruzgar": 7,
     "gunler": [
      {
@@ -83,9 +83,9 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 4,
-    "nem": 50,
+    "zaman": "2027-01-02T15:30",
+    "his": 5,
+    "nem": 53,
     "ruzgar": 6,
     "gunler": [
      {
@@ -113,12 +113,12 @@
    },
    "afyonkarahisar": {
     "t": 10,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 7,
-    "nem": 60,
-    "ruzgar": 5,
+    "zaman": "2027-01-02T15:30",
+    "his": 8,
+    "nem": 64,
+    "ruzgar": 6,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -147,10 +147,10 @@
     "t": -5,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -8,
-    "nem": 80,
-    "ruzgar": 2,
+    "nem": 82,
+    "ruzgar": 3,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -179,9 +179,9 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
-    "nem": 46,
+    "nem": 49,
     "ruzgar": 14,
     "gunler": [
      {
@@ -209,12 +209,12 @@
    },
    "amasya": {
     "t": 12,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 9,
-    "nem": 46,
-    "ruzgar": 7,
+    "zaman": "2027-01-02T15:30",
+    "his": 10,
+    "nem": 47,
+    "ruzgar": 6,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -243,10 +243,10 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 7,
     "nem": 60,
-    "ruzgar": 9,
+    "ruzgar": 8,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -275,9 +275,9 @@
     "t": 16,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 60,
+    "nem": 59,
     "ruzgar": 8,
     "gunler": [
      {
@@ -307,10 +307,10 @@
     "t": -2,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -6,
-    "nem": 54,
-    "ruzgar": 2,
+    "nem": 57,
+    "ruzgar": 3,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -336,12 +336,12 @@
     ]
    },
    "artvin": {
-    "t": 11,
+    "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 7,
-    "nem": 42,
+    "zaman": "2027-01-02T15:30",
+    "his": 6,
+    "nem": 45,
     "ruzgar": 10,
     "gunler": [
      {
@@ -369,11 +369,11 @@
    },
    "aydin": {
     "t": 16,
-    "kod": 3,
+    "kod": 61,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 16,
-    "nem": 72,
+    "zaman": "2027-01-02T15:30",
+    "his": 15,
+    "nem": 70,
     "ruzgar": 7,
     "gunler": [
      {
@@ -403,9 +403,9 @@
     "t": 16,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 13,
-    "nem": 66,
+    "nem": 69,
     "ruzgar": 23,
     "gunler": [
      {
@@ -435,10 +435,10 @@
     "t": 17,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 15,
-    "nem": 51,
-    "ruzgar": 8,
+    "zaman": "2027-01-02T15:30",
+    "his": 16,
+    "nem": 53,
+    "ruzgar": 7,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -467,9 +467,9 @@
     "t": 9,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
-    "nem": 47,
+    "nem": 46,
     "ruzgar": 4,
     "gunler": [
      {
@@ -499,9 +499,9 @@
     "t": -4,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": -8,
-    "nem": 69,
+    "zaman": "2027-01-02T15:30",
+    "his": -7,
+    "nem": 71,
     "ruzgar": 1,
     "gunler": [
      {
@@ -529,11 +529,11 @@
    },
    "bilecik": {
     "t": 16,
-    "kod": 2,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 12,
-    "nem": 48,
+    "nem": 51,
     "ruzgar": 15,
     "gunler": [
      {
@@ -561,11 +561,11 @@
    },
    "bingol": {
     "t": 4,
-    "kod": 1,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 1,
-    "nem": 58,
+    "nem": 55,
     "ruzgar": 3,
     "gunler": [
      {
@@ -595,10 +595,10 @@
     "t": 1,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -3,
-    "nem": 59,
-    "ruzgar": 3,
+    "nem": 57,
+    "ruzgar": 1,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -625,12 +625,12 @@
    },
    "bolu": {
     "t": 12,
-    "kod": 0,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 8,
-    "nem": 57,
-    "ruzgar": 18,
+    "zaman": "2027-01-02T15:30",
+    "his": 7,
+    "nem": 58,
+    "ruzgar": 19,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -659,10 +659,10 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 8,
-    "nem": 65,
-    "ruzgar": 0,
+    "nem": 62,
+    "ruzgar": 3,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -691,9 +691,9 @@
     "t": 18,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 13,
-    "nem": 47,
+    "nem": 49,
     "ruzgar": 26,
     "gunler": [
      {
@@ -723,9 +723,9 @@
     "t": 17,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 14,
-    "nem": 77,
+    "zaman": "2027-01-02T15:30",
+    "his": 13,
+    "nem": 71,
     "ruzgar": 26,
     "gunler": [
      {
@@ -755,10 +755,10 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 76,
-    "ruzgar": 5,
+    "nem": 73,
+    "ruzgar": 6,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -787,9 +787,9 @@
     "t": 9,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
-    "nem": 65,
+    "nem": 64,
     "ruzgar": 6,
     "gunler": [
      {
@@ -816,13 +816,13 @@
     ]
    },
    "denizli": {
-    "t": 15,
-    "kod": 2,
+    "t": 16,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 58,
-    "ruzgar": 6,
+    "nem": 55,
+    "ruzgar": 5,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -849,11 +849,11 @@
    },
    "diyarbakir": {
     "t": 8,
-    "kod": 1,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 57,
+    "nem": 56,
     "ruzgar": 6,
     "gunler": [
      {
@@ -883,9 +883,9 @@
     "t": 18,
     "kod": 0,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 17,
-    "nem": 52,
+    "zaman": "2027-01-02T15:30",
+    "his": 16,
+    "nem": 51,
     "ruzgar": 4,
     "gunler": [
      {
@@ -915,8 +915,8 @@
     "t": 17,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 14,
+    "zaman": "2027-01-02T15:30",
+    "his": 15,
     "nem": 58,
     "ruzgar": 19,
     "gunler": [
@@ -945,11 +945,11 @@
    },
    "elazig": {
     "t": 4,
-    "kod": 1,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 1,
-    "nem": 61,
+    "nem": 55,
     "ruzgar": 6,
     "gunler": [
      {
@@ -979,9 +979,9 @@
     "t": 3,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 0,
-    "nem": 54,
+    "nem": 56,
     "ruzgar": 3,
     "gunler": [
      {
@@ -1011,10 +1011,10 @@
     "t": -6,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -10,
-    "nem": 78,
-    "ruzgar": 1,
+    "nem": 84,
+    "ruzgar": 2,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1041,12 +1041,12 @@
    },
    "eskisehir": {
     "t": 9,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
-    "nem": 70,
-    "ruzgar": 12,
+    "nem": 71,
+    "ruzgar": 11,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1075,10 +1075,10 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 4,
-    "nem": 72,
-    "ruzgar": 9,
+    "nem": 73,
+    "ruzgar": 8,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1104,12 +1104,12 @@
     ]
    },
    "giresun": {
-    "t": 15,
+    "t": 14,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 13,
-    "nem": 46,
+    "nem": 52,
     "ruzgar": 3,
     "gunler": [
      {
@@ -1139,10 +1139,10 @@
     "t": 4,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 0,
-    "nem": 51,
-    "ruzgar": 10,
+    "nem": 53,
+    "ruzgar": 9,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1169,11 +1169,11 @@
    },
    "hakkari": {
     "t": 0,
-    "kod": 1,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": -4,
-    "nem": 52,
+    "zaman": "2027-01-02T15:30",
+    "his": -3,
+    "nem": 53,
     "ruzgar": 2,
     "gunler": [
      {
@@ -1203,10 +1203,10 @@
     "t": 13,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 11,
-    "nem": 63,
-    "ruzgar": 12,
+    "nem": 64,
+    "ruzgar": 13,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1235,9 +1235,9 @@
     "t": 3,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 0,
-    "nem": 65,
+    "nem": 64,
     "ruzgar": 3,
     "gunler": [
      {
@@ -1267,10 +1267,10 @@
     "t": 9,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
     "nem": 66,
-    "ruzgar": 16,
+    "ruzgar": 15,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1297,12 +1297,12 @@
    },
    "istanbul": {
     "t": 16,
-    "kod": 2,
+    "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 12,
     "nem": 65,
-    "ruzgar": 19,
+    "ruzgar": 21,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1331,9 +1331,9 @@
     "t": 16,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 71,
+    "nem": 76,
     "ruzgar": 18,
     "gunler": [
      {
@@ -1360,12 +1360,12 @@
     ]
    },
    "kahramanmaras": {
-    "t": 9,
+    "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 8,
-    "nem": 64,
+    "nem": 69,
     "ruzgar": 2,
     "gunler": [
      {
@@ -1392,12 +1392,12 @@
     ]
    },
    "karabuk": {
-    "t": 13,
-    "kod": 3,
+    "t": 14,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 12,
-    "nem": 65,
+    "nem": 67,
     "ruzgar": 5,
     "gunler": [
      {
@@ -1427,10 +1427,10 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
-    "nem": 61,
-    "ruzgar": 15,
+    "nem": 63,
+    "ruzgar": 16,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1457,11 +1457,11 @@
    },
    "kars": {
     "t": -8,
-    "kod": 1,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -12,
-    "nem": 81,
+    "nem": 86,
     "ruzgar": 5,
     "gunler": [
      {
@@ -1491,9 +1491,9 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 8,
-    "nem": 68,
+    "nem": 67,
     "ruzgar": 2,
     "gunler": [
      {
@@ -1520,12 +1520,12 @@
     ]
    },
    "kayseri": {
-    "t": 6,
+    "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 4,
-    "nem": 64,
+    "nem": 66,
     "ruzgar": 2,
     "gunler": [
      {
@@ -1555,10 +1555,10 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 70,
-    "ruzgar": 9,
+    "nem": 71,
+    "ruzgar": 8,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1585,11 +1585,11 @@
    },
    "kirklareli": {
     "t": 15,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 12,
-    "nem": 75,
+    "nem": 70,
     "ruzgar": 23,
     "gunler": [
      {
@@ -1619,9 +1619,9 @@
     "t": 7,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 4,
-    "nem": 61,
+    "nem": 63,
     "ruzgar": 5,
     "gunler": [
      {
@@ -1651,7 +1651,7 @@
     "t": 9,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 6,
     "nem": 67,
     "ruzgar": 9,
@@ -1681,11 +1681,11 @@
    },
    "kocaeli": {
     "t": 17,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 16,
-    "nem": 59,
+    "zaman": "2027-01-02T15:30",
+    "his": 17,
+    "nem": 61,
     "ruzgar": 2,
     "gunler": [
      {
@@ -1715,9 +1715,9 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 62,
+    "nem": 64,
     "ruzgar": 8,
     "gunler": [
      {
@@ -1745,12 +1745,12 @@
    },
    "kutahya": {
     "t": 10,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 63,
-    "ruzgar": 25,
+    "nem": 66,
+    "ruzgar": 28,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1777,11 +1777,11 @@
    },
    "malatya": {
     "t": 4,
-    "kod": 2,
+    "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 0,
-    "nem": 67,
+    "zaman": "2027-01-02T15:30",
+    "his": 1,
+    "nem": 66,
     "ruzgar": 5,
     "gunler": [
      {
@@ -1808,12 +1808,12 @@
     ]
    },
    "manisa": {
-    "t": 18,
+    "t": 17,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 17,
-    "nem": 66,
+    "nem": 62,
     "ruzgar": 6,
     "gunler": [
      {
@@ -1840,12 +1840,12 @@
     ]
    },
    "mardin": {
-    "t": 7,
+    "t": 6,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 3,
-    "nem": 51,
+    "nem": 54,
     "ruzgar": 9,
     "gunler": [
      {
@@ -1875,9 +1875,9 @@
     "t": 16,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 53,
+    "nem": 55,
     "ruzgar": 12,
     "gunler": [
      {
@@ -1905,12 +1905,12 @@
    },
    "mugla": {
     "t": 10,
-    "kod": 3,
+    "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 7,
     "nem": 89,
-    "ruzgar": 14,
+    "ruzgar": 15,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -1939,7 +1939,7 @@
     "t": -1,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -5,
     "nem": 81,
     "ruzgar": 5,
@@ -1971,10 +1971,10 @@
     "t": 9,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 5,
-    "nem": 40,
-    "ruzgar": 7,
+    "nem": 42,
+    "ruzgar": 8,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2003,10 +2003,10 @@
     "t": 8,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 3,
-    "nem": 49,
-    "ruzgar": 16,
+    "nem": 52,
+    "ruzgar": 15,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2035,9 +2035,9 @@
     "t": 16,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 14,
-    "nem": 46,
+    "zaman": "2027-01-02T15:30",
+    "his": 13,
+    "nem": 36,
     "ruzgar": 6,
     "gunler": [
      {
@@ -2064,13 +2064,13 @@
     ]
    },
    "osmaniye": {
-    "t": 15,
+    "t": 14,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 13,
-    "nem": 63,
-    "ruzgar": 3,
+    "zaman": "2027-01-02T15:30",
+    "his": 14,
+    "nem": 66,
+    "ruzgar": 2,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2096,13 +2096,13 @@
     ]
    },
    "rize": {
-    "t": 13,
+    "t": 12,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 10,
-    "nem": 46,
-    "ruzgar": 4,
+    "zaman": "2027-01-02T15:30",
+    "his": 11,
+    "nem": 56,
+    "ruzgar": 3,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2131,10 +2131,10 @@
     "t": 18,
     "kod": 0,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 15,
+    "zaman": "2027-01-02T15:30",
+    "his": 16,
     "nem": 48,
-    "ruzgar": 15,
+    "ruzgar": 13,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2163,9 +2163,9 @@
     "t": 17,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 9,
-    "nem": 38,
+    "nem": 37,
     "ruzgar": 38,
     "gunler": [
      {
@@ -2195,9 +2195,9 @@
     "t": 8,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
-    "his": 5,
-    "nem": 52,
+    "zaman": "2027-01-02T15:30",
+    "his": 4,
+    "nem": 53,
     "ruzgar": 5,
     "gunler": [
      {
@@ -2227,10 +2227,10 @@
     "t": 17,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 15,
-    "nem": 46,
-    "ruzgar": 6,
+    "nem": 50,
+    "ruzgar": 5,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2259,9 +2259,9 @@
     "t": -3,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -6,
-    "nem": 74,
+    "nem": 76,
     "ruzgar": 3,
     "gunler": [
      {
@@ -2291,9 +2291,9 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 7,
-    "nem": 52,
+    "nem": 53,
     "ruzgar": 5,
     "gunler": [
      {
@@ -2321,11 +2321,11 @@
    },
    "sirnak": {
     "t": 4,
-    "kod": 0,
+    "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 1,
-    "nem": 55,
+    "nem": 56,
     "ruzgar": 4,
     "gunler": [
      {
@@ -2355,9 +2355,9 @@
     "t": 16,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 14,
-    "nem": 71,
+    "nem": 70,
     "ruzgar": 17,
     "gunler": [
      {
@@ -2387,9 +2387,9 @@
     "t": 10,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 7,
-    "nem": 50,
+    "nem": 51,
     "ruzgar": 4,
     "gunler": [
      {
@@ -2416,13 +2416,13 @@
     ]
    },
    "trabzon": {
-    "t": 14,
+    "t": 13,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 11,
-    "nem": 46,
-    "ruzgar": 6,
+    "nem": 52,
+    "ruzgar": 5,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2451,9 +2451,9 @@
     "t": 4,
     "kod": 2,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 1,
-    "nem": 49,
+    "nem": 50,
     "ruzgar": 2,
     "gunler": [
      {
@@ -2481,11 +2481,11 @@
    },
    "usak": {
     "t": 9,
-    "kod": 3,
+    "kod": 80,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 7,
-    "nem": 71,
+    "nem": 75,
     "ruzgar": 6,
     "gunler": [
      {
@@ -2515,9 +2515,9 @@
     "t": -1,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": -4,
-    "nem": 65,
+    "nem": 69,
     "ruzgar": 2,
     "gunler": [
      {
@@ -2547,9 +2547,9 @@
     "t": 19,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 16,
-    "nem": 47,
+    "nem": 49,
     "ruzgar": 18,
     "gunler": [
      {
@@ -2576,13 +2576,13 @@
     ]
    },
    "yozgat": {
-    "t": 6,
+    "t": 5,
     "kod": 3,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 1,
-    "nem": 63,
-    "ruzgar": 16,
+    "nem": 65,
+    "ruzgar": 15,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2611,10 +2611,10 @@
     "t": 18,
     "kod": 1,
     "gunduz": true,
-    "zaman": "2027-01-02T15:00",
+    "zaman": "2027-01-02T15:30",
     "his": 17,
-    "nem": 47,
-    "ruzgar": 5,
+    "nem": 50,
+    "ruzgar": 4,
     "gunler": [
      {
       "tarih": "2027-01-02",
@@ -2640,28 +2640,46 @@
     ]
    }
   },
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "gundem": {
   "kaynak": {
    "ad": "Anadolu Ajansı",
    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
   },
-  "baslik": "Bakan Fidan, Türkiye'nin diplomatik sürecin yeniden başlatılmasına destek sunmaya hazır olduğunu bildirdi",
-  "link": "https://www.aa.com.tr/tr/gundem/bakan-fidan-turkiyenin-diplomatik-surecin-yeniden-baslatilmasina-destek-sunmaya-hazir-oldugunu-bildirdi/4179930",
-  "zaman": "2027-01-02T11:57:45.000Z",
+  "baslik": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu",
+  "link": "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
+  "zaman": "2027-01-02T12:15:41.000Z",
   "liste": [
    {
-    "baslik": "Bakan Fidan, Türkiye'nin diplomatik sürecin yeniden başlatılmasına destek sunmaya hazır olduğunu bildirdi",
-    "link": "https://www.aa.com.tr/tr/gundem/bakan-fidan-turkiyenin-diplomatik-surecin-yeniden-baslatilmasina-destek-sunmaya-hazir-oldugunu-bildirdi/4179930",
-    "zaman": "2027-01-02T11:57:45.000Z",
+    "baslik": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu",
+    "link": "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
+    "zaman": "2027-01-02T12:15:41.000Z",
     "kaynak": "Anadolu Ajansı"
    },
    {
-    "baslik": "Türkiye'nin Tahran Büyükelçiliğinden İran'daki Türk vatandaşlarına yönelik güvenlik duyurusu",
-    "link": "https://www.aa.com.tr/tr/dunya/turkiyenin-tahran-buyukelciliginden-irandaki-turk-vatandaslarina-yonelik-guvenlik-duyurusu/4179927",
-    "zaman": "2027-01-02T11:57:03.000Z",
+    "baslik": "Kayak merkezlerinde en fazla kar kalınlığı 174 santimetreyle Palandöken'de ölçüldü",
+    "link": "https://www.aa.com.tr/tr/gundem/kayak-merkezlerinde-en-fazla-kar-kalinligi-174-santimetreyle-palandokende-olculdu/4179958",
+    "zaman": "2027-01-02T12:11:07.000Z",
     "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İstanbul'daki barajların doluluk oranı geçen yılın aynı dönemine göre yaklaşık 4 katına çıktı",
+    "link": "https://www.aa.com.tr/tr/gundem/istanbuldaki-barajlarin-doluluk-orani-gecen-yilin-ayni-donemine-gore-yaklasik-4-katina-cikti/4179953",
+    "zaman": "2027-01-02T12:08:43.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "İsrail'in ateşkese rağmen Gazze'ye düzenlediği saldırılarda son 48 saatte 23 Filistinli hayatını kaybetti",
+    "link": "https://www.aa.com.tr/tr/dunya/israilin-ateskese-ragmen-gazzeye-duzenledigi-saldirilarda-son-48-saatte-23-filistinli-hayatini-kaybetti/4179948",
+    "zaman": "2027-01-02T12:06:08.000Z",
+    "kaynak": "Anadolu Ajansı"
+   },
+   {
+    "baslik": "Dışişleri Bakanı Fidan, İranlı mevkidaşı Arakçi ile görüştü",
+    "link": "https://www.trthaber.com/haber/gundem/disisleri-bakani-fidan-iranli-mevkidasi-arakci-ile-gorustu-968981.html",
+    "zaman": "2027-01-02T11:43:00.000Z",
+    "kaynak": "TRT Haber"
    },
    {
     "baslik": "İran Sağlık Bakanlığı: ABD ve İsrail'in düzenlediği saldırılarda 97 kişi hayatını kaybetti",
@@ -2670,31 +2688,13 @@
     "kaynak": "TRT Haber"
    },
    {
-    "baslik": "İran basını: ABD ve İsrail'in saldırılarında eski nükleer müzakereciler Celili ve Bakıri Keni öldü",
-    "link": "https://www.aa.com.tr/tr/dunya/iran-basini-abd-ve-israilin-saldirilarinda-eski-nukleer-muzakereciler-celili-ve-bakiri-keni-oldu/4179826",
-    "zaman": "2027-01-02T11:19:22.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
-    "baslik": "İstanbul Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı",
-    "link": "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
-    "zaman": "2027-01-02T11:12:23.000Z",
-    "kaynak": "Anadolu Ajansı"
-   },
-   {
     "baslik": "MSB kaynakları: Saldırılarda Türk hava sahası kullanılmadı",
     "link": "https://www.trthaber.com/haber/gundem/msb-kaynaklari-saldirilarda-turk-hava-sahasi-kullanilmadi-968934.html",
     "zaman": "2027-01-02T09:28:00.000Z",
     "kaynak": "TRT Haber"
-   },
-   {
-    "baslik": "Irak Savunma Bakanlığı: Karargaha düzenlenen hava saldırısında 4 asker hayatını kaybetti",
-    "link": "https://www.trthaber.com/haber/dunya/irak-savunma-bakanligi-karargaha-duzenlenen-hava-saldirisinda-4-asker-hayatini-kaybetti-968882.html",
-    "zaman": "2027-01-02T07:12:00.000Z",
-    "kaynak": "TRT Haber"
    }
   ],
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "namaz": {
   "kaynak": {
@@ -4181,7 +4181,7 @@
    "url": "https://finans.truncgil.com/",
    "not": "serbest piyasa satış, günlük değişim"
   },
-  "zaman": "2027-01-02 15:00:03",
+  "zaman": "2027-01-02 15:30:03",
   "satirlar": [
    {
     "kod": "gram-altin",
@@ -4196,7 +4196,7 @@
     "degisim": 0.32
    }
   ],
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "akaryakit": {
   "kaynak": {
@@ -5513,7 +5513,7 @@
   "tarih": "2027-01-02",
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "superlig": {
   "kaynak": {
@@ -5524,7 +5524,7 @@
   "hafta": 17,
   "sonuclar": [],
   "maclar": [],
-  "alindi": "2027-01-02T12:01:35.345Z"
+  "alindi": "2027-01-02T12:31:12.095Z"
  },
  "tv": {
   "kaynak": {
